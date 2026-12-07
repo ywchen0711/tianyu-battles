@@ -273,11 +273,11 @@
    "name": "一條龍"
   },
   "wds": {
-   "cell": 64,
+   "cell": 68,
    "anims": {
     "idle": {
      "row": 0,
-     "frames": 8
+     "frames": 9
     },
     "walk": {
      "row": 1,
@@ -289,11 +289,11 @@
     },
     "guard": {
      "row": 3,
-     "frames": 9
+     "frames": 7
     },
     "hurt": {
      "row": 4,
-     "frames": 9
+     "frames": 7
     },
     "death": {
      "row": 5,
@@ -316,8 +316,8 @@
      "frames": 9
     }
    },
-   "foot": 55,
-   "height": 43,
+   "foot": 57,
+   "height": 46,
    "name": "風翼悟刀生"
   },
   "qbrl": {
@@ -808,8 +808,8 @@
      "frames": 9
     }
    },
-   "foot": 55,
-   "height": 40,
+   "foot": 57,
+   "height": 44,
    "name": "海派浪子"
   },
   "sgcx": {

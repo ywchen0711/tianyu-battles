@@ -1,36 +1,138 @@
 {
-  "lzz":  {"name": "龍之尊",     "id": "801127a3-96ba-43a7-97ce-83a1a32d18ae"},
-  "hamz": {"name": "黑暗冥尊",   "id": "d07f5d6f-d39c-4a6e-9cbf-728f781ee763"},
-  "tbj":  {"name": "魔蛇至尊 屠百節", "id": "31843fc6-89bd-4285-b9db-d8ea593f0540"},
-  "mp":   {"name": "絕命天后 苗萍", "id": "7bcbb709-4f20-44aa-84ad-b3c25da7cea2"},
-  "yjr":  {"name": "蟠日龍妃 玉姣容", "id": "1fe46d6f-ee86-4503-b9fa-df4a7471eb5f"},
-  "ytl":  {"name": "一條龍",     "id": "9e0efa56-8f72-4d14-9cef-97dfda338dda"},
-  "wds":  {"name": "風翼悟刀生", "id": "b716172c-2b67-4d98-97ea-641b2ec52c4b"},
-  "qbrl": {"name": "峭壁人狼",   "id": "5cda9182-8d57-46b5-aad3-cfdf78b6442c"},
-  "wfj":  {"name": "精刀通劍 五方君", "id": "afe6b637-388a-4d03-b9f5-431ba2b36f3b"},
-  "wxt":  {"name": "烏心陀",     "id": "0928fa25-f3a7-4a12-9a7b-e5ff19020f18"},
-  "lwx":  {"name": "臉無形",     "id": "da65add8-f589-4720-9e22-dc1cab0ebaf4"},
-  "zwr":  {"name": "織網人",     "id": "64c6b4ce-6a32-49b7-9853-b42bf7b9843b"},
-  "dztl": {"name": "毒咒頭顱",   "id": "33dc0da3-755d-4ace-9438-1426b432e07c"},
-  "yyb":  {"name": "陰陽邊",     "id": "3dbf4e23-5c29-4eed-96bb-5645c2fac502"},
-  "zbq":  {"name": "肢不全",     "id": "a016cd8c-9083-40c5-8509-1fbd4be1573a"},
-  "sm":   {"name": "沙魔",       "id": "ebfe8848-f598-41b9-9e72-dd8302ce164a"},
-  "yhh":  {"name": "一好漢",     "id": "5994f6b8-1c8f-419a-952c-fc648ce39d0b"},
-  "hplz": {"name": "海派浪子",   "id": "94fd3438-638e-45e5-83ec-32ecccecd71e"},
-  "sgcx": {"name": "上官殘心",   "id": "7a46fece-b3d6-49c0-a056-c05ecd7d1643"},
-  "qdh":  {"name": "道聖 千道寒", "id": "75eff6e7-bb7e-4e12-9f24-2d43bc370eb3"},
-  "jhl":  {"name": "佛聖 金慧蓮", "id": "ab15d4a8-857b-4a1d-9965-19bfffaf9cd5"},
-  "wgt":  {"name": "儒聖 文冠天", "id": "a4885f80-0f2f-4b83-a9ae-66188907326b"},
-  "asq":  {"name": "愛三千",     "id": "7d692c45-f94a-499a-86e3-334d9620a460"},
-  "bxs":  {"name": "圓龍 不像僧", "id": "9019e543-c6f1-4fba-8281-37cc50ac5a31"},
-  "ald":  {"name": "憨龍 阿蘭多", "id": "1d914922-23aa-4773-a6f4-852d6bed05c5"},
-  "lx":   {"name": "藍霞 卜萬年", "id": "3a4529dd-25ae-4217-817b-82cae394e95a"},
-  "skwh": {"name": "時空五虎",   "id": "3b11ec0a-9748-450d-963e-a065b1ba7231"},
-  "sstl": {"name": "三色天羅",   "id": "5bf10952-3431-420d-98ae-19c5be776587"},
-  "xjl":  {"name": "命皇 香九齡", "id": "d40df38d-ff9b-4303-a02b-672fc1876256"},
-  "ztb":  {"name": "一揮長虹造天筆", "id": "4e3226d8-d8c1-43e5-9483-e607b6fb2568"},
-  "dfgx": {"name": "東方孤行",   "id": "7064c462-6b1b-47c4-a4a5-3805bcae9bb8"},
-  "mk":   {"name": "魔空",       "id": "500dd763-4e11-43b8-83e0-66915e1ec2a4"},
-  "sczf": {"name": "山川之父",   "id": "1b5f28a6-04b4-4c4f-a56d-6952be5e5e9d"},
-  "zf":   {"name": "真佛",       "id": "aa63651a-3867-48c6-979b-9b995473d81f"}
+ "lzz": {
+  "name": "龍之尊",
+  "id": "801127a3-96ba-43a7-97ce-83a1a32d18ae"
+ },
+ "hamz": {
+  "name": "黑暗冥尊",
+  "id": "d07f5d6f-d39c-4a6e-9cbf-728f781ee763"
+ },
+ "tbj": {
+  "name": "魔蛇至尊 屠百節",
+  "id": "31843fc6-89bd-4285-b9db-d8ea593f0540"
+ },
+ "mp": {
+  "name": "絕命天后 苗萍",
+  "id": "7bcbb709-4f20-44aa-84ad-b3c25da7cea2"
+ },
+ "yjr": {
+  "name": "蟠日龍妃 玉姣容",
+  "id": "1fe46d6f-ee86-4503-b9fa-df4a7471eb5f"
+ },
+ "ytl": {
+  "name": "一條龍",
+  "id": "9e0efa56-8f72-4d14-9cef-97dfda338dda"
+ },
+ "wds": {
+  "name": "風翼悟刀生",
+  "id": "de374b6a-5122-4f2f-9d5e-601f00ea2337"
+ },
+ "qbrl": {
+  "name": "峭壁人狼",
+  "id": "5cda9182-8d57-46b5-aad3-cfdf78b6442c"
+ },
+ "wfj": {
+  "name": "精刀通劍 五方君",
+  "id": "afe6b637-388a-4d03-b9f5-431ba2b36f3b"
+ },
+ "wxt": {
+  "name": "烏心陀",
+  "id": "0928fa25-f3a7-4a12-9a7b-e5ff19020f18"
+ },
+ "lwx": {
+  "name": "臉無形",
+  "id": "da65add8-f589-4720-9e22-dc1cab0ebaf4"
+ },
+ "zwr": {
+  "name": "織網人",
+  "id": "64c6b4ce-6a32-49b7-9853-b42bf7b9843b"
+ },
+ "dztl": {
+  "name": "毒咒頭顱",
+  "id": "33dc0da3-755d-4ace-9438-1426b432e07c"
+ },
+ "yyb": {
+  "name": "陰陽邊",
+  "id": "3dbf4e23-5c29-4eed-96bb-5645c2fac502"
+ },
+ "zbq": {
+  "name": "肢不全",
+  "id": "a016cd8c-9083-40c5-8509-1fbd4be1573a"
+ },
+ "sm": {
+  "name": "沙魔",
+  "id": "ebfe8848-f598-41b9-9e72-dd8302ce164a"
+ },
+ "yhh": {
+  "name": "一好漢",
+  "id": "5994f6b8-1c8f-419a-952c-fc648ce39d0b"
+ },
+ "hplz": {
+  "name": "海派浪子",
+  "id": "0897cf85-1143-445e-a3fd-eb77409efe0c"
+ },
+ "sgcx": {
+  "name": "上官殘心",
+  "id": "7a46fece-b3d6-49c0-a056-c05ecd7d1643"
+ },
+ "qdh": {
+  "name": "道聖 千道寒",
+  "id": "75eff6e7-bb7e-4e12-9f24-2d43bc370eb3"
+ },
+ "jhl": {
+  "name": "佛聖 金慧蓮",
+  "id": "ab15d4a8-857b-4a1d-9965-19bfffaf9cd5"
+ },
+ "wgt": {
+  "name": "儒聖 文冠天",
+  "id": "a4885f80-0f2f-4b83-a9ae-66188907326b"
+ },
+ "asq": {
+  "name": "愛三千",
+  "id": "7d692c45-f94a-499a-86e3-334d9620a460"
+ },
+ "bxs": {
+  "name": "圓龍 不像僧",
+  "id": "9019e543-c6f1-4fba-8281-37cc50ac5a31"
+ },
+ "ald": {
+  "name": "憨龍 阿蘭多",
+  "id": "1d914922-23aa-4773-a6f4-852d6bed05c5"
+ },
+ "lx": {
+  "name": "藍霞 卜萬年",
+  "id": "3a4529dd-25ae-4217-817b-82cae394e95a"
+ },
+ "skwh": {
+  "name": "時空五虎",
+  "id": "3b11ec0a-9748-450d-963e-a065b1ba7231"
+ },
+ "sstl": {
+  "name": "三色天羅",
+  "id": "5bf10952-3431-420d-98ae-19c5be776587"
+ },
+ "xjl": {
+  "name": "命皇 香九齡",
+  "id": "d40df38d-ff9b-4303-a02b-672fc1876256"
+ },
+ "ztb": {
+  "name": "一揮長虹造天筆",
+  "id": "4e3226d8-d8c1-43e5-9483-e607b6fb2568"
+ },
+ "dfgx": {
+  "name": "東方孤行",
+  "id": "7064c462-6b1b-47c4-a4a5-3805bcae9bb8"
+ },
+ "mk": {
+  "name": "魔空",
+  "id": "500dd763-4e11-43b8-83e0-66915e1ec2a4"
+ },
+ "sczf": {
+  "name": "山川之父",
+  "id": "1b5f28a6-04b4-4c4f-a56d-6952be5e5e9d"
+ },
+ "zf": {
+  "name": "真佛",
+  "id": "aa63651a-3867-48c6-979b-9b995473d81f"
+ }
 }

@@ -47,7 +47,7 @@
   const FILMS = [
     /* 1 ------------------------------------------------------------------ */
     {
-      title: '武魁峰三尊約戰', era: '前史', bg: 'wukui', music: 'story',
+      title: '武魁峰三尊約戰', era: '前史', bg: 'wukui', music: 'story', battle: 'battle',
       cast: ['lzz', 'hamz', 'tbj'],
       after: '三尊同墜黑洞，龍族群龍無首，九龍四散。',
       async run(F) {
@@ -78,21 +78,15 @@
         F.music('battle', 0.42);
         await F.wide(500);
         // round 1: 冥尊's bow against 龍之尊
-        await cast(F, mz, lz, { anim: 'm2', color: 0xff3020, name: '乾坤弓', count: 3, arc: 40, hit: false });
-        lz.anim('guard');
-        F.burst(lz.chest.x, lz.chest.y, 0xffd060, 1.4);
-        await F.wait(400);
-        await F.move('純陽體', '#ffd060');
-        const stop = F.aura(lz, 0xffd060, 1.2);
-        await lz.anim('m1');
-        stop();
-        await cast(F, lz, mz, { anim: 'm2', color: 0xffd060, beam: true });
+        await F.sig(mz, lz, '乾坤弓', { guard: true });
+        await F.sig(lz, null, '純陽體');
+        await F.sig(lz, mz, '龍尊天威');
         // round 2: the snake comes in from behind
         ts.faceTo(lz);
         await F.focus(R, 520, 0.2, 400);
-        await hitWith(F, ts, lz, { anim: 'm1', color: 0x60c080 });
+        await F.sig(ts, lz, '魔蛇吞天');
         await F.say(ts, '兩虎相爭，蛇在後頭。');
-        await hitWith(F, mz, ts, { anim: 'm1', color: 0xff3020 });
+        await F.sig(mz, ts, '冥界降臨');
         await F.say(mz, '想撿便宜？先問過陰界。');
         // three-way clash in the middle
         await F.wide(400);
@@ -122,7 +116,7 @@
 
     /* 2 ------------------------------------------------------------------ */
     {
-      title: '后妃之戰', era: '前史', bg: 'island', music: 'story',
+      title: '后妃之戰', era: '前史', bg: 'island', music: 'story', battle: 'ep02',
       cast: ['mp', 'yjr'],
       after: '九龍幼子全數失蹤。龍族八大名人因此反叛。',
       async run(F) {
@@ -143,21 +137,16 @@
 
         F.music('battle', 0.4);
         await F.wide(500);
-        await cast(F, mp, yj, { anim: 'attack', color: 0xb0a0ff, count: 2 });
-        await F.move('蟠日', '#ffa070');
-        await cast(F, yj, mp, { anim: 'm1', color: 0xffd040, size: 1.3 });
+        await F.sig(mp, yj, '絕命');
+        await F.sig(yj, mp, '蟠日');
         await lock(F, mp, yj, 0xd0b0ff);
         await F.focus(C, 520, 0.35, 300);
         await F.say(yj, '天后，妳的手在抖。');
         await F.say(mp, '是妳的眼花了。');
         mp.dash(L, 300, 0xb0a0ff); await yj.dash(R, 300, 0xffa070);
         await F.wide(400);
-        await F.move('破天神功', '#b0a0ff');
-        const s1 = F.aura(mp, 0x8090ff, 1.2);
-        await mp.anim('m1');
-        s1();
-        await cast(F, mp, yj, { anim: 'm2', color: 0x90a0ff, beam: true });
-        await cast(F, yj, mp, { anim: 'm2', color: 0xff6040, count: 3, arc: 50 });
+        await F.sig(mp, yj, '天后令');
+        await F.sig(yj, mp, '彩雲');
         // the two blasts meet over the island
         mp.anim('m2'); await yj.strike('m1', 0.5);
         F.qi(mp, { x: C, y: F.fy - 140 }, 0x9090ff, { hit: false, size: 1.6 });
@@ -179,7 +168,7 @@
 
     /* 3 ------------------------------------------------------------------ */
     {
-      title: '一條龍尋仇八大名人', era: '龍現江湖', bg: 'bamboo', music: 'story',
+      title: '一條龍尋仇八大名人', era: '龍現江湖', bg: 'bamboo', music: 'story', battle: 'ep03',
       cast: ['ytl', 'jk'],
       after: '八人背叛龍族，殺害朝月老者。一條龍的追查，才剛開始。',
       async run(F) {
@@ -211,8 +200,7 @@
           }
           await F.wide(300);
           await hitWith(F, foe, yl, { color: 0xc0c0d0, guard: true });
-          await F.move(i === 7 ? '貫日龍刃' : '龍刃・一閃', '#bfe0ff');
-          await hitWith(F, yl, foe, { anim: i === 7 ? 'm3' : 'm1', color: 0xa0d0ff, kill: true, knock: 70 });
+          await F.sig(yl, foe, { 0: '魚龍百變', 4: '九龍天竅', 7: '貫日龍刃' }[i], { kill: true, knock: 70 });
           await F.wait(400);
           await foe.fade(700);
           foe.hide();
@@ -227,7 +215,7 @@
 
     /* 4 ------------------------------------------------------------------ */
     {
-      title: '天鎖爭奪戰', era: '天宇殺機', bg: 'arena', music: 'story',
+      title: '天鎖爭奪戰', era: '天宇殺機', bg: 'arena', music: 'story', battle: 'ep04',
       cast: ['wds', 'qbrl', 'wfj', 'lzz', 'hamz', 'tbj'],
       after: '天鎖解開黑洞，三尊回歸。江湖再起風雲。',
       async run(F) {
@@ -243,25 +231,23 @@
         await F.focus(R, 520, 0.3, 600);
         await F.say(ql, '你的刀路……怎麼跟我師父那麼像？');
         await F.focus(L, 520, 0.3, 600);
-        await F.say(wd, '像不像，打過便知。');
+        await F.say(wd, '悟嘛……像不像，打過便知。');
 
         F.music('battle', 0.42);
         await F.wide(400);
-        await hitWith(F, ql, wd, { anim: 'm1', color: 0xd8c8a0, guard: true });
-        await hitWith(F, ql, wd, { anim: 'm2', color: 0xd8c8a0, knock: 40 });
+        await F.sig(ql, wd, '狼嚎叉刀', { guard: true });
+        await F.sig(ql, wd, '戰雲狼撲', { knock: 40 });
         await F.say(ql, '哼，也不過如此。');
         await F.focus(L, 520, 0.3, 400);
-        await F.say(wd, '狼崽子，刀不是這樣用的。');
-        await F.move('上乘刀流', '#9fd8ff');
-        await wd.anim('m1');
-        await hitWith(F, wd, ql, { anim: 'm2', color: 0x80d0ff, knock: 70 });
-        await hitWith(F, wd, ql, { anim: 'm3', color: 0xffd060, knock: 90, back: false });
+        await F.say(wd, '狼崽子，刀不是這樣用的。悟嘛？');
+        await F.sig(wd, ql, '刀流大逆轉', { knock: 70 });
+        await F.sig(wd, ql, '金弓刀法', { knock: 90 });
         await F.wait(300);
         await F.two(wd, ql, 0.3, 500);
         await F.say(ql, '這一刀……是師父的刀！你是——');
         await F.say(wd, '為師詐敗易容，就是要看你這些年，刀練到了哪裡。');
         await F.say(ql, '師父！');
-        await F.say(wd, '起來。這場大會，還沒結束。');
+        await F.say(wd, '起來。這場大會，還沒結束——悟嘛。');
         await wd.walk(L - 120, 900); wd.face(1);
         ql.walk(1200, 1200);
 
@@ -281,7 +267,7 @@
         for (const a of three) {
           a.place(C).show(); a.s.setScale(0.6).setAlpha(0); a.s.y = 220;
           const x = [C - 180, C - 20, C + 140][three.indexOf(a)];
-          F.tween({ targets: a.s, x, y: F.fy, scale: 3, alpha: 1, duration: 1400, ease: 'Cubic.Out' });
+          F.tween({ targets: a.s, x, y: F.fy, scale: 2.25, alpha: 1, duration: 1400, ease: 'Cubic.Out' });
           F.tween({ targets: a.shadow, x, duration: 1400 });
           await F.wait(350);
         }
@@ -299,7 +285,7 @@
 
     /* 5 ------------------------------------------------------------------ */
     {
-      title: '預言頂之爭', era: '天宇殺機', bg: 'prophecy', music: 'story',
+      title: '預言頂之爭', era: '天宇殺機', bg: 'prophecy', music: 'story', battle: 'ep05',
       cast: ['ljs', 'wxt'],
       after: '兩卷書略勝一籌。按照約定，失敗者將遭預言殺手狙殺。',
       async run(F) {
@@ -321,26 +307,15 @@
         F.music('battle', 0.38);
         await F.wide(400);
         // each prophecy is a blast of light
-        await F.move('天機・讖言', '#c0a0e8');
-        const s1 = F.aura(wx, 0x9a70ff, 1);
-        await wx.anim('m1');
-        s1();
-        await F.pillar(hy.x, 0x9a70ff, 700);
-        hy.anim('guard');
-        await F.wait(400);
+        await F.sig(wx, hy, '天機・讖言', { guard: true });
         await F.say(hy, '預言要準，先得算準人心。');
-        await F.move('紅雲一氣', '#ff6a50');
-        await cast(F, hy, wx, { color: 0xff5040, count: 3, arc: 30, hit: false });
-        wx.anim('guard');
-        await F.wait(400);
+        await F.sig(hy, wx, '紅雲一氣', { guard: true });
         await F.say(wx, '你出手了，就表示你怕了！');
         await F.focus(C, 520, 0.2, 400);
         await F.say(hy, '我出手，是因為你的第二則預言，我已經替你說完了。');
         await F.say(wx, '……什麼？');
-        await F.move('天書・翻頁', '#ffd0a0');
-        await hy.anim('m1');
-        F.flash(0xfff0d0, 0.6);
-        await F.qi(hy, wx, 0xffd0a0, { count: 4, size: 0.8, knock: 60 });
+        await F.sig(hy, wx, '天書・翻頁', { knock: 60 });
+        await F.sig(hy, wx, '紅傘開殺', { knock: 40 });
         await F.wait(300);
         await F.focus(L, 520, 0.35, 500);
         await F.say(wx, '不……我的預言，怎麼會一則都不中……');
@@ -360,7 +335,7 @@
 
     /* 6 ------------------------------------------------------------------ */
     {
-      title: '悟刀生對五方君', era: '天宇殺機至論皇', bg: 'arena', music: 'story',
+      title: '悟刀生對五方君', era: '天宇殺機至論皇', bg: 'arena', music: 'story', battle: 'ep06',
       cast: ['wds', 'wfj'],
       after: '五方君以碧眼真珠看穿一字刀的死角，擊敗悟刀生。',
       async run(F) {
@@ -371,44 +346,32 @@
         F.caption('天鎖舊地　月夜');
         await F.focus(C, 520, 0.12, 1600);
         await F.narrate('千影一字刀，天下無人能破。五方君輸過一次，從此只想著這一刀。');
-        await F.say(wd, '五方君，你又來了。');
+        await F.say(wd, '悟嘛……五方君，你又來了。');
         await F.focus(R, 500, 0.35, 600);
         await F.say(wf, '我的眼睛，跟不上你的一字刀。');
         await F.say(wf, '所以，我不要這雙眼睛了。');
         await F.say(wd, '……你說什麼？');
         await F.dim(0.7, 600);
         await F.narrate('五方君毀去雙眼，裝上了碧眼真珠。');
-        const glow = F.aura(wf, 0x40ffb0, 0.7);
         await F.dim(0.15, 600);
+        await F.sig(wf, null, '碧眼真珠');
         await F.say(wf, '現在，我看得見了。看得見你刀上的每一道縫。');
 
         F.music('battle', 0.42);
         await F.wide(400);
-        await F.move('千影一字刀', '#9fd8ff');
-        await wd.anim('m1');
-        for (let i = 0; i < 3; i++) {
-          await hitWith(F, wd, wf, { anim: i === 2 ? 'm3' : 'm2', color: 0x80d0ff, guard: true, gap: 100 });
-        }
-        glow();
+        await F.sig(wd, wf, '千影一字刀', { guard: true });
+        await F.sig(wd, wf, '刀流大逆轉', { guard: true });
         await F.focus(L, 520, 0.3, 300);
         await F.say(wd, '每一刀都被擋下……不可能！');
         await F.focus(R, 520, 0.3, 300);
         await F.say(wf, '一字刀快，快在一線。一線之外，就是死角。');
-        await F.move('魔劍貫中三式', '#c0e8ff');
         await F.wide(300);
-        for (const [n, k] of [['一式', 40], ['二式', 60]]) {
-          await F.move(n, '#c0e8ff', 300);
-          await hitWith(F, wf, wd, { anim: 'm1', color: 0x40ffb0, knock: k });
-        }
-        await F.move('三式・貫中', '#40ffb0', 300);
-        await wf.dash(wd.x + 110, 200, 0x40ffb0);
-        await wf.strike('m2', 0.5);
-        F.slowmo(0.12, 900);
-        F.flash(0x40ffb0, 0.7);
-        await F.beam(wf, wd, 0x40ffb0, { kill: true });
+        await F.sig(wf, wd, '旋氣四刀流', { knock: 40 });
+        F.slowmo(0.4, 900);
+        await F.sig(wf, wd, '魔劍貫中三式', { kill: true });
         await F.wait(600);
         await F.focus(wd.x, 540, 0.35, 700);
-        await F.say(wd, '原來……一字刀……也有死角……');
+        await F.say(wd, '原來……一字刀……也有死角……悟……嘛……');
         await F.focus(wf.x, 520, 0.3, 500);
         await F.say(wf, '你的刀沒有錯。錯在世上，終究有人肯拿雙眼來換。');
         await F.wide(1000);
@@ -418,7 +381,7 @@
 
     /* 7 ------------------------------------------------------------------ */
     {
-      title: '無常道圍殺', era: '天宇殺機', bg: 'road', music: 'story',
+      title: '無常道圍殺', era: '天宇殺機', bg: 'road', music: 'story', battle: 'ep07',
       cast: ['ljs', 'lwx', 'zwr', 'dztl', 'yyb', 'zbq', 'sm'],
       after: '兩卷書戰死無常道——實為詐死。這一死，引出了下一部的扶靈之戰。',
       async run(F) {
@@ -442,22 +405,18 @@
 
         F.music('battle', 0.45);
         // waves of attacks from both sides
-        await hitWith(F, zw, hy, { anim: 'm1', color: 0xd0d0ff, guard: true });
-        await F.move('紅雲一氣', '#ff6a50');
-        await cast(F, hy, zw, { color: 0xff5040, count: 2 });
+        await F.sig(zw, hy, '八卦羅帳', { guard: true });
+        await F.sig(hy, zw, '紅雲一氣');
         hy.face(1);
-        await cast(F, dz, hy, { anim: 'm1', color: 0x60ff60, count: 2, hit: false });
-        hy.anim('guard'); F.burst(hy.chest.x, hy.chest.y, 0x60ff60, 1); await F.wait(300);
-        await hitWith(F, hy, yy, { color: 0xff5040 });
-        await hitWith(F, sm, hy, { anim: 'm1', color: 0xe0b060, knock: 30 });
-        await hitWith(F, zb, hy, { anim: 'm2', color: 0xff4040, knock: 30 });
+        await F.sig(dz, hy, '毒咒', { guard: true });
+        await F.sig(hy, yy, '純陽化體', { knock: 40 });
+        await F.sig(sm, hy, '穿沙破魂', { knock: 30 });
+        await F.sig(zb, hy, '殘肢爪', { knock: 30 });
+        await F.sig(lw, hy, '無形掌', { knock: 30 });
+        await F.sig(yy, hy, '勾魂', { knock: 20 });
         await F.focus(C, 520, 0.3, 300);
         await F.say(hy, '……好，好一個七大先天。');
-        await F.move('萬道紅雲', '#ff4030');
-        const s = F.aura(hy, 0xff4030, 1.4);
-        await hy.anim('m1');
-        s();
-        await F.rain(150, 1230, 0xff4030, { n: 50, ms: 1800 });
+        await F.sig(hy, { x: C, y: F.fy - 80 }, '萬道紅雲');
         for (const f of foes) f.hit(30);
         await F.wait(600);
         await F.say(yy, '他的內力見底了！一起上！');
@@ -492,7 +451,7 @@
 
     /* 8 ------------------------------------------------------------------ */
     {
-      title: '天宇麟池扶靈戰', era: '天宇論皇 第一集', bg: 'linchi', music: 'story',
+      title: '天宇麟池扶靈戰', era: '天宇論皇 第一集', bg: 'linchi', music: 'story', battle: 'ep08',
       cast: ['yhh', 'hplz', 'sgcx', 'sm', 'yyb', 'dztl', 'zwr'],
       after: '三場單挑，正道全勝。七大先天折損過半。',
       async run(F) {
@@ -523,13 +482,10 @@
         await yh.walk(L + 40, 500); await sm.walk(R - 40, 500);
         await F.two(yh, sm, 0.2);
         await F.move('第一戰', '#ffe070');
-        await hitWith(F, sm, yh, { anim: 'm1', color: 0xe0b060, guard: true });
-        await cast(F, sm, yh, { anim: 'm2', color: 0xe0b060, count: 2, knock: 30 });
+        await F.sig(sm, yh, '穿沙破魂', { guard: true });
+        await F.sig(sm, yh, '沙暴', { knock: 30 });
         await F.say(yh, '沙子進眼睛了……換我。');
-        await F.move('流星墜星', '#ffe070');
-        await yh.anim('m1');
-        await F.rain(sm.x - 60, sm.x + 60, 0xffe060, { n: 14, ms: 900, size: 1.2 });
-        await F.impact(sm, 0xffe060, { kill: true, knock: 60 });
+        await F.sig(yh, sm, '流星墜星', { kill: true, knock: 60 });
         await F.say(yh, '收工。');
         sm.fade(800);
         yh.walk(380, 700);
@@ -541,10 +497,9 @@
         await F.move('第二戰', '#ff8a70');
         await F.say(yy, '陰陽二氣，看你擋哪一邊。');
         await F.say(hp, '囉嗦。笑盡天下，就是笑你這款的。');
-        await cast(F, yy, hp, { anim: 'm2', color: 0xffffff, count: 2, arc: 40, hit: false });
-        hp.anim('guard'); await F.wait(300);
-        await hitWith(F, hp, yy, { anim: 'm2', color: 0xff6040 });
-        await hitWith(F, hp, yy, { anim: 'm3', color: 0xff6040, kill: true, knock: 70 });
+        await F.sig(yy, hp, '陰陽轉', { guard: true });
+        await F.sig(hp, yy, '夜龍一炬');
+        await F.sig(hp, yy, '笑盡天下', { kill: true, knock: 70 });
         F.slowmo(0.2, 600);
         await F.say(hp, '胸口一個洞，看你還陰不陰、陽不陽。');
         yy.fade(800);
@@ -558,15 +513,10 @@
         await F.say(dz, '獨臂的，一隻手打兩個？');
         await F.say(sg, '一隻手，夠了。');
         await F.gust(1, 0xa8d0ff);
-        await cast(F, dz, sg, { anim: 'm1', color: 0x60ff60, count: 2, hit: false });
-        sg.anim('guard'); await F.wait(300);
-        await hitWith(F, zw, sg, { anim: 'm1', color: 0xd0d0ff, guard: true });
-        await F.move('怒雨閃電', '#a8d0ff');
-        F.dim(0.4, 300);
-        await sg.anim('m1');
-        await F.rain(dz.x - 160, zw.x + 60, 0xa8d0ff, { n: 30, ms: 1000 });
-        F.dim(0, 400);
-        await hitWith(F, sg, dz, { anim: 'm2', color: 0xa8d0ff, kill: true, knock: 60, back: false });
+        await F.sig(dz, sg, '頭顱飛擊', { guard: true });
+        await F.sig(zw, sg, '八卦羅帳', { guard: true });
+        await F.sig(sg, dz, '怒雨飛龍', { knock: 40 });
+        await F.sig(sg, dz, '殘心一劍', { kill: true, knock: 60 });
         await F.impact(zw, 0xa8d0ff, { knock: 120 });
         await F.say(zw, '你……你等著！');
         await zw.walk(1500, 900);
@@ -579,7 +529,7 @@
 
     /* 9 ------------------------------------------------------------------ */
     {
-      title: '三聖戰愛三千', era: '天宇論皇 第一集', bg: 'linchi', music: 'story',
+      title: '三聖戰愛三千', era: '天宇論皇 第一集', bg: 'linchi', music: 'story', battle: 'ep09',
       cast: ['qdh', 'jhl', 'wgt', 'asq'],
       after: '如來開光與四象歸一，都被愛三千的無竅之體化解。',
       async run(F) {
@@ -603,33 +553,21 @@
 
         F.music('battle', 0.4);
         await F.wide(400);
-        await F.move('如來開光', '#ffe080');
-        const s1 = F.aura(jh, 0xffe080, 1.2);
-        await jh.anim('m3');
-        s1();
-        await F.pillar(aq.x, 0xffe8a0, 800, 1.2);
-        await F.wait(200);
+        await F.sig(jh, aq, '如來開光', { pass: true });
+        await F.sig(jh, aq, '釋迦金卍', { pass: true });
         aq.anim('m1');
         await F.focus(R, 520, 0.3, 300);
         await F.say(aq, '暖暖的，好舒服喔。');
         await F.say(jh, '……佛光入體，竟然無處著力？');
         await F.wide(300);
-        await F.move('四象歸一', '#b8ffd0');
-        await qd.anim('m1');
-        const pts = [[-90, -100], [90, -100], [-90, 40], [90, 40]];
-        await Promise.all(pts.map(([dx, dy], i) => F.qi(qd, { x: aq.x + dx, y: F.fy - 120 + dy }, [0x80ffc0, 0x80c0ff, 0xffe080, 0xff8080][i], { hit: false, size: 0.9 })));
-        await F.qi({ chest: { x: aq.x, y: F.fy - 300 }, dir: 1 }, aq, 0xffffff, { size: 1.8, hit: false });
-        F.flash(0xffffff, 0.6);
-        await F.wait(300);
+        await F.sig(qd, aq, '四象歸一', { pass: true });
+        await F.sig(wg, aq, '儒道傳音', { pass: true });
+        await F.sig(aq, null, '無竅之體');
         await F.focus(R, 520, 0.3, 300);
         await F.say(aq, '無竅之體，沒有門，也沒有窗。你們的氣，進不來的。');
         await F.say(qd, '可惡！');
-        await F.move('綾羅小擺', '#ff90c8');
         await F.wide(300);
-        await aq.dash(jh.x + 110, 220, 0xff90c8);
-        await aq.strike('m2', 0.5);
-        F.slash(jh, -1, 0xff90c8);
-        await F.impact(jh, 0xff90c8, { knock: 80 });
+        await F.sig(aq, jh, '綾羅小擺', { knock: 80, stay: true });
         await aq.dash(R, 320, 0xff90c8);
         aq.face(-1);
         await F.focus(L, 520, 0.25, 400);
@@ -645,7 +583,7 @@
 
     /* 10 ----------------------------------------------------------------- */
     {
-      title: '屠龍日', era: '天宇論皇', bg: 'fire', music: 'story',
+      title: '屠龍日', era: '天宇論皇', bg: 'fire', music: 'story', battle: 'ep10',
       cast: ['qdh', 'bxs', 'ald'],
       after: '道聖為獨霸武道襲殺龍族。圓龍不像僧、憨龍阿蘭多遇害。',
       async run(F) {
@@ -669,30 +607,21 @@
         F.music('battle', 0.45);
         await F.wide(400);
         await hitWith(F, bx, qd, { anim: 'm1', color: 0xffc040, guard: true });
-        await hitWith(F, ad, qd, { anim: 'm1', color: 0xc080ff, guard: true });
+        await F.sig(ad, qd, '紫電鎚', { guard: true });
         await F.say(ad, '他、他怎麼都打不動！');
-        await F.move('道聖・太虛', '#b8ffd0');
-        const s = F.aura(qd, 0x90ffc0, 1.2);
-        await qd.anim('m1');
-        s();
-        await cast(F, qd, ad, { anim: 'm2', color: 0x90ffc0, count: 3, arc: 30, knock: 70 });
+        await F.sig(qd, ad, '六識拂塵', { knock: 70 });
         await F.say(bx, '阿蘭多！');
-        await F.move('圓龍・金環', '#ffc860');
-        await bx.anim('m1');
-        await hitWith(F, bx, qd, { anim: 'm2', color: 0xffc040, knock: 40 });
+        await F.sig(bx, qd, '圓月雙環', { knock: 40 });
         await F.focus(L, 520, 0.3, 300);
         await F.say(qd, '有點本事。可惜，就這麼一點。');
         await F.wide(300);
-        await qd.dash(bx.x - 110, 200, 0x90ffc0);
-        await qd.strike('attack', 0.5);
-        F.slowmo(0.15, 900);
-        F.flash(0x90ffc0, 0.6);
-        await F.impact(bx, 0x90ffc0, { kill: true, knock: 70 });
+        F.slowmo(0.5, 1500);
+        await F.sig(qd, bx, '四象歸一', { kill: true, knock: 70 });
         await F.wait(300);
         await F.focus(ad.x, 520, 0.3, 400);
         await F.say(ad, '大哥——！');
-        await hitWith(F, ad, qd, { anim: 'm2', color: 0xc080ff, knock: 20 });
-        await cast(F, qd, ad, { anim: 'm1', color: 0x90ffc0, beam: true, kill: true });
+        await F.sig(ad, qd, '紫電鎚', { knock: 20 });
+        await F.sig(qd, ad, '六識拂塵', { kill: true });
         await F.wait(800);
         await F.focus(qd.x, 520, 0.3, 700);
         await F.say(qd, '從今以後，江湖只聽道聖一家。');
@@ -704,13 +633,12 @@
 
     /* 11 ----------------------------------------------------------------- */
     {
-      title: '西嶽之戰', era: '天宇魔空', bg: 'xiyue', music: 'story',
-      cast: ['lx', 'sstl', 'skwh', 'xjl', 'ztb'],
+      title: '西嶽之戰', era: '天宇魔空', bg: 'xiyue', music: 'story', battle: 'ep11',
+      cast: ['lx', 'skwh', 'xjl', 'ztb'],
       after: '命皇自爆失敗，死於藍霞之手。造天筆窺探藍霞，被金光所傷而失明。',
       async run(F) {
         const xj = F.actor('xjl', 980, { face: -1, color: '#fff0a0' });
         const lx = F.actor('lx', -80, { face: 1, color: '#a0ffff' });
-        const st = F.actor('sstl', -160, { face: 1, color: '#e8e0a0', name: '三色天羅' });
         const wh = F.actor('skwh', -240, { face: 1, color: '#ffb070', name: '時空五虎' });
         F.caption('西嶽　數理命皇山門');
         await F.focus(C, 300, 0.15, 0);
@@ -718,7 +646,7 @@
         await F.narrate('時空長城軍師藍霞，率長城大軍進攻西嶽。');
         await F.narrate('五皇各懷心思，沒有一人前來支援。');
         await F.focus(C, 520, 0.05, 1400);
-        wh.walk(260, 1800); st.walk(380, 1900); await lx.walk(L + 40, 2000);
+        wh.walk(300, 1800); await lx.walk(L + 40, 2000);
         await F.focus(R, 520, 0.3, 500);
         await F.say(xj, '藍霞……命盤上早有這一劫。');
         await F.focus(L + 40, 500, 0.3, 500);
@@ -728,15 +656,12 @@
 
         F.music('battle', 0.45);
         await F.wide(300);
-        await F.narrate('時空五虎攻向山門，被雙龍牽制在外。');
-        wh.walk(-160, 900);
-        await F.move('梵天命盤', '#fff0a0');
-        await cast(F, xj, st, { anim: 'm1', color: 0xffe060, count: 3, arc: 30, knock: 40 });
-        await F.say(st, '黃、黑、白，三色齊出！');
-        await cast(F, st, xj, { anim: 'm2', color: 0xffe080, count: 3, knock: 40 });
-        await F.move('藍霞・一彩', '#a0ffff');
-        await lx.anim('m1');
-        await cast(F, lx, xj, { anim: 'm3', color: 0x80ffff, beam: true });
+        await F.say(wh, '山門擋路，撲殺開道！');
+        await F.sig(wh, xj, '五虎撲殺', { knock: 30 });
+        await F.sig(xj, wh, '梵天命盤', { knock: 60 });
+        await F.say(wh, '好硬的命盤……');
+        await F.sig(lx, xj, '暴風雪冰枯血', { knock: 40 });
+        await F.sig(lx, xj, '地支噴泉', { knock: 30 });
         await F.focus(R, 520, 0.35, 400);
         await F.say(xj, '西嶽……不能在我手上斷送！');
         await F.say(xj, '要走，一起走！');
@@ -746,22 +671,16 @@
         await F.focus(L + 40, 500, 0.35, 300);
         await F.say(lx, '自爆？太慢了。');
         s();
-        await lx.dash(xj.x - 110, 200, 0x80ffff);
-        await lx.strike('m2', 0.5);
-        F.slowmo(0.15, 900);
-        await F.impact(xj, 0x80ffff, { kill: true, knock: 70 });
+        await F.sig(lx, xj, '送終三步行', { kill: true, knock: 70 });
         await F.wait(700);
         // 造天筆 looks at 藍霞 with 孔子眼
         const zt = F.actor('ztb', 1460, { face: -1, color: '#c0e0ff' });
         await zt.walk(1180, 1600);
         await F.focus(1180, 500, 0.35, 500);
         await F.say(zt, '來遲一步……藍霞，讓我看看你的底細。');
-        await F.move('孔子眼', '#c0e0ff');
-        const s2 = F.aura(zt, 0xc0e0ff, 0.8);
-        await zt.anim('m1');
+        await F.sig(zt, null, '孔子眼');
         await F.focus(lx.x, 480, 0.3, 300);
         await F.say(lx, '想看我？那就看清楚。');
-        s2();
         F.flash(0xfff0b0, 1, 900);
         await F.beam(lx, zt, 0xffe080, { hit: false });
         await zt.hit(30);
@@ -769,14 +688,14 @@
         await F.say(zt, '啊——我的眼睛！');
         await F.say(lx, '有些東西，看了就要付代價。');
         await F.wide(900);
-        lx.walk(-120, 2000); st.walk(-200, 2000);
+        lx.walk(-120, 2000); wh.walk(-200, 2000);
         await F.narrate('命皇自爆失敗，被藍霞所殺。造天筆以孔子眼窺探藍霞，反被金光所傷，雙目失明。');
       },
     },
 
     /* 12 ----------------------------------------------------------------- */
     {
-      title: '聖影戰魔空', era: '天宇魔空', bg: 'waste', music: 'story',
+      title: '聖影戰魔空', era: '天宇魔空', bg: 'waste', music: 'story', battle: 'ep12',
       cast: ['ztb', 'mk'],
       after: '魔空修成萬幻魔體。據記載，聖影落敗。',
       async run(F) {
@@ -799,45 +718,24 @@
 
         F.music('battle', 0.45);
         await F.wide(300);
-        await F.move('滿天神字', '#ffe8a0');
-        await zt.anim('m1');
-        await F.qi(zt, mk, 0xffe080, { count: 5, size: 0.7, arc: 40, hit: false });
-        // the blows pass through: 萬幻魔體
-        mk.s.setAlpha(0.4);
-        await F.wait(300);
-        mk.s.setAlpha(1);
+        await F.sig(zt, mk, '滿天神字', { pass: true });
         await F.focus(R, 520, 0.3, 300);
         await F.say(mk, '打中了嗎？再「看」清楚一點。');
-        await F.move('萬幻魔體', '#ff9ae0');
-        await mk.anim('m1');
-        const ghosts = [-220, -110, 110].map((dx) => {
-          const g = F.actor('mk', mk.x + dx, { face: -1 });
-          g.s.setAlpha(0.55).setTint([0xff80ff, 0x80ffff, 0xffff80][Math.abs(dx) % 3]);
-          return g;
-        });
-        await F.wait(500);
+        await F.sig(mk, null, '萬幻魔體');
         await F.wide(300);
-        for (const g of ghosts) {
-          await hitWith(F, g, zt, { anim: 'm2', color: 0xff80ff, knock: 30 });
-          g.fade(300);
-        }
+        await F.sig(mk, zt, '萬幻魔體', { knock: 30, quiet: true });
+        await F.sig(mk, zt, '白骨鳥', { knock: 30 });
         await F.focus(L, 520, 0.3, 300);
         await F.say(zt, '哪一個是真身……哪一個是幻影……');
-        await F.move('一揮長虹', '#c0e0ff');
-        const g2 = F.aura(zt, 0xc0e0ff, 1.3);
-        await zt.anim('m3');
-        g2();
-        await cast(F, zt, mk, { anim: 'm2', color: 0xc0e0ff, beam: true, hit: false });
+        await F.sig(zt, mk, '七孔鳳凰筆', { pass: true });
         mk.s.setAlpha(0.3);
         await F.wait(300);
         mk.place(zt.x + 120).face(-1);
         mk.s.setAlpha(1);
         await F.focus(L + 60, 520, 0.35, 200);
         await F.say(mk, '我在這裡。');
-        await mk.strike('m3', 0.5);
-        F.slowmo(0.15, 1000);
-        F.flash(0xff80ff, 0.8);
-        await F.impact(zt, 0xff80ff, { kill: true, knock: 90 });
+        F.slowmo(0.5, 1200);
+        await F.sig(mk, zt, '鳳凰浴火', { kill: true, knock: 90 });
         zt.s.clearTint();
         await F.wait(800);
         await F.focus(zt.x, 540, 0.35, 700);
@@ -851,7 +749,7 @@
 
     /* 13 ----------------------------------------------------------------- */
     {
-      title: '山川之父破盒戰真佛', era: '天宇魔空 結尾', bg: 'temple', music: 'story',
+      title: '山川之父破盒戰真佛', era: '天宇魔空 結尾', bg: 'temple', music: 'story', battle: 'ep13',
       cast: ['sczf', 'zf'],
       after: '四德聖珠四散天宇——故事，接到下一部《天宇殘珠》。',
       async run(F) {
@@ -881,7 +779,6 @@
         F.music('battle', 0.45);
         await F.wide(300);
         await sc.walk(R, 900);
-        await F.move('四德聖珠', '#fff0c0');
         const beads = [0, 1, 2, 3].map((i) => {
           const b = F.world(F.add.image(zf.x, zf.chest.y, 'glow').setScale(0.5).setBlendMode('ADD').setDepth(12)
             .setTint([0xffffff, 0xffe080, 0x80ffc0, 0xff9090][i]));
@@ -893,17 +790,13 @@
           t += 0.05;
           beads.forEach((b, i) => { b.x = zf.x + Math.cos(t + i * Math.PI / 2) * 70; b.y = zf.chest.y + Math.sin(t + i * Math.PI / 2) * 24; });
         } });
-        await zf.anim('m1');
-        await cast(F, zf, sc, { anim: 'm2', color: 0xffe8a0, count: 4, arc: 50, knock: 40 });
-        await cast(F, sc, zf, { anim: 'm1', color: 0xa060ff, count: 2, hit: false });
-        zf.anim('guard'); F.burst(zf.chest.x, zf.chest.y, 0xffe8a0, 1.2);
-        await F.wait(400);
+        await F.sig(zf, sc, '四德聖珠', { knock: 40 });
+        await F.sig(sc, zf, '黑淵秘錄', { guard: true });
+        await F.sig(zf, sc, '五葉蓮花', { knock: 30 });
+        await F.sig(zf, null, '萬佛聖衣');
         await F.focus(R, 520, 0.35, 300);
         await F.say(sc, '佛珠護體？那我就連珠帶人，一起刺穿！');
-        await F.move('滅佛鬼叉', '#c8a0ff');
-        await sc.anim('m3');
-        await sc.dash(zf.x + 100, 180, 0xa060ff);
-        await sc.strike('attack', 0.5);
+        await F.sig(sc, zf, '滅佛鬼叉', { hit: false });
         F.slowmo(0.12, 1200);
         F.flash(0xa060ff, 0.9);
         F.burst(zf.chest.x, zf.chest.y, 0xa060ff, 2);

@@ -23,6 +23,11 @@ OUT = ROOT / "assets"
 DUEL = ROOT.parent / "hongyun-duel" / "raw"   # 兩卷書 and the swordsman come from the duel game
 
 STD = ["idle", "walk", "attack", "guard", "hurt", "death", "victory", "m1", "m2", "m3"]
+# redone clips in the 天宇 roster (tianyu-roster's roster.json "animmap"): our name -> the better PixelLab clip
+ANIMMAP = {
+    "lzz": {"attack": "attackx", "m1": "m1x"}, "hamz": {"m3": "m3x"}, "zwr": {"m2": "m2x"}, "yhh": {"attack": "attack2"},
+    "wfj": {"attack": "attackx"}, "jhl": {"attack": "attackx"}, "mp": {"m1": "m1x"}, "yjr": {"m1": "m1x"},
+}
 # characters whose PixelLab names differ: (source folder, direction, {our name: their name})
 EXTRA = {
     "ljs": (DUEL / "hy", "west", {"idle": "battle_idle", "walk": "walk", "attack": "attack", "guard": "guard",
@@ -93,7 +98,8 @@ def main():
         else:
             folder = RAW / "chars" / key
             for name in STD:
-                fr = frames_of(folder, name, "west")
+                alt = ANIMMAP.get(key, {}).get(name)
+                fr = (frames_of(folder, alt, "west") if alt else []) or frames_of(folder, name, "west")
                 if fr:
                     anims[name] = fr
         if "idle" not in anims:

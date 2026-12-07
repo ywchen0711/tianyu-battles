@@ -37,6 +37,12 @@ playing from there.
   depth-of-field backdrop, drifting mist and particles, bloom and a vignette. It gives the scripts actors
   (walk, dash, strike, hit, die) and effects (qi blasts, beams, sword arcs, light pillars, red-cloud rain, a black hole).
 - `js/films.js` holds the thirteen scripts.
+- `js/moves.js` stages every named move with its own art and motion (`assets/fx/`, one PixelLab image per
+  move): 龍尊天威's golden dragon, 四象歸一's four beasts closing in, 萬道紅雲 raining red clouds, 送終三步行's three
+  frozen footprints, 萬幻魔體's phantom copies, and so on. Each film has its own battle theme (`assets/audio/epNN.mp3`).
+- Videos: `node tools/record.mjs <ep>` plays a film in headless Chrome on a virtual clock, one frame at a time,
+  and logs its sounds; `python tools/mix_audio.py <ep>` mixes the sound back in and writes a 1080p MP4 to
+  `video/` (not committed). Needs Chrome, ffmpeg and puppeteer-core.
 - All characters, backdrops and music were made with [PixelLab](https://pixellab.ai). `tools/fetch_cast.py`
   downloads the characters listed in `tools/cast.json` into `raw/` (not committed), and `tools/build_assets.py`
   packs them into `assets/chars/` with generated normal maps.

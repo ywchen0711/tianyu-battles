@@ -31,3 +31,4 @@ html, body {
 .lobby:hover {
   opacity: 1;
 }
+.rec .lobby { display: none; }

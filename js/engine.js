@@ -7,13 +7,46 @@
 (() => {
   'use strict';
 
-  const W = 1376, H = 768, BS = 2, CS = 3;     // canvas; backdrops are 688x384 at x2, sprites at x3
+  const W = 1376, H = 768, BS = 2, CS = 2.25;   // characters at 3/4 of the old x3 (finer pixels)
+  // Per-character display scale so heads come out about the same size on screen: the PixelLab cast mixes
+  // big-headed figures (~2.5 heads tall) with slimmer ones (~3.5); the big-headed draw a little smaller,
+  // the slim a little larger, so heights differ some but proportions read alike.
+  const BODY = {
+    ald: 0.92, asq: 0.94, bxs: 0.92, dztl: 0.92, lwx: 0.9, lzz: 0.94, mk: 0.94, sm: 0.92, yjr: 0.94, wgt: 0.95,
+    skwh: 0.94, tbj: 0.94, zwr: 0.95, mp: 0.96, ljs: 0.96,
+    wds: 1.04, hamz: 1.08, sczf: 1.08, zf: 1.06, jk: 1.06, wfj: 1.06, qdh: 1.05, ytl: 1.05, xjl: 1.04,
+  };     // canvas; backdrops are 688x384 at x2, sprites at x3
   const SERIF = '"Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif';
   const BRUSH = '"LXGW WenKai TC", "Noto Serif TC", "PingFang TC", serif';
   const NUM = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾', '拾壹', '拾貳', '拾參'];
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const params = new URLSearchParams(location.search);
+  // ?rec: record mode for tools/record.mjs. Time runs on a virtual clock that the recorder steps one frame
+  // at a time; sound is not played but logged (window.__rec), and tools/mix_audio.py rebuilds it.
+  const REC = params.has('rec');
+  if (REC) installVirtualClock();
+
+  function installVirtualClock() {
+    let now = 0, rafs = [], timers = [], tid = 1;
+    performance.now = () => now;
+    const t0 = Date.now();
+    Date.now = () => t0 + now;
+    window.requestAnimationFrame = (cb) => { rafs.push(cb); return rafs.length; };
+    window.cancelAnimationFrame = () => {};
+    window.setTimeout = (fn, ms = 0, ...a) => { const id = tid++; timers.push({ id, at: now + (ms || 0), fn, a }); return id; };
+    window.clearTimeout = (id) => { timers = timers.filter((t) => t.id !== id); };
+    window.__rec = { events: [], recording: false, done: false, start: 0 };
+    window.__step = (dt) => {
+      now += dt;
+      const due = timers.filter((t) => t.at <= now);
+      timers = timers.filter((t) => t.at > now);
+      due.forEach((t) => { try { t.fn(...t.a); } catch (e) { console.error(e); } });
+      const cbs = rafs; rafs = [];
+      cbs.forEach((cb) => cb(now));
+      return { t: now, recording: window.__rec.recording, done: window.__rec.done };
+    };
+  }
 
   // per backdrop: foot line, ambient light, key light [x, y, radius, colour, intensity], mist tint, particles
   const STAGES = {
@@ -176,8 +209,9 @@
       this.film = film; this.key = key; this.meta = meta;
       this.name = opt.name || meta.name.split(' ').pop();
       this.color = opt.color || '#ffcf8a';
-      const sc = (opt.scale || 1) * CS;
-      this.shadow = film.world(film.add.image(x, film.fy + 2, 'shadow').setScale(2.4 * (opt.scale || 1), 2).setDepth(9));
+      const body = (opt.scale || 1) * (BODY[key] || 1);
+      const sc = body * CS;
+      this.shadow = film.world(film.add.image(x, film.fy + 2, 'shadow').setScale(1.8 * body, 1.5).setDepth(9));
       this.s = film.world(film.add.sprite(x, film.fy, key, 0).setScale(sc).setOrigin(0.5, meta.foot / meta.cell)
         .setDepth(10 + (opt.depth || 0)).setPipeline('Light2D'));
       if (opt.tint) this.s.setTint(opt.tint);
@@ -301,7 +335,8 @@
         if (!m) { console.warn('missing sprite sheet', k); continue; }
         if (!this.textures.exists(k)) this.load.spritesheet(k, [`assets/chars/${k}.png`, `assets/chars/${k}_n.png`], { frameWidth: m.cell, frameHeight: m.cell });
       }
-      for (const k of ['battle', 'story']) if (!this.cache.audio.exists(k)) this.load.audio(k, `assets/audio/${k}.mp3`);
+      for (const k of new Set(['story', d.battle || 'battle'])) if (!this.cache.audio.exists(k)) this.load.audio(k, `assets/audio/${k}.mp3`);
+      this.preloadMoves();
       for (const k of ['slash', 'hit', 'qi', 'guard', 'break', 'click']) if (!this.cache.audio.exists(k)) this.load.audio(k, `assets/audio/${k}.wav`);
       const bar = this.add.rectangle(W / 2 - 200, H / 2, 0, 4, 0xffcf8a).setOrigin(0, 0.5);
       txt(this, W / 2, H / 2 - 30, `${NUM[this.ep]}　${d.title}`, 30, '#f6ead2', BRUSH).setOrigin(0.5);
@@ -342,6 +377,8 @@
       this.input.on('pointerdown', () => { if (this.onAnyKey) this.onAnyKey(); });
       this.cameras.main.fadeIn(500);
       this.uiCam.fadeIn(500);
+      this.musicObjs = [];
+      if (REC) { window.__rec.recording = true; window.__rec.start = performance.now(); }
       this.run();
     }
 
@@ -361,7 +398,10 @@
     ui(o) { this.cameras.main.ignore(o); return o; }
     wait(ms) { return new Promise((r) => this.time.delayedCall(ms, () => (this.over ? null : r()))); }
     tween(cfg) { return new Promise((r) => this.tweens.add({ ...cfg, onComplete: r })); }
-    sfx(key, volume = 0.6) { this.sound.play(key, { volume }); }
+    sfx(key, volume = 0.6) {
+      if (REC) { window.__rec.events.push({ t: performance.now(), type: 'sfx', key, vol: volume }); return; }
+      this.sound.play(key, { volume });
+    }
     get fy() { return this.st.fy; }
 
     // build (or swap to) a backdrop with its lights, mist and particles
@@ -425,6 +465,9 @@
     }
 
     update(time, dt) {
+      if (REC && window.__rec.recording && this.musicObjs) {
+        for (const m of this.musicObjs) if (!m.gone) window.__rec.events.push({ t: performance.now(), type: 'music', key: m.key, id: m.recId, vol: m.volume });
+      }
       if (!this.mist) return;
       this.mist.tilePositionX += dt * 0.012;
       this.mist2.tilePositionX -= dt * 0.02;
@@ -449,11 +492,14 @@
     two(a, b, zoom = 0.15, ms = 600) { return this.focus((a.x + b.x) / 2, this.fy - 150, zoom, ms); }
 
     music(name, volume = 0.4, fade = 1200) {
+      if (name === 'battle') name = this.def.battle || 'battle';   // each film has its own battle theme
       if (this.bgm?.key === name) { this.tweens.add({ targets: this.bgm, volume, duration: fade }); return; }
       const old = this.bgm;
-      if (old) this.tweens.add({ targets: old, volume: 0, duration: fade, onComplete: () => old.destroy() });
+      if (old) this.tweens.add({ targets: old, volume: 0, duration: fade, onComplete: () => { old.gone = true; old.destroy(); } });
       this.bgm = this.sound.add(name, { loop: true, volume: 0 });
+      this.bgm.recId = (this.recId = (this.recId || 0) + 1);
       this.bgm.play();
+      (this.musicObjs = this.musicObjs || []).push(this.bgm);
       this.tweens.add({ targets: this.bgm, volume, duration: fade });
     }
 
@@ -481,6 +527,7 @@
       const skip = this.ui(txt(this, W - 18, 32, 'Esc 回目錄', 16, '#bfae9a', SERIF, { strokeThickness: 0 }).setOrigin(1, 0.5).setDepth(91)
         .setInteractive({ useHandCursor: true }));
       skip.on('pointerdown', (p, x, y, ev) => { ev.stopPropagation(); this.leave(); });
+      if (REC) skip.setVisible(false);
       this.tween({ targets: this.barTop, y: 0, duration: 700, ease: 'Cubic.Out' });
       this.tween({ targets: this.barBot, y: H - 80, duration: 700, ease: 'Cubic.Out' });
     }
@@ -501,7 +548,7 @@
       const n = this.ui(txt(this, W / 2, H / 2 - 92, `第${NUM[this.ep]}戰`, 24, '#c9a25a', SERIF, { letterSpacing: 6 }).setOrigin(0.5).setAlpha(0).setDepth(97));
       const t = this.ui(txt(this, W / 2, H / 2 - 18, d.title, 66, '#ffe8c8', BRUSH, { strokeThickness: 8 }).setOrigin(0.5).setAlpha(0).setDepth(97));
       const e = this.ui(txt(this, W / 2, H / 2 + 56, `出自〔${d.era}〕`, 22, '#d8c6a8').setOrigin(0.5).setAlpha(0).setDepth(97));
-      this.music(d.music || 'story', 0.32);
+      this.music('story', 0.32);
       await this.tween({ targets: [ink, n, t, e], alpha: 1, duration: 900 });
       await this.wait(1900);
       await this.tween({ targets: [ink, n, t, e, black], alpha: 0, duration: 900 });
@@ -777,6 +824,12 @@
       await this.tween({ targets: objs[0], fillAlpha: 0.75, duration: 900 });
       u(txt(this, W / 2, H / 2 - 120, '完', 96, '#ffe8c8', BRUSH, { strokeThickness: 10 }).setOrigin(0.5).setDepth(93));
       if (this.def.after) u(txt(this, W / 2, H / 2 - 20, this.def.after, 22, '#e0d0b8', BRUSH, { align: 'center', wordWrap: { width: 900, useAdvancedWrap: true } }).setOrigin(0.5).setDepth(93));
+      if (REC) {
+        u(txt(this, W / 2, H / 2 + 90, '天宇布袋戲非官方同人作品．人物屬天宇布袋戲', 18, '#bfae9a').setOrigin(0.5).setDepth(93));
+        this.music(this.bgm?.key || 'story', 0, 3500);
+        this.time.delayedCall(4500, () => { window.__rec.done = true; });
+        return;
+      }
       if (this.chain && next !== null) {
         u(txt(this, W / 2, H / 2 + 110, `下一戰：${films[next].title}`, 24, '#ffcf8a').setOrigin(0.5).setDepth(93));
         this.time.delayedCall(3500, () => this.scene.start('film', { ep: next, chain: true }));
@@ -804,11 +857,14 @@
   }
 
   window.addEventListener('load', () => {
-    const start = () => new Phaser.Game({
+    if (REC) document.body.classList.add('rec');
+    window.installMoves(Film);
+    const start = () => (window.__game = new Phaser.Game({
       type: Phaser.WEBGL, width: W, height: H, parent: 'game', backgroundColor: '#000000', pixelArt: true,
+      render: { preserveDrawingBuffer: REC }, audio: REC ? { noAudio: true } : {},
       scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
       scene: [Menu, Film],
-    });
+    }));
     // wait for the web fonts so the first texts use them
     if (document.fonts && document.fonts.load) {
       Promise.all([document.fonts.load('40px "LXGW WenKai TC"'), document.fonts.load('20px "Noto Serif TC"')]).finally(start);
