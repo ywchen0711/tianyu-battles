@@ -1,0 +1,42 @@
+# 天宇名戰錄 · Thirteen Battles of Tianyu
+
+Thirteen short HD-2D pixel films of the famous battles of the Taiwanese puppet show **天宇布袋戲**, told in story
+order, from the 三尊 duel on 武魁峰 before the series began to 山川之父 breaking out of the 七曜佛盒 at the end of
+《天宇魔空》. They have subtitles and no voices.
+
+This is an unofficial fan work. The characters and story belong to 天宇布袋戲. The dialogue was written for
+these films, and no 詩號 are quoted. All text is in Traditional Chinese.
+
+**Watch:** https://ywchen0711.github.io/tianyu-battles/
+
+| | 戰役 | 出自 |
+|---|---|---|
+| 1 | 武魁峰三尊約戰 | 前史 |
+| 2 | 后妃之戰 | 前史 |
+| 3 | 一條龍尋仇八大名人 | 龍現江湖 |
+| 4 | 天鎖爭奪戰 | 天宇殺機 |
+| 5 | 預言頂之爭 | 天宇殺機 |
+| 6 | 悟刀生對五方君 | 天宇殺機至論皇 |
+| 7 | 無常道圍殺 | 天宇殺機 |
+| 8 | 天宇麟池扶靈戰 | 天宇論皇 |
+| 9 | 三聖戰愛三千 | 天宇論皇 |
+| 10 | 屠龍日 | 天宇論皇 |
+| 11 | 西嶽之戰 | 天宇魔空 |
+| 12 | 聖影戰魔空 | 天宇魔空 |
+| 13 | 山川之父破盒戰真佛 | 天宇魔空 |
+
+## Controls
+
+Pick a battle on the title screen, or 「十三戰連播」 to watch them all in order. During a film any key or tap
+finishes the current subtitle, and Esc goes back to the list. `?ep=5` opens a film directly; add `&all` to keep
+playing from there.
+
+## How it is made
+
+- `js/engine.js` is a small film player on [Phaser 3.80](https://phaser.io) (WebGL): Light2D lighting, a
+  depth-of-field backdrop, drifting mist and particles, bloom and a vignette. It gives the scripts actors
+  (walk, dash, strike, hit, die) and effects (qi blasts, beams, sword arcs, light pillars, red-cloud rain, a black hole).
+- `js/films.js` holds the thirteen scripts.
+- All characters, backdrops and music were made with [PixelLab](https://pixellab.ai). `tools/fetch_cast.py`
+  downloads the characters listed in `tools/cast.json` into `raw/` (not committed), and `tools/build_assets.py`
+  packs them into `assets/chars/` with generated normal maps.

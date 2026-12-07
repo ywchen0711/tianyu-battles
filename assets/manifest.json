@@ -1,0 +1,1641 @@
+{
+ "chars": {
+  "lzz": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 42,
+   "name": "龍之尊"
+  },
+  "hamz": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 52,
+   "height": 40,
+   "name": "黑暗冥尊"
+  },
+  "tbj": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 44,
+   "name": "魔蛇至尊 屠百節"
+  },
+  "mp": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 44,
+   "name": "絕命天后 苗萍"
+  },
+  "yjr": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 56,
+   "height": 43,
+   "name": "蟠日龍妃 玉姣容"
+  },
+  "ytl": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 42,
+   "name": "一條龍"
+  },
+  "wds": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 43,
+   "name": "風翼悟刀生"
+  },
+  "qbrl": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 43,
+   "name": "峭壁人狼"
+  },
+  "wfj": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 43,
+   "name": "精刀通劍 五方君"
+  },
+  "wxt": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "m1": {
+     "row": 6,
+     "frames": 9
+    }
+   },
+   "foot": 54,
+   "height": 43,
+   "name": "烏心陀"
+  },
+  "lwx": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 57,
+   "height": 44,
+   "name": "臉無形"
+  },
+  "zwr": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 56,
+   "height": 41,
+   "name": "織網人"
+  },
+  "dztl": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 57,
+   "height": 45,
+   "name": "毒咒頭顱"
+  },
+  "yyb": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 46,
+   "name": "陰陽邊"
+  },
+  "zbq": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 43,
+   "name": "肢不全"
+  },
+  "sm": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 42,
+   "name": "沙魔"
+  },
+  "yhh": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 46,
+   "name": "一好漢"
+  },
+  "hplz": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 40,
+   "name": "海派浪子"
+  },
+  "sgcx": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 43,
+   "name": "上官殘心"
+  },
+  "qdh": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 56,
+   "height": 44,
+   "name": "道聖 千道寒"
+  },
+  "jhl": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 45,
+   "name": "佛聖 金慧蓮"
+  },
+  "wgt": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 57,
+   "height": 45,
+   "name": "儒聖 文冠天"
+  },
+  "asq": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 54,
+   "height": 42,
+   "name": "愛三千"
+  },
+  "bxs": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 57,
+   "height": 44,
+   "name": "圓龍 不像僧"
+  },
+  "ald": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 56,
+   "height": 43,
+   "name": "憨龍 阿蘭多"
+  },
+  "lx": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 57,
+   "height": 43,
+   "name": "藍霞 卜萬年"
+  },
+  "skwh": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 57,
+   "height": 43,
+   "name": "時空五虎"
+  },
+  "sstl": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 44,
+   "name": "三色天羅"
+  },
+  "xjl": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    }
+   },
+   "foot": 56,
+   "height": 44,
+   "name": "命皇 香九齡"
+  },
+  "ztb": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 56,
+   "height": 39,
+   "name": "一揮長虹造天筆"
+  },
+  "dfgx": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 44,
+   "name": "東方孤行"
+  },
+  "mk": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 47,
+   "name": "魔空"
+  },
+  "sczf": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 57,
+   "height": 41,
+   "name": "山川之父"
+  },
+  "zf": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 46,
+   "name": "真佛"
+  },
+  "ljs": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 7
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 7
+    },
+    "death": {
+     "row": 5,
+     "frames": 11
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    }
+   },
+   "foot": 55,
+   "height": 41,
+   "name": "紅雲驕子 兩卷書"
+  },
+  "jk": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 7
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 7
+    },
+    "death": {
+     "row": 5,
+     "frames": 11
+    },
+    "m1": {
+     "row": 6,
+     "frames": 11
+    },
+    "kneel": {
+     "row": 7,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 45,
+   "name": "劍客"
+  }
+ },
+ "bgs": [
+  "arena",
+  "bamboo",
+  "fire",
+  "island",
+  "linchi",
+  "prophecy",
+  "road",
+  "temple",
+  "waste",
+  "wukui",
+  "xiyue"
+ ]
+}
