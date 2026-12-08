@@ -1257,6 +1257,387 @@
         await F.musicUntil(224);
       },
     },
+    /* 重現篇 ------------------------------------------------------------- */
+    // 依 video/Example.mp4（天宇論皇 第30集 結尾＋下集預告，275.6 秒）逐句重現：同樣的長度、同樣的台詞與出現時間，
+    // 無配音，只有字幕。畫面以本專案的角色與特效重新演出；配樂 ex1–ex4 依原片四段的情緒與起伏重新生成，不取用原片音樂。
+    // 原片沒有標出說話的人：只有台詞本身說明了是誰（自稱、被點名），或畫面明白的地方，字幕才掛名字。
+    // 片中出現但角色庫裡沒有的人物（右智修者、三老、黑心陀、幽浮夜影、半龍黑蟒、淚狼）不另造造型，以光影代之。
+    {
+      title: '論皇終章・字幕重現', era: '天宇論皇 第30集 結尾', card: '重現篇', bg: 'hall',
+      bgs: ['prophecy', 'waste', 'road', 'bamboo', 'fire'],
+      music: 'story', battle: 'ex2', tracks: ['ex1', 'ex2', 'ex3', 'ex4'], timed: 275.6,
+      cast: ['xjl', 'guh', 'linh', 'dih', 'ljs', 'zf', 'mk', 'tianh', 'skwh', 'ytl', 'yjr', 'lzz', 'asq'],
+      cueColors: { '八世古皇': '#a8d8a0', '兩卷書': '#ff6050', '真佛': '#ffe080', '三老': '#c0d0ff', '天皇': '#ffe8a0' },
+      cues: [
+        [16.0, 18.5, '右智修者，時刻到了'],
+        [20.0, 23.0, '立天柱，開慧門'],
+        [31.75, 34.0, '智慧之門已開'],
+        [34.0, 36.5, '眾皇推出一人'],
+        [36.5, 39.0, '取得不滅之星'],
+        [39.5, 41.0, '歸我吧'],
+        [41.25, 42.75, '你算什麼'],
+        [42.75, 46.25, '八世古皇將是五皇之首', '八世古皇'],
+        [46.25, 49.25, '由我領導最為適合'],
+        [49.5, 51.0, '孤獨毒'],
+        [51.0, 53.25, '今天絕對叫你們稱臣'],
+        [58.0, 61.25, '我們三人也可以開始了', '三老'],
+        [62.25, 64.75, '三老聯貫', '三老'],
+        [70.5, 73.0, '天宇破了'],
+        [74.25, 78.0, '天理何在，真佛死來', '兩卷書'],
+        [81.75, 84.25, '是你兩卷書', '真佛'],
+        [91.0, 93.75, '純陽雙層氣', '兩卷書'],
+        [93.75, 95.75, '真佛在那裡', '兩卷書'],
+        [95.75, 100.5, '真佛，哈……', '真佛'],
+        [105.5, 109.5, '我就是天宇之主，真佛', '真佛'],
+        [112.75, 114.5, '紅雲驕子', '兩卷書'],
+        [114.5, 117.5, '誓將邪魔趕出天宇', '兩卷書'],
+        [117.5, 122.0, '哈……慢了……', '真佛'],
+        [122.0, 126.75, '我才是真正天地之主宰', '真佛'],
+        [127.25, 130.75, '萬道紅雲，邪魔歸位', '兩卷書'],
+        [150.5, 153.75, '龍族今天必須全軍覆沒'],
+        [155.0, 157.5, '如是這樣，命也'],
+        [164.0, 166.5, '天皇'],
+        [192.75, 194.75, '天皇現身與時空城主會談', null],
+        [194.75, 196.25, '談出什麼結果嗎', null],
+        [196.5, 201.0, '黑心陀、幽浮夜影|各會採取什麼行動呢', null],
+        [201.75, 203.0, '龍族面對殺星五虎', null],
+        [203.0, 206.0, '能安然回歸九色彩天嗎', null],
+        [207.0, 208.0, '一條龍之死', null],
+        [208.0, 211.0, '會帶來冤仇的延續嗎', null],
+        [212.0, 213.75, '半龍黑蟒對上淚狼脊椎刀', null],
+        [213.75, 216.0, '是死類或者活類呢', null],
+        [219.25, 221.0, '能擊破無竅之體嗎', null],
+        [222.25, 224.25, '兩卷書所對假的真佛', null],
+        [224.25, 226.75, '也是時空長城化體之一嗎', null],
+        [227.0, 228.25, '那天宇真的聖者，真佛', null],
+        [228.25, 230.0, '又在那裡呢', null],
+        [231.75, 232.75, '眾皇之爭', null],
+        [232.75, 235.0, '誰是最後的領導者', null],
+        [235.25, 239.0, '三老連貫會測知三百年前|什麼驚人的密機嗎', null],
+        [239.5, 241.25, '各位親愛的觀眾欲知分曉', null],
+        [241.25, 243.0, '請拭目以待', null],
+        [243.0, 245.25, '為您精心製作', null],
+        [245.25, 248.25, '天宇系列下一部高潮好戲', null],
+        [248.5, 252.0, '《天宇魔空》', null],
+        [254.5, 256.0, '記得哦', null],
+      ],
+      async run(F) {
+        const fy = F.fy;
+        const at = (s) => F.at(s);
+        const go = (p) => { p.catch(() => {}); };          // fire and forget, on the clock
+        const xj = F.actor('xjl', 380, { face: 1 });
+        const gu = F.actor('guh', 500, { face: 1 });
+        const li = F.actor('linh', 880, { face: -1 });
+        const di = F.actor('dih', 1000, { face: -1 });
+        const hy = F.actor('ljs', 500, { face: 1, hidden: true });
+        const zf = F.actor('zf', 900, { face: -1, hidden: true });
+        const mk = F.actor('mk', 900, { face: -1, hidden: true });
+        const th = F.actor('tianh', 480, { face: 1, hidden: true });
+        const hu = F.actor('skwh', 1000, { face: -1, hidden: true });
+        const yl = F.actor('ytl', 380, { face: 1, hidden: true });
+        const yj = F.actor('yjr', 480, { face: 1, hidden: true });
+        const lz = F.actor('lzz', 290, { face: 1, hidden: true });
+        const aq = F.actor('asq', 900, { face: -1, hidden: true });
+        const emperors = [xj, gu, li, di];
+        const all = [xj, gu, li, di, hy, zf, mk, th, hu, yl, yj, lz, aq];
+        const clear = () => all.forEach((a) => { a.revive(); a.hide(); a.s.clearTint(); a.s.setAlpha(1); a.shadow.setAlpha(1); });
+        const sky = (x) => ({ x, y: fy - 330 });
+        // the three elders: three lights on the ridge
+        const elders = (xs) => xs.map((x, i) => F.pillar(x, [0xffe080, 0xd0e0ff, 0x80ffb0][i], 3200, 0.7));
+
+        /* 0:00 – 1:12　智慧之門 ===================================== */
+        F.music('ex1', 0.42, 1500);
+        emperors.forEach((e) => e.s.setAlpha(0));
+        await F.focus(688, 300, 0.1, 0);
+        F.caption('天宇　智慧之門前', 4000);
+        go(F.focus(688, 420, 0.0, 7000));
+        await at(3);
+        emperors.forEach((e, i) => F.time.delayedCall(i * 1400, () => go(F.tween({ targets: [e.s], alpha: 1, duration: 1200 }))));
+        await at(9);
+        go(F.focus(gu.x, 500, 0.6, 1500));
+        await at(12);
+        go(F.focus(li.x, 500, 0.6, 1500));
+        await at(15.5);
+        go(F.focus(688, 380, 0.05, 900));
+        await at(20);
+        F.shake(1200, 0.005);
+        go(F.pillar(688, 0xa0c0ff, 3500, 1.6));
+        await at(24);
+        F.flash(0x80a0ff, 0.4, 600);
+        await at(28);
+        await F.dim(0.35, 800);
+        await at(30.5);
+        // the gate of wisdom opens
+        const gate = F.world(F.add.rectangle(688, fy - 170, 10, 300, 0xa8d0ff, 0.85).setDepth(7).setBlendMode('ADD'));
+        go(F.tween({ targets: gate, width: 230, duration: 1600, ease: 'Cubic.Out' }));
+        F.flash(0xc0e0ff, 0.5, 700);
+        go(F.dim(0, 1200));
+        await at(34);
+        go(F.wide(1200));
+        await at(37);
+        const o1 = F.orb(688, 230, 0.8);
+        await at(39.2);
+        o1.gone();
+        go(F.focus(li.x, 575, 0.7, 400));
+        await at(41.1);
+        go(F.focus(gu.x, 575, 0.7, 400));
+        gu.anim('guard'); F.time.delayedCall(800, () => gu.idle());
+        await at(46.1);
+        go(F.focus(xj.x, 575, 0.7, 400));
+        await at(49.3);
+        go(F.focus(li.x, 575, 0.7, 400));
+        await at(51);
+        const al = F.aura(li, 0x60e070, 1);
+        F.shake(600, 0.006);
+        await at(53.3);
+        go(F.wide(500));
+        const ag = F.aura(gu, 0x80ff9a, 0.9), ax = F.aura(xj, 0xffe060, 0.9);
+        await lock(F, li, gu, 0x80ff9a);
+        await at(56.2);
+        al(); ag(); ax();
+        await F.cut('prophecy', async () => { clear(); gate.destroy(); });
+        F.caption('同一時刻　山巔', 2400);
+        await F.focus(688, 420, 0.05, 0);
+        const e1 = elders([480, 688, 896]);
+        await at(62);
+        F.flash(0xffffff, 0.5, 400);
+        go(F.pillar(688, 0xffffff, 2800, 2.2));
+        await at(64.5);
+        // the world turns inside out
+        for (let i = 0; i < 6; i++) { F.flash([0xff40e0, 0xffe040, 0x40e0ff][i % 3], 0.7, 300); F.shake(300, 0.01); await F.wait(450); }
+        await Promise.all(e1);
+        await at(69.8);
+        const o2 = F.orb(688, 300, 1);
+        await at(71.2);
+        F.music('ex2', 0.45, 1200);
+        o2.gone(300);
+
+        /* 1:12 – 2:17　紅雲與真佛 =================================== */
+        await F.cut('waste', async () => { clear(); hy.place(560).face(1).show(); });
+        await F.focus(hy.x, 575, 0.75, 0);
+        const r1 = F.aura(hy, 0xff2020, 1.1);
+        F.shake(800, 0.008);
+        await at(77.5);
+        go(F.focus(688, 420, 0.0, 800));
+        go(F.sig(hy, sky(980), '紅雲泣血', { quiet: true }));
+        await at(80.8);
+        const o3 = F.orb(1110, 150, 0.6);
+        await at(84.5);
+        // smoke; he rises out of it
+        F.burst(hy.x, fy - 80, 0xe0e0e0, 2.5);
+        await F.dim(0.5, 600);
+        await at(87.2);
+        go(F.dim(0, 800));
+        go(F.focus(hy.x, 575, 0.8, 800));
+        await at(90.8);
+        r1();
+        F.flash(0xff4040, 0.5);
+        const r2 = F.aura(hy, 0xff5030, 1.6);
+        go(F.move('純陽雙層氣', '#ff8060'));
+        await at(94);
+        hy.face(-1); await F.wait(700); hy.face(1);
+        await at(95.6);
+        o3.gone(200);
+        const o4 = F.orb(688, 330, 1.6);
+        await at(98);
+        o4.gone(500);
+        const o5 = F.orb(1110, 150, 0.6);
+        go(F.focus(688, 420, 0.0, 900));
+        await at(101);
+        await hy.dash(800, 400, 0xff3020);
+        await F.wait(900);
+        await hy.dash(440, 400, 0xff3020);
+        await at(105.4);
+        go(F.tween({ targets: o5.c, x: 900, y: 190, duration: 1500 }));
+        await at(110.5);
+        go(F.focus(hy.x, 575, 0.75, 600));
+        await at(114.5);
+        F.shake(900, 0.008);
+        go(F.sig(hy, sky(900), '紅雲一氣', { quiet: true }));
+        await at(117.4);
+        go(F.tween({ targets: o5.c, x: 1150, y: 130, duration: 600 }));
+        go(F.focus(688, 420, 0.0, 600));
+        await at(120);
+        go(hy.hit(50, 0xffe080));
+        await at(122);
+        go(F.tween({ targets: o5.c, scale: 1.1, duration: 2500 }));
+        await at(127);
+        r2();
+        const r3 = F.aura(hy, 0xff2020, 2);
+        go(F.focus(hy.x, 575, 0.75, 400));
+        await at(128.3);
+        go(F.sig(hy, sky(1100), '萬道紅雲', { knock: 0 }));
+        await at(131.5);
+        go(F.wide(500));
+        F.flash(0xff2020, 0.7, 900);
+        F.shake(1500, 0.012);
+        await at(134);
+        o5.gone(1200);
+        r3();
+        await at(135.6);
+
+        /* 2:17 – 2:44　龍族遇伏 ===================================== */
+        await F.cut('road', async () => { clear(); [[lz, 300], [yl, 420], [yj, 520]].forEach(([a, x]) => a.place(x - 300).face(1).show()); });
+        F.music('ex3', 0.48, 800);
+        F.caption('夜　林間小徑', 2400);
+        go(F.focus(450, 470, 0.05, 0));
+        go(lz.walk(330, 3000)); go(yl.walk(450, 3000)); await yj.walk(560, 3000);
+        await at(142);
+        hu.place(1500).face(-1).show();
+        go(F.wide(600));
+        await hu.dash(900, 300, 0xff9040);
+        await at(144);
+        go(F.sig(hu, yl, '五虎撲殺', { knock: 40 }));
+        await at(147.2);
+        go(hitWith(F, yl, hu, { color: 0xfff0a0, guard: true }));
+        await at(150.2);
+        go(F.focus(hu.x, 575, 0.75, 400));
+        await at(154.6);
+        go(F.two(yl, yj, 0.7, 500));
+        await at(158);
+        F.burst(560, fy - 100, 0xd8c8a0, 3);
+        F.burst(800, fy - 80, 0xd8c8a0, 3);
+        await F.dim(0.6, 800);
+        await at(161);
+        go(F.dim(0.2, 1500));
+        th.place(1150).face(-1);
+        await at(163.2);
+        go(th.appear(900));
+        go(F.focus(th.x - 80, 575, 0.75, 900));
+        F.flash(0xfff0c0, 0.4);
+
+        /* 2:46 – 3:12　天皇與時空城主 ================================ */
+        await at(166.3);
+        F.flash(0xff60e0, 0.8, 500);
+        await F.cut('bamboo', async () => { clear(); th.place(520).face(1).show(); mk.place(900).face(-1).show(); F.dim(0, 10); });
+        go(F.two(th, mk, 0.2, 0));
+        await at(168.5); await F.vcard('你有意干涉', 1450);
+        await at(170); await F.vcard('然也', 1950, { boxed: true });
+        await at(172.5); await F.vcard('你鬥不過|時空長城', 1950);
+        go(F.focus(mk.x, 575, 0.75, 0));
+        await at(175); await F.vcard('一同現身再論', 1450, { boxed: true });
+        await at(176.5); await F.vcard('憑什麼要吾現身', 1450);
+        go(F.focus(th.x, 575, 0.75, 0));
+        await at(179); await F.vcard('一代奇人天皇', 1950, { boxed: true });
+        await at(181); await F.vcard('要求接納', 1450);
+        go(F.wide(300));
+        await at(182.6);
+        const tg = F.aura(th, 0xffe080, 1.3);
+        go(F.sig(mk, th, '白骨鳥', { guard: true }));
+        await at(185.5);
+        go(F.sig(th, mk, '穿山指', { knock: 60 }));
+        await at(188.5);
+        F.burst(mk.x, fy - 100, 0xffe080, 2.5);
+        F.shake(800, 0.01);
+        await at(190.2);
+        tg();
+        F.music('ex4', 0.5, 1200);
+
+        /* 3:12 – 4:17　下集預告 ===================================== */
+        go(F.two(th, mk, 0.45, 1200));
+        await at(195.5);
+        await F.cut('road', async () => { clear(); F.dim(0.45, 10); });
+        go(F.focus(688, 400, 0.1, 0)); go(F.focus(900, 400, 0.15, 4000));
+        await at(200.4);
+        await F.cut(null, async () => {
+          clear(); F.dim(0, 10);
+          [[lz, 330], [yl, 450], [yj, 560]].forEach(([a, x]) => a.place(x).face(1).show()); hu.place(940).face(-1).show();
+        });
+        go(F.wide(0));
+        await at(202.5);
+        go(F.sig(hu, lz, '五虎撲殺', { guard: true }));
+        await at(205.2);
+        go(F.sig(yj, hu, '彩雲', { knock: 30 }));
+        await at(207);
+        go(F.focus(yl.x, 575, 0.8, 500));
+        go(yl.die(60));
+        await at(208.8);
+        yj.anim('hurt', true);
+        go(F.two(yl, yj, 0.7, 800));
+        await at(210.7);
+        await F.cut('fire', async () => { clear(); });
+        go(F.focus(688, 430, 0.15, 0));
+        await at(212.3);
+        F.clash(620, fy - 140); F.slash({ x: 700, y: fy - 150 }, 1, 0x60e070); F.shake(300, 0.008);
+        await at(213.6);
+        F.clash(760, fy - 160); F.slash({ x: 680, y: fy - 140 }, -1, 0xd0d0e0); F.shake(300, 0.008);
+        await at(215);
+        F.clash(690, fy - 120); F.flash(0xffffff, 0.4);
+        await at(217);
+        await F.cut(null, async () => { clear(); aq.place(860).face(-1).show(); th.place(500).face(1).show(); });
+        go(F.focus(aq.x, 575, 0.7, 0));
+        await at(219);
+        go(F.sig(aq, th, '無竅之體', { quiet: true }));
+        await at(221.1);
+        await F.cut('waste', async () => { clear(); hy.place(520).face(1).show(); zf.place(880).face(-1).show(); });
+        go(F.two(hy, zf, 0.2, 0));
+        await at(224.2);
+        go(F.focus(zf.x, 575, 0.8, 600));
+        zf.s.setTint(0xff90e0); F.flash(0xff60c0, 0.25, 300);
+        await at(225.6);
+        zf.s.clearTint();
+        await at(226.7);
+        go(F.dim(0.7, 600));
+        const o6 = F.orb(688, 330, 1.3);
+        await at(230.1);
+        o6.gone(300);
+        await F.cut('hall', async () => {
+          clear(); F.dim(0, 10);
+          [[xj, 380], [gu, 520]].forEach(([e, x]) => e.place(x).face(1).show());
+          [[li, 860], [di, 1000]].forEach(([e, x]) => e.place(x).face(-1).show());
+        });
+        go(F.wide(0));
+        const as = emperors.map((e, i) => F.aura(e, [0xffe060, 0x80ff9a, 0x60e070, 0xc8c0b0][i], 0.9));
+        F.shake(900, 0.005);
+        await at(234.2);
+        as.forEach((s) => s());
+        await F.cut('prophecy', async () => { clear(); });
+        go(F.focus(688, 420, 0.05, 0));
+        const e2 = elders([480, 688, 896]);
+        await at(238.2);
+        await F.cut('fire', async () => { clear(); th.place(400).face(1).show(); });
+        go(F.focus(th.x, 470, 0.6, 0));
+        go(th.walk(620, 4000)); go(F.focus(620, 470, 0.6, 4000));
+        await at(243);
+        await F.cut(null, async () => { clear(); mk.place(820).face(-1).show(); });
+        go(F.focus(mk.x, 575, 0.7, 0));
+        const am = F.aura(mk, 0xff40c0, 1.4);
+        await at(245.5);
+        go(F.sig(mk, sky(300), '萬幻魔體', { quiet: true }));
+        await at(248.3);
+        am();
+        go(F.wide(600));
+        th.place(420).face(1).show();
+        go(F.move('天宇魔空', '#80ff60'));
+        await at(251);
+        go(F.sig(th, mk, '穿山指', { guard: true }));
+        await at(254);
+        go(F.sig(mk, th, '鳳凰浴火', { guard: true }));
+
+        /* 4:17 – 4:35　《天宇魔空》 ================================= */
+        await at(257.3);
+        await F.bigTitle('天宇魔空');
+        await at(259);
+        go(F.focus(mk.x, 575, 0.8, 2500));
+        await at(263);
+        go(F.focus(th.x, 575, 0.8, 2500));
+        await at(265.8);
+        go(F.dim(0.7, 500));
+        const o7 = F.orb(688, 300, 1.2);
+        await at(268);
+        o7.gone(400);
+        go(F.dim(0, 600));
+        go(F.wide(1500));
+        await at(269.5);
+        F.burst(688, fy - 120, 0xff6020, 3);
+        F.shake(800, 0.008);
+        await at(272.6);
+        F.music('ex4', 0, 2600);
+        const black = F.ui(F.add.rectangle(0, 0, 1376, 768, 0x000000, 0).setOrigin(0).setDepth(99));
+        go(F.tween({ targets: black, fillAlpha: 1, duration: 2700 }));
+        await Promise.all(e2);
+      },
+    },
   ];
 
   function W_() { return 1376; }

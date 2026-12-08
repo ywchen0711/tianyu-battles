@@ -25,11 +25,18 @@ these films, and no 詩號 are quoted. All text is in Traditional Chinese.
 | 12 | 聖影戰魔空 | 天宇魔空 |
 | 13 | 山川之父破盒戰真佛 | 天宇魔空 |
 | 特別篇 | 天宇時空大決戰 | 天宇論皇 第30集 結尾 |
+| 重現篇 | 論皇終章・字幕重現 | 天宇論皇 第30集 結尾 |
 
 The special (about 12 minutes) is the climax of 《天宇論皇》: the four emperors before 真佛, 兩卷書 gone berserk
 after his son's death, 真佛 unmasked as 魔空, and 中嶽天皇 coming out at last. Its score is four tracks, one per act
 (起・承・轉・合, `assets/audio/lh1`–`lh4`), rising to the finale. It sits after the thirteen battles so their numbers
 stay the same.
+
+The 重現篇 (`?ep=15`, 4:35.6) follows a broadcast clip of the same ending line by line: the same length, the same
+subtitles at the same seconds, no voices. It is a timed film (`timed` and `cues` in its entry; `F.at(sec)` holds the
+staging to the clock), so it opens without a title card. Its four tracks (`assets/audio/ex1`–`ex4`) were generated
+to follow the clip's four sections and their rise and fall; none of the clip's own footage or music is used. People
+the roster does not have (右智修者, 三老 and the ones only named in the preview) appear as lights, not new figures.
 
 ## Controls
 

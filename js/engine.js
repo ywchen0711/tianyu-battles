@@ -18,7 +18,7 @@
   };     // canvas; backdrops are 688x384 at x2, sprites at x3
   const SERIF = '"Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif';
   const BRUSH = '"LXGW WenKai TC", "Noto Serif TC", "PingFang TC", serif';
-  const NUM = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾', '拾壹', '拾貳', '拾參', '特別篇'];
+  const NUM = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾', '拾壹', '拾貳', '拾參', '特別篇', '重現篇'];
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const params = new URLSearchParams(location.search);
@@ -155,14 +155,14 @@
       this.add.rectangle(0, 0, W, H, 0x0b0710, 0.55).setOrigin(0);
       this.add.image(330, 120, 'ink').setScale(0.75, 1.2).setAlpha(0.85);
       txt(this, 330, 105, '天宇名戰錄', 76, '#ffe8c8', BRUSH, { strokeThickness: 9 }).setOrigin(0.5);
-      txt(this, 330, 172, '十三場大戰・依劇情先後＋特別篇', 22, '#e8c890').setOrigin(0.5);
+      txt(this, 330, 172, '十三場大戰・依劇情先後＋特別篇・重現篇', 22, '#e8c890').setOrigin(0.5);
       txt(this, 330, 640, '↑↓ 選擇　Enter 播放　A 從頭連播\n播放中：任意鍵加速字幕　Esc 回目錄', 18, '#d8c6a8', SERIF, { align: 'center' }).setOrigin(0.5);
       txt(this, 330, 720, '天宇布袋戲非官方同人作品．人物屬天宇布袋戲', 15, '#bfae9a').setOrigin(0.5);
 
       const rows = [...films.map((f, i) => [`${NUM[i]}　${f.title}`, `〔${f.era}〕`, i]), ['▶　全部連播', '', -1]];
       let sel = Math.max(0, Math.min(rows.length - 1, this.registry.get('lastEp') ?? 0));
       const items = rows.map(([label, era], i) => {
-        const y = 36 + i * 46;
+        const y = 26 + i * 45;
         const t = txt(this, 700, y, label, 27, '#f6ead2', SERIF).setInteractive({ useHandCursor: true });
         const e = txt(this, 1300, y + 4, era, 19, '#c9b08a').setOrigin(1, 0);
         t.on('pointerover', () => { sel = i; mark(); });
@@ -385,8 +385,17 @@
 
     async run() {
       try {
-        await this.titleCard();
-        await this.def.run(this);
+        if (this.def.timed) {
+          // a film cut to a fixed length: no title card, its cues on the clock from the first frame
+          this.t0 = this.game.loop.time;
+          if (this.def.cues) this.playCues(this.def.cues);
+          await this.def.run(this);
+          await this.at(this.def.timed);
+          if (REC) { window.__rec.done = true; this.over = true; return; }
+        } else {
+          await this.titleCard();
+          await this.def.run(this);
+        }
       } catch (e) {
         if (e !== 'left') console.error(e);
         if (e === 'left') return;
@@ -511,6 +520,99 @@
       while (!this.over && this.game.loop.time - (this.bgmAt || 0) < sec * 1000) await this.wait(100);
     }
     musicTime() { return (this.game.loop.time - (this.bgmAt || 0)) / 1000; }
+
+    /* ---------- timed films (def.timed: the length in seconds) ---------- */
+
+    // wait until the film has run sec seconds (real time: slow motion does not shift it)
+    async at(sec) {
+      const late = (this.game.loop.time - this.t0) / 1000 - sec;
+      if (REC && late > 0.25) console.error(`late: at(${sec}) reached ${late.toFixed(2)} s late`);   // the script ran past its mark
+      while (!this.over && this.game.loop.time - this.t0 < sec * 1000) await new Promise((r) => setTimeout(r, 15));
+      if (this.over) throw 'left';
+    }
+    now() { return (this.game.loop.time - this.t0) / 1000; }
+
+    // subtitles on the clock: [from, to, line, who?]; who: the speaker's name (null: narration); '|' breaks a line
+    async playCues(cues) {
+      try {
+        for (const [from, to, line, who] of cues) {
+          await this.at(from);
+          this.subName.setText(who ? `【${who}】` : '').setColor(this.def.cueColors?.[who] || '#ffcf8a');
+          this.subText.setText(line.replace('|', '\n')).setFontStyle(who === null ? 'italic' : 'normal')
+            .setColor(who === null ? '#e0d0b8' : '#f6ead2').setY(line.includes('|') ? H - 40 : H - 32);
+          this.cueOn = line;
+          await this.at(to);
+          if (this.cueOn === line) { this.subName.setText(''); this.subText.setText(''); }
+        }
+      } catch (e) { /* left */ }
+    }
+
+    // a full-screen card: radiating rays with vertical text (columns split by '|'); boxed: a red frame, gold text
+    async vcard(str, ms, { boxed = false, rays = [0xff40e0, 0x4060ff, 0xa040ff, 0x40c0ff] } = {}) {
+      const objs = [];
+      const u = (o) => { objs.push(this.ui(o)); return o; };
+      const g = u(this.add.graphics().setDepth(86));
+      const cx = W / 2, cy = H / 2;
+      if (boxed) {
+        g.fillGradientStyle(0xff40d0, 0x6040ff, 0xff40d0, 0x6040ff, 1); g.fillRect(0, 0, W, H);
+        g.fillStyle(0x000000, 1); g.fillRect(cx - 230, 0, 26, H);
+      } else {
+        for (let i = 0; i < 48; i++) {
+          const a0 = (i / 48) * Math.PI * 2, a1 = a0 + Math.PI / 48 * 1.4;
+          g.fillStyle(rays[i % rays.length], 1);
+          g.fillTriangle(cx, cy, cx + Math.cos(a0) * 1400, cy + Math.sin(a0) * 1400, cx + Math.cos(a1) * 1400, cy + Math.sin(a1) * 1400);
+        }
+        g.fillStyle(0x200830, 1); g.fillCircle(cx, cy, 60);
+      }
+      const cols = str.split('|');
+      const size = boxed ? 52 : 46;
+      cols.forEach((c, i) => {
+        const x = cx + (i - (cols.length - 1) / 2) * size * 1.6;
+        const y = boxed ? cy : cy - 140 + i * size * 1.2;
+        const t = u(txt(this, x, y, [...c].join('\n'), size, boxed ? '#ffe040' : '#ffffff', BRUSH, { strokeThickness: 7, align: 'center', lineSpacing: -4 })
+          .setOrigin(0.5, boxed ? 0.5 : 0).setDepth(88));
+        if (boxed) {
+          const fr = u(this.add.graphics().setDepth(87));
+          fr.fillStyle(0x8a0010, 1).fillRect(t.x - t.width / 2 - 16, t.y - t.height / 2 - 16, t.width + 32, t.height + 32);
+          fr.lineStyle(5, 0xffffff, 1).strokeRect(t.x - t.width / 2 - 10, t.y - t.height / 2 - 10, t.width + 20, t.height + 20);
+        }
+      });
+      if (!boxed) this.tween({ targets: g, angle: 8, duration: ms }); // the rays turn slowly
+      g.setPosition(0, 0);
+      await this.wait(ms);
+      objs.forEach((o) => o.destroy());
+    }
+
+    // the voice of the Buddha: a glowing gem with the word 佛 in a ring of blue spikes, its colour changing
+    orb(x, y, scale = 1) {
+      const c = this.ui(this.add.container(x, y).setDepth(84).setScale(scale));
+      const spikes = this.add.graphics();
+      for (let i = 0; i < 26; i++) {
+        const a = (i / 26) * Math.PI * 2, r0 = 70, r1 = 120 + (i % 2) * 25;
+        spikes.fillStyle(i % 3 ? 0x4060ff : 0x80a0ff, 0.9);
+        spikes.fillTriangle(Math.cos(a - 0.06) * r0, Math.sin(a - 0.06) * r0, Math.cos(a + 0.06) * r0, Math.sin(a + 0.06) * r0, Math.cos(a) * r1, Math.sin(a) * r1);
+      }
+      const gem = this.add.ellipse(0, 0, 96, 120, 0xffa020).setBlendMode('ADD');
+      const glow = this.add.ellipse(0, 0, 150, 175, 0xffa020, 0.35).setBlendMode('ADD');
+      const word = txt(this, 0, 0, '佛', 66, '#fff6e0', BRUSH, { strokeThickness: 4 }).setOrigin(0.5);
+      c.add([spikes, glow, gem, word]);
+      const hues = [0xffa020, 0x30e040, 0xff4060, 0x4080ff, 0xb040ff, 0xffe020];
+      let k = 0;
+      const ev = this.time.addEvent({ delay: 2000, loop: true, callback: () => { k = (k + 1) % hues.length; gem.fillColor = hues[k]; glow.fillColor = hues[k]; } });
+      this.tweens.add({ targets: spikes, angle: 360, duration: 9000, repeat: -1 });
+      this.tweens.add({ targets: [gem, glow], scale: 1.08, duration: 500, yoyo: true, repeat: -1 });
+      c.setAlpha(0);
+      this.tweens.add({ targets: c, alpha: 1, duration: 400 });
+      return { c, gone: (ms = 400) => { ev.remove(); this.tweens.add({ targets: c, alpha: 0, duration: ms, onComplete: () => c.destroy() }); } };
+    }
+
+    // big title over the picture, held to the end
+    async bigTitle(str) {
+      const t = this.ui(txt(this, W / 2, H - 150, str, 96, '#80ff60', BRUSH, { strokeThickness: 12, letterSpacing: 40 }).setOrigin(0.5).setDepth(92).setAlpha(0));
+      t.setStroke('#a02080', 12).setShadow(6, 6, '#3a1030', 0, true, true);
+      await this.tween({ targets: t, alpha: 1, duration: 600 });
+      return t;
+    }
 
     slowmo(scale, realMs) {
       const set = (s) => { this.time.timeScale = s; this.tweens.timeScale = s; this.anims.globalTimeScale = s; };

@@ -1,4 +1,4 @@
-// Record one film to video, frame by frame: node tools/record.mjs <ep 1-14> [fps]
+// Record one film to video, frame by frame: node tools/record.mjs <ep 1-15> [fps]
 // Serves the repo from disk to headless Chrome (request interception, no web server), opens
 // index.html?ep=N&rec, steps the page's virtual clock one frame at a time, pipes each screenshot to
 // ffmpeg (video only) and writes the sound log; tools/mix_audio.py then builds the soundtrack and the MP4.
