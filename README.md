@@ -24,10 +24,16 @@ these films, and no 詩號 are quoted. All text is in Traditional Chinese.
 | 11 | 西嶽之戰 | 天宇魔空 |
 | 12 | 聖影戰魔空 | 天宇魔空 |
 | 13 | 山川之父破盒戰真佛 | 天宇魔空 |
+| 特別篇 | 天宇時空大決戰 | 天宇論皇 第30集 結尾 |
+
+The special (about 12 minutes) is the climax of 《天宇論皇》: the four emperors before 真佛, 兩卷書 gone berserk
+after his son's death, 真佛 unmasked as 魔空, and 中嶽天皇 coming out at last. Its score is four tracks, one per act
+(起・承・轉・合, `assets/audio/lh1`–`lh4`), rising to the finale. It sits after the thirteen battles so their numbers
+stay the same.
 
 ## Controls
 
-Pick a battle on the title screen, or 「十三戰連播」 to watch them all in order. During a film any key or tap
+Pick a battle on the title screen, or 「全部連播」 to watch them all in order. During a film any key or tap
 finishes the current subtitle, and Esc goes back to the list. `?ep=5` opens a film directly; add `&all` to keep
 playing from there.
 

@@ -118,6 +118,13 @@
     '四德聖珠': { k: 'halo', img: 'holy_pearl', c: 0xfff0c0, s: 2.4, rot: 90, anim: 'm1', then: { k: 'fly', img: 'holy_pearl', c: 0xfff0c0, s: 1.1, n: 4, ms: 600, arc: 70 } },
     '五葉蓮花': { k: 'rise', img: 'lotus', c: 0xffc0d0, s: 2.6, hold: 800, anim: 'm2', holy: true },
     '萬佛聖衣': { k: 'glyph', chars: '佛', c: 0xffe080, big: true, anim: 'm1' },
+    // 特別篇：中嶽天皇、八世古皇、鱗皇、命皇、兩卷書（來源：天宇設定.docx 各角色的武器與招式欄）
+    '穿山指': { k: 'thrust', img: 'mountain_finger', c: 0xffe080, s: 3.2, ms: 240, anim: 'm1' },
+    '吸元石磨': { k: 'trap', img: 'millstone', c: 0x80ff9a, s: 2.4, rot: 360, ticks: 3, anim: 'm1' },
+    '傳功黑蟒': { k: 'fly', img: 'black_python', c: 0x60e070, s: 2.6, ms: 800, wobble: 50, anim: 'm1' },
+    '召皇令': { k: 'halo', img: 'emperor_token', c: 0xffd060, s: 2.4, anim: 'm2', then: { k: 'drop', img: 'emperor_token', c: 0xffd060, s: 1.6, ms: 360 } },
+    '一氣破五嶽': { k: 'wave', img: 'five_peaks', c: 0xff5030, s: 2.8, ms: 650, anim: 'm1' },
+    '紅雲泣血': { k: 'drop', img: 'blood_cloud', c: 0xc01828, s: 1.2, n: 14, ms: 460, wide: true, slant: 0.4, anim: 'm1' },
     // 山川之父
     '滅佛鬼叉': { k: 'thrust', img: 'ghost_trident', c: 0xff3040, s: 3, ms: 300, anim: 'm3' },
     '黑淵秘錄': { k: 'halo', img: 'dark_tome', c: 0x9040ff, s: 2.4, anim: 'm1', then: { k: 'swarm', img: 'crimson_skull', c: 0x9040ff, s: 0.9, n: 8, ms: 700, wobble: 40, tint: 0xb080ff } },

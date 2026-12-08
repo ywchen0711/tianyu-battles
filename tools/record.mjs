@@ -1,4 +1,4 @@
-// Record one film to video, frame by frame: node tools/record.mjs <ep 1-13> [fps]
+// Record one film to video, frame by frame: node tools/record.mjs <ep 1-14> [fps]
 // Serves the repo from disk to headless Chrome (request interception, no web server), opens
 // index.html?ep=N&rec, steps the page's virtual clock one frame at a time, pipes each screenshot to
 // ffmpeg (video only) and writes the sound log; tools/mix_audio.py then builds the soundtrack and the MP4.
@@ -60,7 +60,7 @@ while (!state.done) {
   if (!ff.stdin.write(buf)) await new Promise((r) => ff.stdin.once('drain', r));
   frames++;
   if (frames % 300 === 0) console.log(`${name}: ${frames} frames (${(frames / fps).toFixed(0)} s)`);
-  if (frames > fps * 600) { errors.push('stopped at 10 minutes'); break; }
+  if (frames > fps * 1500) { errors.push('stopped at 25 minutes'); break; }
   state = await page.evaluate((d) => window.__step(d), dt);
 }
 const rec = await page.evaluate(() => window.__rec);

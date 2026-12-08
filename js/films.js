@@ -1,5 +1,5 @@
 /*
- * 天宇名戰錄 — the thirteen films, in story order.
+ * 天宇名戰錄 — the thirteen films, in story order, and a special (天宇論皇 第30集 結尾).
  * Each film's run(F) is a script against the engine API (js/engine.js). The events follow the battle
  * table in 天宇設定.docx; the dialogue is written for these films (no 詩號 are quoted).
  * Stage x: about 300 (left) to 1076 (right); the middle is 688.
@@ -812,6 +812,449 @@
         await F.wide(1000);
         await F.narrate('滅佛鬼叉刺穿真佛，四德聖珠四散天宇。');
         await F.narrate('一個時代結束了。下一個時代，叫做《天宇殘珠》。');
+      },
+    },
+    /* 特別篇 ------------------------------------------------------------- */
+    // 天宇論皇 第30集〈天宇時空大決戰〉結尾。四幕對應配樂的起、承、轉、合（assets/audio/lh1–lh4）。
+    // 事件依使用者提供的劇情：四皇齊聚等待最後試煉、紅雲喪子暴走殺向真佛、真佛被揭穿是魔空所扮、
+    // 假地皇是長城臥底、天皇壓軸出山一掌逼退魔空。試煉的形式與對白為本片所寫。
+    {
+      title: '天宇時空大決戰', era: '天宇論皇 第30集 結尾', card: '特別篇', bg: 'hall', bgs: ['road'],
+      music: 'story', battle: 'lh2', tracks: ['lh1', 'lh2', 'lh3', 'lh4'],
+      cast: ['ljs', 'sgcx', 'zf', 'mk', 'xjl', 'guh', 'linh', 'dih', 'skwh', 'tianh'],
+      after: '天皇出世，一掌逼退魔空。\n天宇正道與時空長城全面開戰——故事，接到下一部《天宇魔空》。',
+      async run(F) {
+        const STAR = 800, fy = F.fy;
+        const star = { x: STAR, y: fy - 150 };
+        const zf = F.actor('zf', 1060, { face: -1, color: '#fff0c0' });
+        const mk = F.actor('mk', 1060, { face: -1, color: '#ff9ae0', hidden: true });
+        const xj = F.actor('xjl', -80, { face: 1, color: '#ffe060', name: '數理命皇・香九齡' });
+        const gu = F.actor('guh', -80, { face: 1, color: '#a8d8a0', name: '八世古皇・殷無邪' });
+        const li = F.actor('linh', -80, { face: 1, color: '#70e070', name: '鱗皇・孤獨毒' });
+        const di = F.actor('dih', -80, { face: 1, color: '#c8c0b0', name: '太陰地皇' });
+        const hy = F.actor('ljs', -80, { face: 1, color: '#ff6050', name: '紅雲驕子・兩卷書', hidden: true });
+        const sg = F.actor('sgcx', -80, { face: 1, color: '#a0d0ff', name: '上官殘心', hidden: true });
+        const hu = F.actor('skwh', 1500, { face: -1, color: '#ff9040', hidden: true });
+        const th = F.actor('tianh', STAR, { face: -1, color: '#ffe8a0', name: '中嶽天皇', hidden: true });
+        const emperors = [xj, gu, li, di];
+
+        /* ======================= 起 ======================= */
+        F.music('lh1', 0.32, 2500);
+        F.caption('天宇　真佛殿　夜空不滅之星下', 3200);
+        await F.focus(STAR, 160, 0.3, 0);
+        await F.wait(1200);
+        await F.narrate('天宇論皇，走到了最後一夜。');
+        await F.focus(STAR, 300, 0.15, 2600);
+        await F.narrate('夜空不滅之星高懸殿頂。它將歸屬五皇之中，通過最後試煉的那一人。');
+        await F.focus(300, 380, 0.1, 3000);
+        await F.narrate('五嶽五皇，皆由天宇精神領袖真佛冊封。');
+        await F.focus(1080, 380, 0.1, 3600);
+        await F.narrate('東嶽八世古皇，西嶽數理命皇，北嶽鱗皇，南嶽太陰地皇——還有五皇之首，中嶽天皇。');
+        await F.focus(zf.x, 520, 0.35, 1200);
+        await F.say(zf, '時辰到了。');
+
+        await F.focus(C, 420, 0.05, 800);
+        await xj.walk(700, 2600);
+        await F.say(xj, '西嶽數理命皇香九齡，奉召。');
+        await gu.walk(590, 2300);
+        await F.say(gu, '東嶽古皇朝殷無邪，到。');
+        await li.walk(480, 2000);
+        await F.say(li, '北嶽孤獨毒。要試就快，我沒那個耐性。');
+        await di.walk(370, 2600);
+        await F.say(di, '南……南嶽太陰地皇，到。');
+        await F.focus(di.x, 520, 0.35, 600);
+        await F.narrate('沒有人留意——這位地皇今夜話特別少，眼神也總往真佛那裡飄。');
+
+        await F.focus(zf.x - 120, 500, 0.25, 700);
+        await F.say(zf, '四皇已至。唯獨中嶽，仍不見人影。');
+        await F.say(xj, '天皇隱居多年，不問世事。就算三顧茅廬，也未必請得動他。');
+        await F.say(li, '不來最好。不滅之星，少一個人搶。');
+        await F.say(gu, '鱗皇慎言。星落誰家，自有天定，輪不到你我來說。');
+        await F.say(li, '天定？我孤獨毒這輩子，從來不信天。');
+        li.faceTo(gu); gu.faceTo(li);
+        await F.two(li, gu, 0.3, 500);
+        await F.say(gu, '不信天，也該信規矩。北嶽創毒蛇門，行事卻越來越不像五皇。');
+        await F.say(li, '古皇朝守了八代規矩，守出了什麼？一座老廟罷了。');
+        const gl = F.aura(li, 0x60e070, 0.8), gg = F.aura(gu, 0x80ff9a, 0.8);
+        F.shake(500, 0.004);
+        await F.wait(900);
+        await F.focus(xj.x, 500, 0.3, 400);
+        await F.say(xj, '兩位！真佛面前，不得放肆。');
+        gl(); gg();
+        li.face(-1); gu.face(-1);
+        await F.focus(zf.x - 100, 500, 0.3, 500);
+        await F.say(zf, '無妨。爭，是好事。');
+        await F.say(zf, '天信不信你，今夜便知。');
+        await F.say(zf, '最後一道試煉：各展絕學，擊向不滅星光。星光為誰而亮，誰便是五皇之首。');
+
+        await F.wide(700);
+        const col = F.pillar(STAR, 0xe0e8ff, 1400, 1.2);
+        await F.wait(900);
+        await F.focus(li.x + 120, 480, 0.2, 500);
+        await F.say(li, '我先來！');
+        await F.sig(li, star, '傳功黑蟒');
+        await F.focus(gu.x + 120, 480, 0.2, 500);
+        await F.say(gu, '古皇朝，請。');
+        await F.sig(gu, star, '吸元石磨');
+        await F.focus(xj.x + 100, 480, 0.2, 500);
+        await F.say(xj, '命盤所示，此星……難解。');
+        await F.sig(xj, star, '梵天命盤');
+        await F.sig(xj, star, '召皇令', { quiet: false });
+        await F.focus(STAR, 300, 0.25, 700);
+        F.flash(0xe0e8ff, 0.35);
+        await F.narrate('星光閃了一閃——卻沒有落向任何一人。');
+        await F.focus(di.x + 80, 520, 0.3, 500);
+        await F.say(di, '我、我就……不獻醜了。');
+        await F.say(zf, '地皇不必勉強。');
+        await F.say(li, '真佛對他倒是客氣。');
+        await F.focus(zf.x - 100, 500, 0.25, 500);
+        await F.say(zf, '星光未定。看來，還缺一個人。');
+        await col;
+        // a hint: for a breath, the Buddha's shadow is not a Buddha's
+        await F.focus(zf.x, 470, 0.5, 1400);
+        zf.s.setTint(0xff90e0);
+        F.flash(0xff60c0, 0.12, 200);
+        await F.wait(250);
+        zf.s.clearTint();
+        await F.narrate('真佛閉目不語。燭影晃動之間，他的影子，似乎不太像佛。');
+        await F.focus(STAR, 260, 0.2, 4000);
+        await F.musicUntil(166);
+
+        // a cry from far away
+        F.shake(900, 0.008);
+        await F.dim(0.25, 600);
+        await F.say('遠方', '真——佛——！');
+        await F.dim(0, 400);
+        await F.say(xj, '這聲音……是紅雲！');
+
+        /* ======================= 承 ======================= */
+        let stele = [];
+        await F.cut('road', async () => {
+          emperors.forEach((e) => e.hide()); zf.hide();
+          F.music('lh2', 0.38, 1500);
+          const sx = 880;
+          stele = [
+            F.world(F.add.rectangle(sx, fy - 70, 64, 140, 0x5a5660).setDepth(8).setStrokeStyle(4, 0x2a2830)),
+            F.world(F.add.text(sx, fy - 72, '愛\n子\n上\n官\n殘\n心\n之\n墓', { fontFamily: '"LXGW WenKai TC", serif', fontSize: '15px', color: '#e8e0d0', align: 'center', lineSpacing: -3 }).setOrigin(0.5).setDepth(8)),
+          ];
+          hy.place(700).face(1).show();
+        });
+        F.caption('同一夜　上官殘心墓前', 3000);
+        await F.focus(780, 520, 0.3, 1200);
+        await F.narrate('數日前，怒雨飛龍上官殘心應死劫而亡。');
+        await F.narrate('他是兩卷書的獨子，自小沒有父親在身邊，由地不老養大，拜在命皇門下。');
+        await F.narrate('扶靈一戰，他以一敵二：毒咒頭顱身首異處，織網人重傷敗走。');
+        sg.place(980).face(-1).show(); sg.s.setAlpha(0); sg.shadow.setAlpha(0);
+        await F.tween({ targets: sg.s, alpha: 0.5, duration: 900 });
+        await F.sig(sg, { x: 1300, y: fy - 120 }, '殘心一劍', { quiet: true });
+        await F.sig(sg, { x: 1300, y: fy - 120 }, '怒雨飛龍', { quiet: true });
+        await F.tween({ targets: sg.s, alpha: 0, duration: 900 });
+        sg.hide();
+        await F.narrate('那樣的少年，終究沒有躲過天命裡的一劫。');
+        hy.anim('hurt', true);
+        await F.say(hy, '殘心……爹來了。爹來晚了。');
+        await F.say(hy, '你小時候，爹不在。你長大了，爹還是不在。');
+        await F.say(hy, '爹欠你的，一句都還沒還……');
+        // a memory of the son
+        sg.place(1020).face(-1).show(); sg.s.setAlpha(0); sg.shadow.setAlpha(0);
+        await F.tween({ targets: sg.s, alpha: 0.55, duration: 1400 });
+        await F.say(sg, '爹……不要難過。');
+        await F.say(hy, '殘心！');
+        hy.idle();
+        await F.tween({ targets: sg.s, alpha: 0, duration: 1200 });
+        sg.hide();
+        await F.wait(600);
+        await F.narrate('悲痛之下，兩卷書的純陽之體已破。真氣逆走，心神大亂。');
+        const red = F.aura(hy, 0xff2020, 1);
+        F.shake(700, 0.006);
+        await F.focus(hy.x, 500, 0.4, 500);
+        await F.say(hy, '應劫而亡？天命如此？');
+        await F.say(hy, '是誰定的劫？是誰定的命？');
+        F.shake(900, 0.01);
+        await F.say(hy, '真佛！你冊封三聖五皇，你掌天宇天命——');
+        await F.sig(hy, { x: 800, y: fy - 120 }, '紅雲泣血');
+        F.slowmo(0.4, 900);
+        await F.say(hy, '天理何在？！真佛——死來！');
+        await hy.dash(1500, 500, 0xff3020);
+        red();
+
+        await F.cut('hall', async () => {
+          stele.forEach((o) => o.destroy());
+          zf.place(1080).face(-1).show();
+          [[di, 960], [xj, 860], [gu, 760], [li, 660]].forEach(([e, x]) => e.place(x).face(-1).show());
+          hy.place(-80).face(1);
+        });
+        await F.focus(C, 420, 0.05, 0);
+        const red2 = F.aura(hy, 0xff2020, 1.1);
+        await hy.walk(380, 1600);
+        F.shake(500, 0.008);
+        await F.focus(hy.x + 80, 520, 0.35, 400);
+        await F.say(hy, '真佛！出來受死！');
+        await F.focus(li.x, 500, 0.3, 400);
+        await F.say(li, '兩卷書？你瘋了！');
+        await F.say(gu, '紅雲，你純陽已破。再動真氣，必死無疑！');
+        await F.say(hy, '死？我兒都死了，我還怕死？讓開！');
+
+        // 鱗皇
+        await F.say(li, '想過去，先過北嶽！');
+        await F.two(hy, li, 0.25, 500);
+        await F.sig(li, hy, '傳功黑蟒', { guard: true });
+        await F.focus(li.x, 500, 0.35, 300);
+        await F.say(li, '擋得住黑蟒？再來！');
+        await hitWith(F, li, hy, { color: 0x60e070, guard: true });
+        await hitWith(F, hy, li, { color: 0xff4030, knock: 40 });
+        await F.say(hy, '滾開！');
+        await F.sig(hy, li, '萬道紅雲', { knock: 70 });
+        await li.die(40);
+        // 古皇
+        await gu.walk(560, 700);
+        await F.say(gu, '得罪了！');
+        await F.sig(gu, hy, '吸元石磨', { knock: 20 });
+        await F.focus(hy.x, 500, 0.35, 300);
+        await F.say(hy, '困得住我嗎！');
+        await F.sig(hy, gu, '純陽化體');
+        await F.sig(hy, gu, '紅傘開殺', { knock: 80 });
+        await gu.die(40);
+        // 命皇
+        await xj.walk(600, 800);
+        await F.focus((hy.x + xj.x) / 2, 500, 0.3, 500);
+        await F.say(xj, '紅雲！殘心是我的徒兒，他走了，我也心痛！');
+        await F.say(hy, '心痛？你算得出天命，卻救不了他！');
+        await F.say(xj, '……');
+        await F.sig(xj, hy, '召皇令', { guard: true });
+        await F.sig(hy, xj, '紅雲一氣', { knock: 60 });
+        await F.say(xj, '我……下不了手。');
+        await xj.die(30);
+        // 地皇
+        await F.focus(di.x, 500, 0.35, 400);
+        await F.say(di, '別、別過來！');
+        await di.walk(1180, 900);
+        // the three rise together
+        li.revive(); gu.revive(); xj.revive();
+        [li, gu, xj].forEach((e) => e.face(-1));
+        await F.wide(500);
+        await F.say(gu, '三皇聯手，攔住他！');
+        await F.say(xj, '紅雲，再走一步，你就回不了頭了！');
+        await F.focus(hy.x, 500, 0.4, 400);
+        await F.say(hy, '回頭？我兒在墳裡，叫我回哪裡去！');
+        const blaze = F.aura(hy, 0xff4020, 1.6);
+        F.shake(1800, 0.008);
+        await F.focus(hy.x, 470, 0.5, 2500);
+        await F.musicUntil(186);
+        F.slowmo(0.35, 1400);
+        await F.say(hy, '一氣——');
+        await F.sig(hy, xj, '一氣破五嶽', { quiet: false, knock: 30 });
+        F.flash(0xff5030, 0.6);
+        F.shake(900, 0.014);
+        await Promise.all([li.die(90), gu.die(90), xj.die(90)]);
+        blaze();
+        await F.wait(500);
+        red2();
+
+        /* ======================= 轉 ======================= */
+        await F.focus(zf.x - 160, 500, 0.3, 900);
+        await F.say(zf, '紅雲，你入魔了。');
+        await F.say(hy, '入魔？是天宇逼我入魔！');
+        const red3 = F.aura(hy, 0xff2020, 1.3);
+        await F.say(hy, '真佛，死來！');
+        F.music('lh2', 0.0, 2500);
+        hy.faceTo(zf); zf.faceTo(hy);
+        await hy.dash(zf.x - 300, 260, 0xff3020);
+        await F.narrate('真佛被逼出掌。');
+        await lock(F, hy, zf, 0xffd0a0);
+        F.music('lh3', 0.42, 600);
+        F.flash(0xffffff, 1, 500);
+        F.shake(1600, 0.02);
+        F.slowmo(0.15, 1600);
+        await F.wait(700);
+        red3();
+        await F.dim(0.55, 500);
+        await F.say(hy, '這掌力……不對！');
+        // the disguise shatters
+        F.burst(zf.chest.x, zf.chest.y, 0xff80ff, 2.2);
+        F.flash(0xff80e0, 0.9, 400);
+        mk.place(zf.x).face(-1).show();
+        zf.hide();
+        await F.dim(0, 600);
+        await hy.hit(60);
+        await F.focus(mk.x, 500, 0.4, 600);
+        await F.say(mk, '哈……哈哈哈哈哈！');
+        await F.say(hy, '你……你不是真佛！');
+        await F.say(mk, '真佛？那個老和尚，早就被本座關起來了。');
+        await F.say(mk, '這些日子坐在這座殿上，冊封你們、考驗你們的——是我。');
+        await F.say(mk, '時空長城之主，魔空！');
+        await F.wide(600);
+        xj.revive(); li.revive(); gu.revive();
+        await F.say(xj, '魔空！那這場試煉、不滅之星……全是你的局！');
+        await F.say(mk, '五皇相爭，正道自亂。本座只要坐著看就好。');
+        await F.say(mk, '可惜，被一個喪子的瘋子攪了。');
+        await F.say(hy, '殘心之死……也是你的局？');
+        await F.say(mk, '天命要他死，本座只是沒攔著。');
+        await F.say(hy, '魔空——！！');
+        await F.say(xj, '紅雲，冷靜！他就是要你失了心神！');
+        await di.walk(mk.x + 100, 900); di.face(-1);
+        await F.focus(di.x, 500, 0.35, 400);
+        await F.say(di, '城主，屬下這齣戲，演得可好？');
+        await F.say(li, '你……你不是地皇？');
+        await F.narrate('四皇之中的「地皇」，竟是時空長城派來的臥底。');
+        await F.say(mk, '時空長城，聽令！');
+        hu.show();
+        await hu.walk(1180, 1200);
+        await F.wide(500);
+        await F.narrate('同一時刻，長城大軍分頭出擊：獵殺龍族，圍攻三龍。');
+        await F.narrate('八世古皇的古皇朝，也陷入與六手魔像的大戰。天宇各地，烽火四起。');
+        await F.say(gu, '古皇朝告急……諸位，保重！');
+        await gu.walk(-120, 1800);
+        gu.hide();
+
+        // the rout
+        await F.say(li, '我北嶽可不是任人宰割！');
+        await F.sig(li, hu, '傳功黑蟒', { knock: 30 });
+        await F.sig(hu, li, '五虎撲殺', { knock: 70 });
+        await li.die(50);
+        await F.focus(xj.x, 500, 0.3, 400);
+        await F.say(xj, '命盤啊命盤，今夜你算出的，竟是天宇的劫數……');
+        await F.sig(xj, mk, '梵天命盤', { guard: true });
+        await F.sig(mk, xj, '白骨鳥', { knock: 60 });
+        await xj.die(50);
+        await F.focus(hy.x, 500, 0.3, 400);
+        await F.say(hy, '魔空——！');
+        await F.sig(hy, mk, '萬道紅雲', { pass: true });
+        await F.focus(mk.x, 500, 0.35, 300);
+        await F.say(mk, '打中了嗎？');
+        await F.say(hy, '天書——');
+        await F.sig(hy, mk, '天書・翻頁', { pass: true });
+        await F.sig(hy, mk, '純陽化體', { pass: true });
+        await F.focus(mk.x, 500, 0.35, 300);
+        await F.say(mk, '純陽已破，還使得出幾分？');
+        await F.sig(mk, hy, '萬幻魔體', { knock: 40, quiet: false });
+        F.slowmo(0.4, 1200);
+        await F.sig(mk, hy, '鳳凰浴火', { kill: true, knock: 110 });
+        await F.wait(700);
+        await F.focus(hy.x, 540, 0.4, 700);
+        await F.say(hy, '殘心……爹……報不了仇了……');
+        await mk.walk(hy.x + 160, 1400);
+        await F.focus((hy.x + mk.x) / 2, 520, 0.35, 600);
+        await F.say(mk, '紅雲驕子，天宇的主角？');
+        await F.say(mk, '今夜，就是你的結局。');
+        const doom = F.aura(mk, 0xff40c0, 1.6);
+        await F.dim(0.6, 1500);
+        await F.focus(STAR, 260, 0.15, 3000);
+        await F.narrate('三皇倒地，古皇遠去，紅雲力竭。');
+        await F.narrate('天宇正道，群龍無首。');
+        await F.focus(mk.x, 480, 0.45, 1500);
+        await F.musicUntil(190);
+        F.music('lh3', 0.08, 2500);
+        F.slowmo(0.3, 1500);
+        await mk.strike('m1', 0.4);
+
+        /* ======================= 合 ======================= */
+        F.music('lh4', 0.55, 400);
+        await F.say('？？？', '魔空。');
+        doom();
+        await F.dim(0, 300);
+        await F.say(mk, '……誰？');
+        await F.focus(STAR, 200, 0.3, 900);
+        F.flash(0xfff0c0, 0.6);
+        const beam = F.pillar(STAR, 0xffe8a0, 1800, 1.6);
+        await F.wait(700);
+        th.place(hy.x + 80).face(1);
+        await th.appear(900);
+        await F.focus(th.x, 500, 0.35, 500);
+        await F.sig(th, mk, '穿山指', { knock: 100 });
+        await beam;
+        await F.move('中嶽天皇', '#ffe8a0', 300);
+        await F.narrate('五皇之首，人稱「不敗」——中嶽天皇。');
+        await F.narrate('缺席了整個論皇的這位隱士，終於在最後一刻出山。');
+        th.face(-1);
+        await F.focus((th.x + hy.x) / 2, 520, 0.4, 600);
+        hy.revive(); hy.anim('hurt', true);
+        await F.say(th, '兩卷書。令郎的事，我聽說了。');
+        await F.say(th, '真佛三顧茅廬，我沒有出山。殘心以命應劫，我不能再不出山。');
+        await F.say(hy, '天皇……');
+        await F.say(th, '起來。天宇，還需要紅雲。');
+        hy.idle();
+        th.faceTo(mk);
+        await F.focus(mk.x, 500, 0.35, 500);
+        await F.say(mk, '天皇？躲了這麼多年的隱士，也敢管時空長城的事？');
+        await F.focus(th.x, 500, 0.35, 400);
+        await F.say(th, '隱士隱的是名，不是道。');
+        await F.say(th, '魔空——放了真佛，退出天宇。');
+        await F.say(mk, '憑你？');
+
+        // the final battle
+        await F.wide(400);
+        const gold = F.aura(th, 0xffe080, 1.3);
+        await F.sig(mk, th, '白骨鳥', { guard: true });
+        await F.sig(hu, th, '五虎撲殺', { guard: true });
+        await hitWith(F, th, hu, { color: 0xffe080, knock: 140 });
+        await hu.die(60);
+        await F.focus(di.x, 500, 0.35, 300);
+        await F.say(di, '這、這不是我演得了的戲！');
+        await di.walk(1500, 900);
+        await F.wide(400);
+        await F.sig(mk, th, '萬幻魔體', { guard: true });
+        await F.focus(th.x, 500, 0.4, 300);
+        await F.say(th, '幻影再多，真身只有一個。');
+        await F.sig(th, mk, '穿山指', { knock: 60 });
+        // 紅雲 rises to fight beside him
+        await F.focus(hy.x, 500, 0.4, 400);
+        await F.say(hy, '天皇，這一仗……算我一份！');
+        await F.say(th, '好。');
+        await F.wide(400);
+        await F.sig(hy, mk, '紅雲一氣', { knock: 30 });
+        await F.sig(th, mk, '穿山指', { knock: 40 });
+        await F.sig(mk, hy, '白骨鳥', { knock: 40 });
+        await hitWith(F, th, mk, { color: 0xffe080, knock: 50 });
+        await hitWith(F, mk, th, { color: 0xff80ff, guard: true });
+        await F.focus(mk.x, 500, 0.4, 300);
+        await F.say(mk, '不可能……本座的萬幻魔體，竟被一個隱士看穿！');
+        await F.say(th, '我隱居多年，看的就是人心。你的心，太吵了。');
+        await F.focus(mk.x, 500, 0.4, 300);
+        await F.say(mk, '可惡——鳳凰浴火！');
+        F.slowmo(0.4, 1000);
+        await F.sig(mk, th, '鳳凰浴火', { guard: true, quiet: true });
+        await F.focus(th.x, 480, 0.45, 1500);
+        await F.musicUntil(176);
+        await lock(F, th, mk, 0xffe080);
+        await F.focus((th.x + mk.x) / 2, 480, 0.45, 300);
+        await F.say(th, '退下。');
+        // one palm
+        F.slowmo(0.2, 1400);
+        await th.strike('m2', 0.5);
+        await F.beam(th, mk, 0xffe080, { ms: 900, width: 2.2, hit: false });
+        F.flash(0xffffff, 1, 600);
+        F.shake(2000, 0.025);
+        F.burst(mk.chest.x, mk.chest.y, 0xffe080, 2.6);
+        await mk.hit(240);
+        gold();
+        await F.wait(600);
+        // the star answers
+        await F.focus(STAR, 180, 0.3, 900);
+        const shine = F.pillar(STAR, 0xffffff, 2400, 2);
+        await F.narrate('夜空不滅之星，在這一刻亮了。');
+        await shine;
+        await F.focus(mk.x, 500, 0.4, 600);
+        await F.say(mk, '好……好一個不敗天皇。');
+        await F.say(mk, '今夜，算你們運氣。記住——');
+        await F.say(mk, '時空長城與天宇，不死不休！');
+        F.burst(mk.chest.x, mk.chest.y, 0xff80ff, 1.6);
+        await Promise.all([mk.fade(900), hu.fade(900)]);
+        mk.hide(); hu.hide();
+
+        // after
+        li.revive(); xj.revive();
+        await F.wide(800);
+        await F.say(li, '……孤獨毒這輩子不服人。今夜，服了。');
+        await F.say(xj, '天皇，真佛他——');
+        await F.say(th, '真佛被囚，我們去救。天宇的仗，現在才開始。');
+        await F.focus(hy.x, 520, 0.4, 700);
+        await F.say(hy, '殘心……你看見了嗎……');
+        await F.focus(STAR, 300, 0.1, 2400);
+        await F.narrate('天皇出世，一掌逼退魔空。');
+        await F.narrate('天宇正道與時空長城的全面大戰，就此拉開序幕。');
+        await F.narrate('下一部——《天宇魔空》。');
+        await F.musicUntil(224);
       },
     },
   ];

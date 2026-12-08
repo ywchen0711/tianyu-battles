@@ -55,3 +55,9 @@ holy_pearl e1597c4b-997b-4bc7-bfaa-3141f64b7e91
 lotus f33adabc-6c1a-40d0-828c-7c135632f7db
 ghost_trident b4b7aeac-5b6a-4016-8bfe-e3b53222112e
 dark_tome 57ec1f9d-98d9-4f13-8112-5e40fb35122d
+mountain_finger 959e9b48-4a6e-447e-8032-2cbbc83c8ab3
+millstone 0b1123b7-cd32-4185-8309-5e68a82a1128
+black_python 28a18017-c954-4076-a85e-169881cd1140
+emperor_token 7f65b023-c403-4b15-a1e1-6bfde49fc486
+five_peaks 11533f35-c5f7-489a-b47e-4fcfd1b95b21
+blood_cloud 6a51ee14-3ec7-4057-a47c-d75d29163c89

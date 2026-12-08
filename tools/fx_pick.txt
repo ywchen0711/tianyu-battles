@@ -55,3 +55,9 @@ holy_pearl 0
 lotus 3
 ghost_trident 1
 dark_tome 2
+mountain_finger 1
+millstone 2
+black_python 1
+emperor_token 0
+five_peaks 1
+blood_cloud 1

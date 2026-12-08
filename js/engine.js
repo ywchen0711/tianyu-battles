@@ -18,7 +18,7 @@
   };     // canvas; backdrops are 688x384 at x2, sprites at x3
   const SERIF = '"Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif';
   const BRUSH = '"LXGW WenKai TC", "Noto Serif TC", "PingFang TC", serif';
-  const NUM = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾', '拾壹', '拾貳', '拾參'];
+  const NUM = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾', '拾壹', '拾貳', '拾參', '特別篇'];
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const params = new URLSearchParams(location.search);
@@ -61,6 +61,7 @@
     xiyue:    { fy: 672, amb: 0x8a8890, key: [900, 0, 1600, 0xffe0a0, 1.25], mist: 0xd8d0d8, fx: 'dust' },
     waste:    { fy: 668, amb: 0x7a5a78, key: [700, 60, 1600, 0xff80c0, 1.2], mist: 0xc090c0, fx: 'embers', fxTint: [0xff80ff, 0x80ffff, 0xffff80] },
     temple:   { fy: 672, amb: 0x8a7a60, key: [690, 40, 1500, 0xffd890, 1.35], mist: 0xe8d8b0, fx: 'dust' },
+    hall:     { fy: 668, amb: 0x7a6a70, key: [800, 60, 1600, 0xe0e8ff, 1.35], mist: 0xd8c8c0, fx: 'incense' },
   };
   const RATES = { idle: 8, walk: 10, attack: 13, guard: 13, hurt: 12, death: 9, victory: 8, m1: 11, m2: 11, m3: 11, kneel: 9 };
   const LOOPS = ['idle', 'walk'];
@@ -154,14 +155,14 @@
       this.add.rectangle(0, 0, W, H, 0x0b0710, 0.55).setOrigin(0);
       this.add.image(330, 120, 'ink').setScale(0.75, 1.2).setAlpha(0.85);
       txt(this, 330, 105, '天宇名戰錄', 76, '#ffe8c8', BRUSH, { strokeThickness: 9 }).setOrigin(0.5);
-      txt(this, 330, 172, '十三場大戰・依劇情先後', 22, '#e8c890').setOrigin(0.5);
+      txt(this, 330, 172, '十三場大戰・依劇情先後＋特別篇', 22, '#e8c890').setOrigin(0.5);
       txt(this, 330, 640, '↑↓ 選擇　Enter 播放　A 從頭連播\n播放中：任意鍵加速字幕　Esc 回目錄', 18, '#d8c6a8', SERIF, { align: 'center' }).setOrigin(0.5);
       txt(this, 330, 720, '天宇布袋戲非官方同人作品．人物屬天宇布袋戲', 15, '#bfae9a').setOrigin(0.5);
 
-      const rows = [...films.map((f, i) => [`${NUM[i]}　${f.title}`, `〔${f.era}〕`, i]), ['▶　十三戰連播', '', -1]];
+      const rows = [...films.map((f, i) => [`${NUM[i]}　${f.title}`, `〔${f.era}〕`, i]), ['▶　全部連播', '', -1]];
       let sel = Math.max(0, Math.min(rows.length - 1, this.registry.get('lastEp') ?? 0));
       const items = rows.map(([label, era], i) => {
-        const y = 50 + i * 50;
+        const y = 36 + i * 46;
         const t = txt(this, 700, y, label, 27, '#f6ead2', SERIF).setInteractive({ useHandCursor: true });
         const e = txt(this, 1300, y + 4, era, 19, '#c9b08a').setOrigin(1, 0);
         t.on('pointerover', () => { sel = i; mark(); });
@@ -335,7 +336,7 @@
         if (!m) { console.warn('missing sprite sheet', k); continue; }
         if (!this.textures.exists(k)) this.load.spritesheet(k, [`assets/chars/${k}.png`, `assets/chars/${k}_n.png`], { frameWidth: m.cell, frameHeight: m.cell });
       }
-      for (const k of new Set(['story', d.battle || 'battle'])) if (!this.cache.audio.exists(k)) this.load.audio(k, `assets/audio/${k}.mp3`);
+      for (const k of new Set(['story', d.battle || 'battle', ...(d.tracks || [])])) if (!this.cache.audio.exists(k)) this.load.audio(k, `assets/audio/${k}.mp3`);
       this.preloadMoves();
       for (const k of ['slash', 'hit', 'qi', 'guard', 'break', 'click']) if (!this.cache.audio.exists(k)) this.load.audio(k, `assets/audio/${k}.wav`);
       const bar = this.add.rectangle(W / 2 - 200, H / 2, 0, 4, 0xffcf8a).setOrigin(0, 0.5);
@@ -497,11 +498,19 @@
       const old = this.bgm;
       if (old) this.tweens.add({ targets: old, volume: 0, duration: fade, onComplete: () => { old.gone = true; old.destroy(); } });
       this.bgm = this.sound.add(name, { loop: true, volume: 0 });
+      this.bgmAt = this.game.loop.time;
       this.bgm.recId = (this.recId = (this.recId || 0) + 1);
       this.bgm.play();
       (this.musicObjs = this.musicObjs || []).push(this.bgm);
       this.tweens.add({ targets: this.bgm, volume, duration: fade });
     }
+
+    // wait until the current music track has played sec seconds (real time, so slow motion does not throw it off):
+    // lets a long film land its big moments on the music's own peaks and endings
+    async musicUntil(sec) {
+      while (!this.over && this.game.loop.time - (this.bgmAt || 0) < sec * 1000) await this.wait(100);
+    }
+    musicTime() { return (this.game.loop.time - (this.bgmAt || 0)) / 1000; }
 
     slowmo(scale, realMs) {
       const set = (s) => { this.time.timeScale = s; this.tweens.timeScale = s; this.anims.globalTimeScale = s; };
@@ -545,7 +554,7 @@
       const d = this.def;
       const black = this.ui(this.add.rectangle(0, 0, W, H, 0x000000).setOrigin(0).setDepth(95));
       const ink = this.ui(this.add.image(W / 2, H / 2 - 10, 'ink').setScale(0.8, 1.3).setAlpha(0).setDepth(96).setTint(0x2a1418));
-      const n = this.ui(txt(this, W / 2, H / 2 - 92, `第${NUM[this.ep]}戰`, 24, '#c9a25a', SERIF, { letterSpacing: 6 }).setOrigin(0.5).setAlpha(0).setDepth(97));
+      const n = this.ui(txt(this, W / 2, H / 2 - 92, d.card || `第${NUM[this.ep]}戰`, 24, '#c9a25a', SERIF, { letterSpacing: 6 }).setOrigin(0.5).setAlpha(0).setDepth(97));
       const t = this.ui(txt(this, W / 2, H / 2 - 18, d.title, 66, '#ffe8c8', BRUSH, { strokeThickness: 8 }).setOrigin(0.5).setAlpha(0).setDepth(97));
       const e = this.ui(txt(this, W / 2, H / 2 + 56, `出自〔${d.era}〕`, 22, '#d8c6a8').setOrigin(0.5).setAlpha(0).setDepth(97));
       this.music('story', 0.32);
