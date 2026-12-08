@@ -26,6 +26,7 @@ these films, and no 詩號 are quoted. All text is in Traditional Chinese.
 | 13 | 山川之父破盒戰真佛 | 天宇魔空 |
 | 特別篇 | 天宇時空大決戰 | 天宇論皇 第30集 結尾 |
 | 重現篇 | 論皇終章・字幕重現 | 天宇論皇 第30集 結尾 |
+| 番外 | 天皇對魔空・幻影論戰 | 天宇論皇 第30集 結尾之後 |
 
 The special (about 12 minutes) is the climax of 《天宇論皇》: the four emperors before 真佛, 兩卷書 gone berserk
 after his son's death, 真佛 unmasked as 魔空, and 中嶽天皇 coming out at last. Its score is four tracks, one per act
@@ -37,6 +38,11 @@ subtitles at the same seconds, no voices. It is a timed film (`timed` and `cues`
 staging to the clock), so it opens without a title card. Its four tracks (`assets/audio/ex1`–`ex4`) were generated
 to follow the clip's four sections and their rise and fall; none of the clip's own footage or music is used. People
 the roster does not have (右智修者, 三老 and the ones only named in the preview) appear as lights, not new figures.
+
+The 番外 (`?ep=16`) imagines what follows 「一同現身再論」: 天皇 and 魔空 first trade taunts as giant phantoms over
+the lake, then appear together and fight for about a minute and a half (blow-for-blow flurries, crossing dashes,
+qi volleys, a beam struggle, 白骨鳥 / 萬幻魔體 / 鳳凰浴火 against 穿山指), with a camera that frames both fighters.
+Its dialogue is written for the film and it leaves the duel undecided. Score: `assets/audio/tm.mp3`.
 
 ## Controls
 

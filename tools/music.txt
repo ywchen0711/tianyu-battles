@@ -19,3 +19,4 @@ ex1 2244f85d-9ada-4f8f-af2f-25f62e888053 重現篇 0:00-1:12 智慧之門 (take 
 ex2 93f556c9-bb2d-4fc7-8f89-cfc3f4dbaed5 重現篇 1:12-2:17 紅雲與真佛 (take 2)
 ex3 d3efe487-b4d5-402d-bd35-64fd42b93b39 重現篇 2:17-3:12 龍族遇伏・天皇現身 (take 2)
 ex4 68a67d83-d5bb-4a1a-8ccf-13be2b11e483 重現篇 3:12-4:35 下集預告《天宇魔空》 (take 1)
+tm 2f772daa-f7e9-4b4d-88df-966fe2e0b8ee 番外 天皇對魔空 (take 1)

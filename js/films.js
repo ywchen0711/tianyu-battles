@@ -1638,6 +1638,263 @@
         await Promise.all(e2);
       },
     },
+    /* 番外 --------------------------------------------------------------- */
+    // 天皇與魔空：先以幻影隔空論戰、互相嗆聲，再一同現身，正面對打一分半鐘（拳腳、走位、氣功、絕招）。
+    // 接在重現篇「一同現身再論」之後的想像。對白為本片所寫；勝負不定，留給正片。
+    {
+      title: '天皇對魔空・幻影論戰', era: '天宇論皇 第30集 結尾之後（番外）', card: '番外', bg: 'bamboo',
+      music: 'story', battle: 'tm', tracks: ['tm'],
+      cast: ['tianh', 'mk'],
+      after: '幻影論戰，真身一戰，不分勝負。\n時空長城與天宇正道的大戰，才正要開始。',
+      async run(F) {
+        const fy = F.fy;
+        const GOLD = 0xffe080, PINK = 0xff60d0;
+        const th = F.actor('tianh', 470, { face: 1, color: '#ffe8a0', name: '中嶽天皇', hidden: true });
+        const mk = F.actor('mk', 906, { face: -1, color: '#ff9ae0', name: '時空城主・魔空', hidden: true });
+
+        // a phantom: the figure three times life size, see-through, floating over the lake
+        const ghost = (key, x, face, tint, name, color) => {
+          const g = F.actor(key, x, { face, name, color, scale: 3, depth: -3, hidden: true });
+          g.dead = true;                                   // no speaking bob: it floats on its own
+          g.tint = tint;
+          return g;
+        };
+        const raise = async (g) => {
+          g.s.setVisible(true).setAlpha(0).setTint(g.tint).setBlendMode('ADD');
+          g.s.y = fy - 190;
+          F.pillar(g.x, g.tint, 900, 1.4);
+          F.tweens.add({ targets: g.s, y: fy - 225, duration: 2200, yoyo: true, repeat: -1, ease: 'Sine.InOut' });
+          await F.tween({ targets: g.s, alpha: 0.45, duration: 1200 });
+        };
+        const gth = ghost('tianh', 360, 1, 0xffe8a0, '天皇（幻影）', '#ffe8a0');
+        const gmk = ghost('mk', 1016, -1, 0xff80e0, '魔空（幻影）', '#ff9ae0');
+        const from = (g) => ({ chest: { x: g.x + g.dir * 70, y: fy - 480 }, dir: g.dir });
+        // during the fight the camera frames both fighters: close when they are close, wider when apart
+        let track = null;
+        const follow = (on) => {
+          if (track) { track.remove(); track = null; }
+          if (!on) return;
+          track = F.time.addEvent({ delay: 16, loop: true, callback: () => {
+            const mid = (th.x + mk.x) / 2, d = Math.abs(th.x - mk.x);
+            const z = Math.max(0.35, Math.min(1.1, 1376 / (d + 300) - 1));   // the pair, with a margin, fills the frame
+            const ty = fy - 190 / (1 + z);                                     // feet just above the subtitle bar
+            F.camX += (mid - 688 - F.camX) * 0.08;
+            F.camY += (ty - 384 - F.camY) * 0.08;
+            F.zoomExtra += (z - F.zoomExtra) * 0.07;
+          } });
+        };
+
+        // a flurry: a closes in and lands n blows on b; the last one throws b back
+        async function flurry(a, b, n, color, { knock = 80, guardAll = false } = {}) {
+          a.faceTo(b); b.faceTo(a);
+          await a.dash(b.x - a.dir * 92, 180, color);
+          for (let i = 0; i < n; i++) {
+            const last = i === n - 1;
+            await a.strike(i % 3 === 2 ? 'm2' : 'attack', 0.45);
+            if (guardAll || (!last && i % 2 === 1 && Math.random() < 0.4)) {
+              b.anim('guard'); F.clash((a.x + b.x) / 2, b.chest.y);
+            } else {
+              F.slash(b, a.dir, color, last ? 2 : 1.2);
+              F.burst(b.chest.x, b.chest.y, color, last ? 1.8 : 0.8);
+              F.sfx('hit', 0.8);
+              F.shake(last ? 360 : 120, last ? 0.016 : 0.007);
+              if (last) await b.hit(knock, color);
+              else { b.hit(16, color); a.place(a.x + a.dir * 16); }
+            }
+            await F.wait(last ? 0 : 90);
+          }
+        }
+        // both rush in and pass through each other, trading a blow in the middle
+        async function cross(color1, color2) {
+          const x1 = th.x, x2 = mk.x, mid = (x1 + x2) / 2;
+          th.faceTo(mk); mk.faceTo(th);
+          await Promise.all([th.dash(x2, 260, color1), mk.dash(x1, 260, color2)]);
+          F.clash(mid, th.chest.y); F.slash({ x: mid, y: th.chest.y }, 1, color1, 2.2); F.slash({ x: mid, y: th.chest.y - 30 }, -1, color2, 2.2);
+          th.faceTo(mk); mk.faceTo(th);
+          await F.wait(350);
+        }
+        // a beam struggle: both push a beam into the middle; the meeting point is shoved toward the loser
+        async function struggle(win, lose, wc, lc) {
+          win.faceTo(lose); lose.faceTo(win);
+          win.anim('m1', true); lose.anim('m1', true);
+          const y = win.chest.y;
+          const p = { x: (win.x + lose.x) / 2 };
+          const orb = F.world(F.add.image(p.x, y, 'glow').setScale(2.4).setBlendMode('ADD').setDepth(28));
+          const lt = F.light(p.x, y, 420, 0xffffff, 2.6);
+          const bw = F.world(F.add.image(win.chest.x, y, 'beam').setOrigin(0, 0.5).setTint(wc).setBlendMode('ADD').setDepth(26));
+          const bl = F.world(F.add.image(lose.chest.x, y, 'beam').setOrigin(0, 0.5).setTint(lc).setBlendMode('ADD').setDepth(26));
+          if (lose.x < win.x) bw.setFlipX(true).setOrigin(1, 0.5); else bl.setFlipX(true).setOrigin(1, 0.5);
+          const draw = () => {
+            bw.setScale(Math.abs(p.x - win.chest.x) / 64, 3.5 + Math.random()); bl.setScale(Math.abs(p.x - lose.chest.x) / 64, 3.5 + Math.random());
+            orb.x = p.x; lt.x = p.x; orb.setScale(2.2 + Math.random() * 0.6);
+          };
+          const ev = F.time.addEvent({ delay: 30, loop: true, callback: draw });
+          F.sfx('qi', 0.8);
+          const quake = F.time.addEvent({ delay: 260, loop: true, callback: () => { F.shake(200, 0.006); F.burst(p.x, y, Math.random() < 0.5 ? wc : lc, 0.7); } });
+          const sway = (dx, ms) => F.tween({ targets: p, x: p.x + dx, duration: ms, ease: 'Sine.InOut' });
+          await sway(-(win.x - lose.x) * 0.12, 1300);
+          await sway((win.x - lose.x) * 0.2, 1500);
+          await sway(-(win.x - lose.x) * 0.25, 1700);
+          await F.tween({ targets: p, x: lose.chest.x - win.dir * 40, duration: 700, ease: 'Cubic.In' });
+          ev.remove(); quake.remove();
+          [bw, bl, orb].forEach((o) => o.destroy()); F.lights.removeLight(lt);
+          F.flash(0xffffff, 0.9, 500); F.shake(700, 0.02);
+          F.burst(lose.chest.x, y, wc, 2.6);
+          win.idle();
+          await lose.hit(120, wc);
+        }
+
+        /* ===== 幻影論戰 ===== */
+        F.music('tm', 0.5, 1500);
+        F.caption('月夜　湖畔竹林', 3000);
+        await F.focus(688, 300, 0, 0);
+        await F.wait(1500);
+        await F.narrate('「一同現身再論」——話雖如此，兩人誰也不肯先露真身。');
+        await F.narrate('湖面之上，先到的，是兩道幻影。');
+        await raise(gmk);
+        await F.say(gmk, '天皇。隱居多年的老骨頭，也學人隔空傳影？');
+        await raise(gth);
+        await F.say(gth, '對付幻影，用幻影就夠了。');
+        await F.say(gth, '你的真身，此刻怕是還縮在時空長城裡吧。');
+        await F.say(gmk, '哈哈哈！本座萬幻魔體——處處是我，處處不是我。');
+        await F.say(gmk, '你要找真身？找到天荒地老吧！');
+        await F.say(gth, '處處是你，便處處可破。');
+        await F.say(gmk, '口氣不小。真佛三顧茅廬請不動你，如今倒肯為兩卷書出頭？');
+        await F.say(gth, '我不為誰出頭。天宇被你攪成這樣，我看不下去。');
+        await F.say(gmk, '看不下去，就閉上眼睛，回你的深山養老。');
+        await F.say(gth, '閉上眼，也聽得見你的心跳——亂得很。');
+        await F.say(gmk, '激將法？對本座沒用！');
+        // the phantoms test each other
+        const ag = F.aura(gth, GOLD, 1.8), am = F.aura(gmk, PINK, 1.8);
+        F.qi(from(gmk), from(gth), PINK, { count: 3, size: 1.6, arc: 60, hit: false });
+        await F.qi(from(gth), from(gmk), GOLD, { count: 3, size: 1.6, arc: -60, hit: false });
+        F.clash(688, fy - 480);
+        await F.say(gth, '只有影子，打不出痛。');
+        await F.say(gmk, '那你倒說說，你敢不敢現身一戰？');
+        await F.say(gth, '我早就在等這一句。');
+        await F.musicUntil(50);
+        await F.focus(688, 320, 0.1, 800);
+        await F.say(gmk, '好——');
+        F.shake(1200, 0.008);
+        await F.say(gth, '一同現身！');
+        ag(); am();
+        await F.musicUntil(54.5);
+
+        /* ===== 現身 ===== */
+        F.flash(0xffffff, 1, 700);
+        [gth, gmk].forEach((g) => { F.burst(g.x, fy - 420, g.tint, 3); g.hide(); });
+        F.pillar(th.x, GOLD, 1000, 1.3);
+        await F.pillar(mk.x, PINK, 1000, 1.3);
+        th.show(); mk.show();
+        F.shake(600, 0.014);
+        F.gust(1); F.gust(-1, 0xffc0e0);
+        await F.wide(500);
+        await F.focus(th.x, 575, 0.75, 500);
+        await F.say(th, '中嶽天皇。');
+        await F.focus(mk.x, 575, 0.75, 500);
+        await F.say(mk, '時空城主，魔空。');
+        await F.two(th, mk, 0.15, 600);
+        const a1 = F.aura(th, GOLD, 1.2), a2 = F.aura(mk, PINK, 1.2);
+        await F.wait(1200);
+        a1(); a2();
+        await F.say(th, '請。');
+        await F.say(mk, '客氣什麼！');
+        const fightStart = F.musicTime();
+
+        /* ===== 對打 ===== */
+        follow(true);
+        // 1. first contact
+        await lock(F, th, mk, 0xffe0c0);
+        await F.wait(300);
+        await Promise.all([th.dash(th.x - 120, 200, GOLD), mk.dash(mk.x + 120, 200, PINK)]);
+        // 2. blow for blow
+        await flurry(mk, th, 5, PINK, { knock: 70 });
+        await F.say(th, '拳勁陰而不實。');
+        await flurry(th, mk, 6, GOLD, { knock: 110 });
+        await F.say(mk, '好拳！再來！');
+        // 3. footwork: they cross, circle, cross again
+        await cross(GOLD, PINK);
+        await cross(GOLD, PINK);
+        await mk.dash(th.x - 140 * th.dir, 220, PINK);       // around behind him
+        mk.faceTo(th);
+        await F.wait(150);
+        th.faceTo(mk); th.anim('guard');
+        F.clash((th.x + mk.x) / 2, th.chest.y);
+        await hitWith(F, th, mk, { color: GOLD, knock: 90 });
+        await cross(GOLD, PINK);
+        await flurry(mk, th, 4, PINK, { guardAll: true });
+        await hitWith(F, th, mk, { color: GOLD, knock: 100, dash: false });
+        // 4. 氣功
+        await F.say(mk, '近身討不了好，就看你接不接得住這個！');
+        mk.faceTo(th); th.faceTo(mk);
+        await mk.strike('m1', 0.5);
+        th.anim('guard', true);
+        await F.qi(mk, th, PINK, { count: 6, size: 1.2, arc: 90, hit: false });
+        th.idle();
+        await F.say(th, '還你。');
+        await th.strike('m2', 0.5);
+        await F.qi(th, mk, GOLD, { count: 1, size: 3, ms: 520, knock: 90 });
+        await F.say(mk, '那就比比誰的真氣厚！');
+        await struggle(th, mk, GOLD, PINK);
+        await F.say(mk, '咳……有點意思。');
+        // 5. 絕招
+        await F.sig(mk, th, '白骨鳥', { guard: true });
+        await F.sig(th, mk, '穿山指', { knock: 70 });
+        await F.say(mk, '萬幻魔體——哪一個才是本座？');
+        await F.sig(mk, th, '萬幻魔體', { guard: true });
+        await F.dim(0.55, 400);
+        await F.say(th, '……');
+        await F.say(th, '心跳最亂的那一個。');
+        await F.dim(0, 200);
+        F.slowmo(0.4, 900);
+        await F.sig(th, mk, '穿山指', { knock: 110 });
+        await F.say(mk, '可惡——鳳凰浴火！');
+        const fire = F.sig(mk, th, '鳳凰浴火', { hit: false });
+        await F.wait(380);
+        await th.strike('m1', 0.5);
+        await fire;
+        F.clash((th.x + mk.x) / 2, th.chest.y);
+        F.flash(0xffe0c0, 0.8);
+        F.slowmo(0.3, 900);
+        await Promise.all([th.hit(60, PINK), mk.hit(60, GOLD)]);
+        // 6. the last exchange, fill to the music's climax
+        while (F.musicTime() < fightStart + 62) {
+          await cross(GOLD, PINK);
+          await flurry(th, mk, 3, GOLD, { knock: 70 });
+          await flurry(mk, th, 3, PINK, { knock: 70 });
+        }
+        const b1 = F.aura(th, GOLD, 1.6), b2 = F.aura(mk, PINK, 1.6);
+        F.shake(1400, 0.008);
+        await F.wait(1400);
+        await F.say(th, '這一指——');
+        await F.say(mk, '這一掌——');
+        await lock(F, th, mk, 0xffffff);
+        F.flash(0xffffff, 1, 900);
+        F.shake(1400, 0.024);
+        F.slowmo(0.25, 1500);
+        F.burst((th.x + mk.x) / 2, th.chest.y, GOLD, 3.2);
+        F.burst((th.x + mk.x) / 2, th.chest.y, PINK, 3.2);
+        b1(); b2();
+        await Promise.all([th.hit(220, PINK), mk.hit(220, GOLD)]);
+        await F.wait(900);
+
+        follow(false);
+        /* ===== 收場 ===== */
+        await F.wide(800);
+        await F.say(mk, '哈……哈哈哈！好一個天皇！');
+        await F.say(mk, '今日，就當是見面禮。下一次，本座不會只用七成。');
+        await F.focus(th.x, 575, 0.7, 500);
+        await F.say(th, '下一次，我也不會只用一指。');
+        await F.focus(mk.x, 575, 0.6, 500);
+        mk.s.setTint(0xff80e0);
+        F.burst(mk.chest.x, mk.chest.y, PINK, 2);
+        await mk.fade(1400);
+        mk.hide();
+        await F.focus(th.x, 560, 0.5, 1200);
+        await F.narrate('魔空化影而去。湖面，只剩月光。');
+        await F.narrate('天皇與魔空的第一次交手——不分勝負。');
+      },
+    },
   ];
 
   function W_() { return 1376; }

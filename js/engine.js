@@ -18,7 +18,7 @@
   };     // canvas; backdrops are 688x384 at x2, sprites at x3
   const SERIF = '"Noto Serif TC", "PingFang TC", "Microsoft JhengHei", serif';
   const BRUSH = '"LXGW WenKai TC", "Noto Serif TC", "PingFang TC", serif';
-  const NUM = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾', '拾壹', '拾貳', '拾參', '特別篇', '重現篇'];
+  const NUM = ['壹', '貳', '參', '肆', '伍', '陸', '柒', '捌', '玖', '拾', '拾壹', '拾貳', '拾參', '特別篇', '重現篇', '番外'];
   const rand = (a, b) => a + Math.random() * (b - a);
   const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
   const params = new URLSearchParams(location.search);
@@ -155,14 +155,14 @@
       this.add.rectangle(0, 0, W, H, 0x0b0710, 0.55).setOrigin(0);
       this.add.image(330, 120, 'ink').setScale(0.75, 1.2).setAlpha(0.85);
       txt(this, 330, 105, '天宇名戰錄', 76, '#ffe8c8', BRUSH, { strokeThickness: 9 }).setOrigin(0.5);
-      txt(this, 330, 172, '十三場大戰・依劇情先後＋特別篇・重現篇', 22, '#e8c890').setOrigin(0.5);
+      txt(this, 330, 172, '十三場大戰・依劇情先後＋特別篇・重現篇・番外', 22, '#e8c890').setOrigin(0.5);
       txt(this, 330, 640, '↑↓ 選擇　Enter 播放　A 從頭連播\n播放中：任意鍵加速字幕　Esc 回目錄', 18, '#d8c6a8', SERIF, { align: 'center' }).setOrigin(0.5);
       txt(this, 330, 720, '天宇布袋戲非官方同人作品．人物屬天宇布袋戲', 15, '#bfae9a').setOrigin(0.5);
 
       const rows = [...films.map((f, i) => [`${NUM[i]}　${f.title}`, `〔${f.era}〕`, i]), ['▶　全部連播', '', -1]];
       let sel = Math.max(0, Math.min(rows.length - 1, this.registry.get('lastEp') ?? 0));
       const items = rows.map(([label, era], i) => {
-        const y = 26 + i * 45;
+        const y = 24 + i * 43;
         const t = txt(this, 700, y, label, 27, '#f6ead2', SERIF).setInteractive({ useHandCursor: true });
         const e = txt(this, 1300, y + 4, era, 19, '#c9b08a').setOrigin(1, 0);
         t.on('pointerover', () => { sel = i; mark(); });
