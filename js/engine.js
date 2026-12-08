@@ -12,7 +12,7 @@
   // big-headed figures (~2.5 heads tall) with slimmer ones (~3.5); the big-headed draw a little smaller,
   // the slim a little larger, so heights differ some but proportions read alike.
   const BODY = {
-    ald: 0.92, asq: 0.94, bxs: 0.92, dztl: 0.92, lwx: 0.9, lzz: 0.94, mk: 0.94, sm: 0.92, yjr: 0.94, wgt: 0.95,
+    ald: 0.92, asq: 0.94, bxs: 0.92, dztl: 0.92, lwx: 0.9, lzz: 0.94, mk: 0.94, mkd: 0.94, sm: 0.92, yjr: 0.94, wgt: 0.95,
     skwh: 0.94, tbj: 0.94, zwr: 0.95, mp: 0.96, ljs: 0.96,
     wds: 1.04, hamz: 1.08, sczf: 1.08, zf: 1.06, jk: 1.06, wfj: 1.06, qdh: 1.05, ytl: 1.05, xjl: 1.04,
   };     // canvas; backdrops are 688x384 at x2, sprites at x3

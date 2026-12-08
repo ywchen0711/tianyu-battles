@@ -1720,6 +1720,54 @@
    "height": 46,
    "name": "南嶽太陰地皇 萬里疆"
   },
+  "mkd": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 9
+    },
+    "guard": {
+     "row": 3,
+     "frames": 9
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 9
+    },
+    "death": {
+     "row": 5,
+     "frames": 9
+    },
+    "victory": {
+     "row": 6,
+     "frames": 9
+    },
+    "m1": {
+     "row": 7,
+     "frames": 9
+    },
+    "m2": {
+     "row": 8,
+     "frames": 9
+    },
+    "m3": {
+     "row": 9,
+     "frames": 9
+    }
+   },
+   "foot": 58,
+   "height": 48,
+   "name": "魔空（鬼娃娃）"
+  },
   "ljs": {
    "cell": 68,
    "anims": {

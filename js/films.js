@@ -1640,17 +1640,17 @@
     },
     /* 番外 --------------------------------------------------------------- */
     // 天皇與魔空：先以幻影隔空論戰、互相嗆聲，再一同現身，正面對打一分半鐘（拳腳、走位、氣功、絕招）。
-    // 接在重現篇「一同現身再論」之後的想像。對白為本片所寫；勝負不定，留給正片。
+    // 接在重現篇「一同現身再論」之後的想像。魔空用鬼娃娃造型（mkd：鬼娃娃臉、五色頭髮）。對白為本片所寫；勝負不定，留給正片。
     {
       title: '天皇對魔空・幻影論戰', era: '天宇論皇 第30集 結尾之後（番外）', card: '番外', bg: 'bamboo',
       music: 'story', battle: 'tm', tracks: ['tm'],
-      cast: ['tianh', 'mk'],
+      cast: ['tianh', 'mkd'],
       after: '幻影論戰，真身一戰，不分勝負。\n時空長城與天宇正道的大戰，才正要開始。',
       async run(F) {
         const fy = F.fy;
         const GOLD = 0xffe080, PINK = 0xff60d0;
         const th = F.actor('tianh', 470, { face: 1, color: '#ffe8a0', name: '中嶽天皇', hidden: true });
-        const mk = F.actor('mk', 906, { face: -1, color: '#ff9ae0', name: '時空城主・魔空', hidden: true });
+        const mk = F.actor('mkd', 906, { face: -1, color: '#ff9ae0', name: '時空城主・魔空', hidden: true });
 
         // a phantom: the figure three times life size, see-through, floating over the lake
         const ghost = (key, x, face, tint, name, color) => {
@@ -1667,7 +1667,7 @@
           await F.tween({ targets: g.s, alpha: 0.45, duration: 1200 });
         };
         const gth = ghost('tianh', 360, 1, 0xffe8a0, '天皇（幻影）', '#ffe8a0');
-        const gmk = ghost('mk', 1016, -1, 0xff80e0, '魔空（幻影）', '#ff9ae0');
+        const gmk = ghost('mkd', 1016, -1, 0xff80e0, '魔空（幻影）', '#ff9ae0');
         const from = (g) => ({ chest: { x: g.x + g.dir * 70, y: fy - 480 }, dir: g.dir });
         // during the fight the camera frames both fighters: close when they are close, wider when apart
         let track = null;
