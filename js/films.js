@@ -2363,7 +2363,7 @@
       },
     },
     // 依 video/東方.mp4（東方孤行登場，約 90 秒）逐句重現：同樣的台詞與出現時間，無配音，只有字幕。
-    // 黎明前的荒坡，冥紙火光旁一條枯瘦的人影；來客問恩怨、要他報名，東方孤行背對著他挑起插地的劍尖，一道劍氣取下首級；劍扛上肩頭離去。
+    // 黎明前的荒坡，冥紙火光旁一條枯瘦的人影；來客問恩怨、要他報名，東方孤行背對著他挑起插地的劍尖，一道劍氣取下首級，人頭落在劍尖上；他扛劍上肩，帶回去給義父。
     // 角色：東方孤行（暗紅長袍、劍尖朝下插地、雙手按劍柄的待機姿勢：dfgx4）與黑髮白毛邊的來客（dfk）為本片在 PixelLab 新做。
     // 配樂 df1、df2 依原片的氣氛重新生成（E 弗里吉亞調式、緩慢陰冷），不取用原片音樂。
     {
@@ -2392,6 +2392,7 @@
         [65.9, 67.6, '報名來', '來客'],
         [67.9, 69.9, '日出不敗', '東方孤行'],
         [69.9, 73.4, '東方孤行', '東方孤行'],
+        [81.8, 84.6, '這顆人頭，帶回去給義父', '東方孤行'],
       ],
       async run(F) {
         const fy = F.fy;
@@ -2554,38 +2555,68 @@
         await F.tween({ targets: [qi, ql], x: hx, y: hy, duration: 170, ease: 'Cubic.In' });
         F.tweens.add({ targets: qi, scale: 1.8, alpha: 0, duration: 260, onComplete: () => qi.destroy() });
         F.tweens.add({ targets: ql, intensity: 0, duration: 400 });
-        // 取敵人首級
+        // 取敵人首級: the whole head (hair and beard, no fur collar) is cut from his standing frame
         F.flash(0xffffff, 0.6, 300);
         F.shake(280, 0.012); F.sfx('hit', 0.8);
-        kk.s.anims.pause();
-        const m = kk.meta, sc = Math.abs(kk.s.scaleY), top = m.foot - m.height, neck = Math.round(top + m.height * 0.27);
-        const midY = (top + neck) / 2;
-        const head = F.world(F.add.image(kk.x, kk.s.y - (m.foot - midY) * sc, 'dfk', kk.s.frame.name).setScale(kk.s.scaleX, kk.s.scaleY)
-          .setOrigin(0.5, midY / m.cell).setFlipX(kk.s.flipX).setPipeline('Light2D').setDepth(kk.s.depth + 0.1));
-        head.setCrop(0, 0, m.cell, neck);
-        kk.s.setCrop(0, neck, m.cell, m.cell - neck);
+        const m = kk.meta, sc = Math.abs(kk.s.scaleY), C = m.cell;
+        if (!F.textures.exists('dfk_head')) {
+          const src = F.textures.get('dfk').getSourceImage();
+          const mk = (key, keep) => {
+            const t = F.textures.createCanvas(key, C, C), c = t.getContext();
+            c.drawImage(src, 0, 0, C, C, 0, 0, C, C);
+            const d = c.getImageData(0, 0, C, C), px = d.data;
+            for (let y = 0; y < C; y++) for (let x = 0; x < C; x++) {
+              const i = (y * C + x) * 4, white = Math.min(px[i], px[i + 1], px[i + 2]) > 170;
+              const head = y < 24 || (y < 31 && !white && x < 35) || (y < 27 && !white);
+              if (head !== keep) px[i + 3] = 0;
+            }
+            c.putImageData(d, 0, 0); t.refresh();
+          };
+          mk('dfk_head', true); mk('dfk_body', false);
+        }
+        const part = (key) => F.world(F.add.image(kk.x, kk.s.y, key).setScale(kk.s.scaleX, kk.s.scaleY).setOrigin(0.5, m.foot / C)
+          .setFlipX(kk.s.flipX).setPipeline('Light2D').setDepth(kk.s.depth));
+        const body = part('dfk_body');
+        kk.s.setVisible(false); kk.dead = true;
+        // the head: re-centred on itself so it can spin
+        const HC = { x: 30, y: 20 };                          // centre of the head in the frame
+        const head = part('dfk_head').setOrigin(HC.x / C, HC.y / C).setDepth(kk.s.depth + 0.2);
+        head.y = kk.s.y - (m.foot - HC.y) * sc; head.x = kk.x + (HC.x - C / 2) * sc;
         for (let i = 0; i < 14; i++) {                       // a red spray, no white sparks
-          const d = F.world(F.add.image(hx, kk.s.y - (m.foot - neck) * sc, 'glow').setScale(0.09).setTint(0xa01010).setDepth(27));
+          const d = F.world(F.add.image(head.x, kk.s.y - (m.foot - 30) * sc, 'glow').setScale(0.09).setTint(0xa01010).setDepth(27));
           F.tweens.add({ targets: d, x: d.x + Phaser.Math.Between(-30, 70), y: d.y + Phaser.Math.Between(-70, 10), alpha: 0, duration: Phaser.Math.Between(400, 800), ease: 'Cubic.Out', onComplete: () => d.destroy() });
         }
-        const groundY = fy - (neck - top) / 2 * sc * 0.8;
-        F.tweens.add({ targets: head, y: head.y - 90, x: head.x + 50, angle: 200, duration: 380, ease: 'Cubic.Out', onComplete: () => {
-          F.tweens.add({ targets: head, y: groundY, x: head.x + 60, angle: 290, duration: 420, ease: 'Bounce.Out' });
-        } });
-        await at(77.6);
+        // where the sword tip is, per frame of his sheet (sword on the shoulder, blade out behind him)
+        const TIPS = { 30: [49, 19], 9: [49, 19], 10: [51, 20], 11: [51, 19], 12: [50, 19], 13: [48, 20] };
+        const dsc = Math.abs(df.s.scaleY), dC = df.meta.cell;
+        const tipAt = () => {
+          const t = TIPS[df.s.frame.name] || TIPS[30];
+          return { x: df.x + (t[0] - dC / 2) * dsc * (df.s.flipX ? -1 : 1), y: df.s.y - (df.meta.foot - t[1]) * dsc };
+        };
+        // up it goes, spinning...
+        await F.tween({ targets: head, y: head.y - 150, x: head.x - 40, angle: -260, duration: 560, ease: 'Cubic.Out' });
+        // ...while he shoulders the sword
+        await at(76.9);
+        go(df.anim('guard', true));
+        await at(77.25);
+        // ...and comes down onto the point
+        const land = tipAt();
+        await F.tween({ targets: head, x: land.x - 2 * dsc, y: land.y - 5 * dsc, angle: -360, duration: 420, ease: 'Cubic.In' });
+        head.setAngle(0);
+        F.sfx('guard', 0.5); F.shake(120, 0.005);
+        const ride = () => { if (!head.active) return; const t = tipAt(); head.x = t.x - 2 * dsc; head.y = t.y - 5 * dsc; head.setDepth(df.s.depth + 0.2); };
+        F.events.on('update', ride);
+        await at(78.4);
         go(F.focus(940, 580, 0.45, 1000));
         await at(78.8);
         // the body stands a moment longer, then topples
-        kk.dead = true;
-        F.tween({ targets: kk.s, angle: 88, duration: 700, ease: 'Cubic.In' });
+        F.tween({ targets: body, angle: 88, duration: 700, ease: 'Cubic.In' });
         await at(79.5);
         F.shake(160, 0.006);
-        await at(81.4);
-        go(F.focus(kk.x + 20, 620, 0.7, 1800));             // the paper settles on him
-        await at(84.0);
-        // he shoulders the sword and walks off, never looking back
-        go(F.focus(560, 540, 0.15, 2000));
-        await df.anim('guard', true);
+        await at(81.0);
+        go(F.focus(df.x + 20, 560, 0.75, 1400));            // his trophy, on the point of his sword
+        await at(84.4);
+        go(F.focus(420, 540, 0.15, 2400));
         go(df.walk(-220, 6800));
         await at(86.4);
         F.music('df2', 0, 3000);

@@ -53,7 +53,8 @@ tracks (`assets/audio/hp1`–`hp3`) were generated in the clip's mood (E minor, 
 
 The 東方篇 (`?ep=18`, 1:30) is a third timed film, after a clip of 東方孤行's entrance: narration over a paper-money
 fire before dawn, then a stranger asks what feud lies between them and demands his name; with his back to him,
-東方孤行 flicks up the planted sword and a blade of qi takes his head. He walks with the sword on his shoulder.
+東方孤行 flicks up the planted sword and a blade of qi takes his head, which lands on the point of his sword;
+he carries it off on his shoulder, for his 義父.
 東方孤行 was redrawn for it in PixelLab in dark crimson (cast key `dfgx4`, a "Sword Planted" state whose idle has the
 sword point-down in the ground, both hands on the pommel), with the stranger (`dfk`) and a dawn backdrop (`dawn`).
 Its tracks `assets/audio/df1`–`df2` were generated in the clip's mood (slow, cold, E Phrygian); its music is not copied.
