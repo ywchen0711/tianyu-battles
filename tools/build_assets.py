@@ -25,7 +25,10 @@ DUEL = ROOT.parent / "hongyun-duel" / "raw"   # 兩卷書 and the swordsman come
 STD = ["idle", "walk", "attack", "guard", "hurt", "death", "victory", "m1", "m2", "m3"]
 # redone clips in the 天宇 roster (tianyu-roster's roster.json "animmap"): our name -> the better PixelLab clip
 ANIMMAP = {
-    "lzz": {"attack": "attackx", "m1": "m1x"}, "hamz": {"m3": "m3x"}, "zwr": {"m2": "m2x"}, "yhh": {"attack": "attack2"}, "qmz2": {"death": "hurt"},
+    "lzz": {"attack": "attackx", "m1": "m1x"}, "hamz": {"m3": "m3x"}, "zwr": {"m2": "m2x"}, "yhh": {"attack": "attack2"}, "qmz2": {"death": "hurt", "idle": "idle_steady"},
+    # 海派篇: steadier standing and walking (the first idles swayed too much)
+    "hplz5": {"idle": "idle_steady", "walk": "walk_steady"}, "hnz2": {"idle": "idle_steady"}, "hb2": {"idle": "idle_steady"},
+    "bh2": {"idle": "idle_steady"},
     "wfj": {"attack": "attackx"}, "jhl": {"attack": "attackx"}, "mp": {"m1": "m1x"}, "yjr": {"m1": "m1x"},
 }
 # frames to reorder or replace (glitches in the generated clips): {key: {anim: [source frame for each frame]}}
@@ -33,9 +36,9 @@ ANIMMAP = {
 FRAMEFIX = {"yhh": {"idle": [0, 1, 2, 3, 3, 2, 1, 0], "m1": [0, 1, 2, 2, 2, 2, 2, 7, 8]},
             "hplz4": {"idle": [0, 5, 6, 7, 7, 6, 5, 0]},
             # plain-clothes bodyguards: white puffs and sparks round the hands and mouth; 青面仔's hurt clip falls flat
-            "qmz2": {"hurt": [0, 1, 2, 2, 1, 0, 0, 0], "m1": [0, 1, 2, 3, 4, 4, 3, 0]},
+            "qmz2": {"hurt": [0, 1, 2, 2, 1, 0, 0, 0], "m1": [0, 1, 2, 3, 4, 4, 3, 0], "idle": [0, 1, 2, 3, 3, 2, 1, 0]},
+            "hplz5": {"idle": [4, 5, 6, 7, 7, 6, 5, 4]},   # the settled half of his steady idle: he stands still
             "hb2": {"attack": [0, 1, 2, 3, 4, 5, 4, 0], "hurt": [0, 3, 4, 5, 6, 5, 4, 0]},
-            "bh2": {"idle": [0, 1, 2, 3, 4, 5, 4, 1]},
             "hnz2": {"hurt": [0, 1, 1, 0, 7, 7, 0, 0]}}   # 海派浪子 (black coat): a white speck by his hand in idle 1-4
 # 紅雲驕子's coffin on its table in the 麟池 backdrop (ep 8: 藏神秘 hides behind it)
 PROPS = {"linchi_coffin": ("linchi", (143, 229, 277, 295))}

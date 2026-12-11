@@ -1948,13 +1948,13 @@
     },
     /* 海派篇 ------------------------------------------------------------- */
     // 依 video/海派.mp4（海派浪子董爺夜訪十三墳墓，287 秒）逐句重現：同樣的台詞與出現時間，無配音，只有字幕。
-    // 結尾加長到 300 秒：小弟變出兩副旗子插在地上，旗面由上而下顯出「笑盡」「天下」，董爺轉身說笑盡天下，再轉身離去。
+    // 結尾加長到 305 秒：小弟變出兩副旗子插在地上，旗面由上而下顯出「笑盡」「天下」，董爺轉身說笑盡天下，再轉身領著小弟離去；一好漢一句「你有趴數」收場。
     // 角色：一好漢取自角色庫；海派浪子（修長的黑貂大衣、白圍巾、墨鏡：hplz5）、未亡人與便服的四色牌（黃牛仔、洪標、青面仔、白猴：hnz2 hb2 qmz2 bh2）為本片在 PixelLab 新做。
     // 配樂 hp1、hp2、hp3 依原片的氣氛重新生成（E 小調、約 92 BPM 的慵懶痞氣節奏），不取用原片音樂。
     // 原片沒有標出說話的人：只有台詞本身說明了是誰（自稱、被點名），或畫面明白的地方，字幕才掛名字。
     {
       title: '海派浪子・十三墳墓夜會', era: '天宇系列 海派浪子登場', card: '重現篇', bg: 'grave',
-      music: 'story', battle: 'hp2', tracks: ['hp1', 'hp2', 'hp3'], timed: 300,
+      music: 'story', battle: 'hp2', tracks: ['hp1', 'hp2', 'hp3'], timed: 305,
       cast: ['hplz5', 'yhh', 'wwr', 'hnz2', 'hb2', 'qmz2', 'bh2'],
       cueColors: { '董爺': '#ff8a70', '未亡人': '#d8c8ff', '一好漢': '#ffe070', '洪標': '#ff9a9a', '青面仔': '#90e0c0', '白猴': '#f0f0f0' },
       cues: [
@@ -2049,6 +2049,7 @@
         [272.0, 274.75, '不滿意免錢', '一好漢'],
         [275.0, 277.75, '這就是我的興趣', '董爺'],
         [286.4, 290.4, '哈……笑盡天下', '董爺'],
+        [297.0, 300.6, '嗯……兄弟，你有趴數', '一好漢'],
       ],
       async run(F) {
         const fy = F.fy;
@@ -2350,10 +2351,15 @@
         guards.forEach((g, i) => F.time.delayedCall(700 + i * 300, () => go(g.walk(-260 - i * 70, (g.x + 260 + i * 70) / 0.136))));   // his pace
         await at(293);
         yh.face(-1);
+        // 一好漢 watches them go, and has the last word
         await at(295.6);
-        F.music('hp3', 0, 3800);
+        go(F.focus(yh.x - 60, 560, 0.6, 1200));
+        await at(296.6);
+        go(yh.walk(yh.x - 50, 900).then(() => yh.face(-1)));
+        await at(300.8);
+        F.music('hp3', 0, 3900);
         const black = F.ui(F.add.rectangle(0, 0, 1376, 768, 0x000000, 0).setOrigin(0).setDepth(99));
-        go(F.tween({ targets: black, fillAlpha: 1, duration: 3800 }));
+        go(F.tween({ targets: black, fillAlpha: 1, duration: 3900 }));
       },
     },
   ];
