@@ -28,6 +28,12 @@ ANIMMAP = {
     "lzz": {"attack": "attackx", "m1": "m1x"}, "hamz": {"m3": "m3x"}, "zwr": {"m2": "m2x"}, "yhh": {"attack": "attack2"},
     "wfj": {"attack": "attackx"}, "jhl": {"attack": "attackx"}, "mp": {"m1": "m1x"}, "yjr": {"m1": "m1x"},
 }
+# frames to reorder or replace (glitches in the generated clips): {key: {anim: [source frame for each frame]}}
+# 一好漢: in idle frames 4-6 the leaf in her mouth jumps to her hand (a pale blob); in m1 frames 3-6 she turns white
+FRAMEFIX = {"yhh": {"idle": [0, 1, 2, 3, 3, 2, 1, 0], "m1": [0, 1, 2, 2, 2, 2, 2, 7, 8]},
+            "hplz4": {"idle": [0, 5, 6, 7, 7, 6, 5, 0]}}   # 海派浪子 (black coat): a white speck by his hand in idle 1-4
+# 紅雲驕子's coffin on its table in the 麟池 backdrop (ep 8: 藏神秘 hides behind it)
+PROPS = {"linchi_coffin": ("linchi", (143, 229, 277, 295))}
 # characters whose PixelLab names differ: (source folder, direction, {our name: their name})
 EXTRA = {
     "ljs": (DUEL / "hy", "west", {"idle": "battle_idle", "walk": "walk", "attack": "attack", "guard": "guard",
@@ -101,7 +107,8 @@ def main():
                 alt = ANIMMAP.get(key, {}).get(name)
                 fr = (frames_of(folder, alt, "west") if alt else []) or frames_of(folder, name, "west")
                 if fr:
-                    anims[name] = fr
+                    fix = FRAMEFIX.get(key, {}).get(name)
+                    anims[name] = [fr[i] for i in fix] if fix else fr
         if "idle" not in anims:
             print(f"skip {key}: no idle animation yet", file=sys.stderr)
             continue
@@ -117,6 +124,11 @@ def main():
         flat.putalpha(255)
         normal_map(flat.filter(ImageFilter.GaussianBlur(1)), dome=0).save(OUT / "bg" / f"{p.stem}_n.png")
         manifest["bgs"].append(p.stem)
+    # props: pieces cut out of a backdrop (and its normal map) that a film lays back over the same spot, so an
+    # actor can stand behind them: {name: (backdrop, (left, top, right, bottom) in backdrop pixels)}
+    for name, (bg, box) in PROPS.items():
+        for suffix in ("", "_n"):
+            Image.open(OUT / "bg" / f"{bg}{suffix}.png").crop(box).save(OUT / "bg" / f"{name}{suffix}.png")
     (OUT / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print("chars:", len(manifest["chars"]), "bgs:", manifest["bgs"])
 

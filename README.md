@@ -45,11 +45,15 @@ the lake, then appear together and fight for about a minute and a half (blow-for
 qi volleys, a beam struggle, 白骨鳥 / 萬幻魔體 / 鳳凰浴火 against 穿山指), with a camera that frames both fighters.
 Its dialogue is written for the film and it leaves the duel undecided. Score: `assets/audio/tm.mp3`.
 
-The 海派篇 (`?ep=17`, 4:47) is a second timed film, after a clip of 海派浪子 董爺 at the Thirteen Tombs: his
+The 海派篇 (`?ep=17`, 5:00) is a second timed film, after a clip of 海派浪子 董爺 at the Thirteen Tombs: his
 four bodyguards (黃洪青白四色牌) and a widow of the 八大名人 at the graves, 青面仔 knocked down by 一好漢, and the two
 trading names, line by line at the clip's own seconds, subtitles only. The widow and the four bodyguards were made
 for it in PixelLab (cast keys `wwr`, `hnz`, `hb`, `qmz`, `bh`), with a new graveyard backdrop (`grave`). Its two
-tracks (`assets/audio/hp1`, `hp2`) were generated in the clip's mood (E minor, about 92 BPM); its music is not copied.
+tracks (`assets/audio/hp1`–`hp3`) were generated in the clip's mood (E minor, about 92 BPM); its music is not copied.
+Its 海派浪子 is a new black-mink-coat look (`hplz4`, white scarf, sunglasses, no banner on his back), and it ends past
+the clip: two bodyguards conjure two banners and plant them, the cloth unrolls from the top to read 笑盡 and 天下, and
+董爺 turns, laughs 「笑盡天下」, turns again and walks off between them. `FRAMEFIX` in `tools/build_assets.py` replaces
+glitched frames (一好漢's leaf jumping into her hand, her white-out in m1).
 
 ## Controls
 

@@ -213,8 +213,10 @@
       this.color = opt.color || '#ffcf8a';
       const body = (opt.scale || 1) * (BODY[key] || 1);
       const sc = body * CS;
-      this.shadow = film.world(film.add.image(x, film.fy + 2, 'shadow').setScale(1.8 * body, 1.5).setDepth(9));
-      this.s = film.world(film.add.sprite(x, film.fy, key, 0).setScale(sc).setOrigin(0.5, meta.foot / meta.cell)
+      // gy: this actor's own ground line (default the stage's), for a figure standing on a higher step or behind a prop
+      this.gy = opt.gy ?? film.fy;
+      this.shadow = film.world(film.add.image(x, this.gy + 2, 'shadow').setScale(1.8 * body, 1.5).setDepth(9));
+      this.s = film.world(film.add.sprite(x, this.gy, key, 0).setScale(sc).setOrigin(0.5, meta.foot / meta.cell)
         .setDepth(10 + (opt.depth || 0)).setPipeline('Light2D'));
       if (opt.tint) this.s.setTint(opt.tint);
       this.baseTint = opt.tint || null;
@@ -222,17 +224,23 @@
       this.idle();
       this.s.anims.setProgress(Math.random());
       if (opt.hidden) this.hide();
+      (film.actors = film.actors || []).push(this);
     }
 
     get x() { return this.s.x; }
-    get chest() { return { x: this.s.x, y: this.film.fy - this.meta.height * this.s.scaleY * 0.55 }; }
-    get head() { return { x: this.s.x, y: this.film.fy - this.meta.height * this.s.scaleY * 0.95 }; }
+    get chest() { return { x: this.s.x, y: this.gy - this.meta.height * this.s.scaleY * 0.55 }; }
+    get head() { return { x: this.s.x, y: this.gy - this.meta.height * this.s.scaleY * 0.95 }; }
     has(n) { return !!this.meta.anims[n]; }
     resolve(n) { return (FALLBACK[n] || [n, 'attack']).find((a) => this.has(a)) || 'idle'; }
     face(dir) { this.dir = dir; this.s.flipX = dir > 0; return this; }   // sheets face west; +1 = face right
     faceTo(other) { return this.face(other.x >= this.x ? 1 : -1); }
     idle() { if (!this.dead) this.s.play(`${this.key}_idle`, true); return this; }
-    place(x) { this.s.x = x; this.shadow.x = x; return this; }
+    place(x, gy) {
+      this.s.x = x; this.shadow.x = x;
+      if (gy !== undefined) { this.gy = gy; this.s.y = gy; this.shadow.y = gy + 2; }
+      return this;
+    }
+    setDepth(d) { this.s.setDepth(d); this.shadow.setDepth(d - 0.05); return this; }
     hide() { this.s.setVisible(false); this.shadow.setVisible(false); return this; }
     show() { this.s.setVisible(true).setAlpha(1); this.shadow.setVisible(true).setAlpha(1); return this; }
 
@@ -266,15 +274,22 @@
       });
     }
 
-    async walk(x, ms) {
-      this.face(x >= this.x ? 1 : -1);
+    // o.y: walk to another ground line (up or down a step); o.back: keep facing the same way (backing off)
+    async walk(x, ms, o = {}) {
+      if (!o.back) this.face(x >= this.x ? 1 : -1);
       const clip = this.resolve('walk');
       this.s.play(`${this.key}_${clip}`, true);
       ms = ms ?? Math.abs(x - this.x) * 6;
       const glide = clip === 'idle';   // puppet-style glide when there is no walk cycle
-      if (glide) this.film.tweens.add({ targets: this.s, y: this.film.fy - 4, duration: 180, yoyo: true, repeat: Math.floor(ms / 360) });
+      if (glide) this.film.tweens.add({ targets: this.s, y: this.gy - 4, duration: 180, yoyo: true, repeat: Math.floor(ms / 360) });
+      if (o.y !== undefined && o.y !== this.gy) {
+        const gy = o.y;
+        this.film.tween({ targets: this.s, y: gy, duration: ms });
+        this.film.tween({ targets: this.shadow, y: gy + 2, duration: ms });
+        this.gy = gy;
+      }
       await this.film.tween({ targets: [this.s, this.shadow], x, duration: ms });
-      this.s.y = this.film.fy;
+      this.s.y = this.gy;
       this.idle();
     }
 
@@ -332,6 +347,7 @@
       for (const bg of new Set([d.bg, ...(d.bgs || [])])) {
         if (!this.textures.exists(`bg_${bg}`)) this.load.image(`bg_${bg}`, [`assets/bg/${bg}.png`, `assets/bg/${bg}_n.png`]);
       }
+      for (const k of d.props || []) if (!this.textures.exists(`prop_${k}`)) this.load.image(`prop_${k}`, [`assets/bg/${k}.png`, `assets/bg/${k}_n.png`]);
       for (const k of d.cast) {
         const m = this.manifest.chars[k];
         if (!m) { console.warn('missing sprite sheet', k); continue; }
@@ -349,7 +365,7 @@
       this.children.removeAll(true);
       // the scene object is reused by restart/start: clear what the last film left behind
       this.sound.removeAll();
-      this.bgm = null; this.dimmer = null; this.stageObjs = null; this.leaving = false;
+      this.bgm = null; this.dimmer = null; this.stageObjs = null; this.leaving = false; this.actors = [];
       this.time.timeScale = 1; this.tweens.timeScale = 1; this.anims.globalTimeScale = 1;
       makeTextures(this);
       for (const k of this.def.cast) {
@@ -417,7 +433,7 @@
 
     // build (or swap to) a backdrop with its lights, mist and particles
     stage(bg) {
-      this.st = STAGES[bg];
+      this.st = (bg === this.def.bg && this.def.fy) ? { ...STAGES[bg], fy: this.def.fy } : STAGES[bg];
       if (this.stageObjs) this.stageObjs.forEach((o) => o.destroy());
       for (const l of this.lightsUsed) this.lights.removeLight(l);
       this.lightsUsed = [];
@@ -476,6 +492,10 @@
     }
 
     update(time, dt) {
+      if (REC && window.__rec.recording && this.actors) {
+        (window.__rec.pos = window.__rec.pos || []).push([performance.now(), this.actors.map((a) =>
+          [a.key, Math.round(a.s.x), Math.round(a.s.y), +(a.s.visible ? a.s.alpha : 0).toFixed(2), a.dead ? 1 : 0, Math.round(a.s.depth * 10) / 10])]);
+      }
       if (REC && window.__rec.recording && this.musicObjs) {
         for (const m of this.musicObjs) if (!m.gone) window.__rec.events.push({ t: performance.now(), type: 'music', key: m.key, id: m.recId, vol: m.volume });
       }
@@ -493,6 +513,11 @@
     /* ---------- API for the scripts ---------- */
 
     actor(key, x, opt) { return new Actor(this, key, x, opt); }
+    // a cut-out of the backdrop (def.props, made by tools/build_assets.py) laid back over it at the same place,
+    // so an actor drawn below it (a lower depth) is hidden behind that part of the picture
+    prop(key, x, y, depth) {
+      return this.world(this.add.image(x, y, `prop_${key}`).setOrigin(0).setScale(BS).setPipeline('Light2D').setDepth(depth));
+    }
 
     focus(x, y, zoom = 0, ms = 800, ease = 'Sine.InOut') {
       if (typeof x === 'object' && x) { [x, y] = [x.x, (y ?? this.fy - 120)]; }
@@ -684,7 +709,7 @@
       const name = actor ? actor.name : (who || '');
       this.subName.setText(name ? `【${name}】` : '').setColor(actor ? actor.color : '#ffcf8a');
       this.subText.setText('').setFontStyle(who ? 'normal' : 'italic').setColor(who ? '#f6ead2' : '#e0d0b8');
-      const s = actor?.s, fy = this.fy;
+      const s = actor?.s, fy = actor ? actor.gy : this.fy;
       const bob = s && !actor.dead ? this.tweens.add({ targets: s, y: fy - 3, duration: 120, yoyo: true, repeat: -1 }) : null;
       const stopBob = () => { if (bob) { bob.stop(); s.y = fy; } };
       return new Promise((resolve, reject) => {

@@ -2,7 +2,7 @@
 // Serves the repo from disk to headless Chrome (request interception, no web server), opens
 // index.html?ep=N&rec, steps the page's virtual clock one frame at a time, pipes each screenshot to
 // ffmpeg (video only) and writes the sound log; tools/mix_audio.py then builds the soundtrack and the MP4.
-// Output: video/raw/epNN.mkv and video/raw/epNN.events.json
+// Output: video/raw/epNN.mkv, video/raw/epNN.events.json and video/raw/epNN.pos.json
 import { createRequire } from 'module';
 import { spawn } from 'child_process';
 import fs from 'fs';
@@ -65,6 +65,8 @@ while (!state.done) {
 }
 const rec = await page.evaluate(() => window.__rec);
 fs.writeFileSync(path.join(outDir, `${name}.events.json`), JSON.stringify({ fps, frames, start: rec.start, events: rec.events }));
+// where every actor stood on every frame (key, x, feet y, alpha, dead, depth): tools/check_overlap.py reads it
+if (rec.pos) fs.writeFileSync(path.join(outDir, `${name}.pos.json`), JSON.stringify({ fps, start: rec.start, pos: rec.pos }));
 ff.stdin.end();
 await new Promise((r) => ff.on('close', r));
 await browser.close();
