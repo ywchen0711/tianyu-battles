@@ -1895,6 +1895,346 @@
         await F.narrate('天皇與魔空的第一次交手——不分勝負。');
       },
     },
+    /* 海派篇 ------------------------------------------------------------- */
+    // 依 video/海派.mp4（海派浪子董爺夜訪十三墳墓，287 秒）逐句重現：同樣的長度、同樣的台詞與出現時間，無配音，只有字幕。
+    // 角色：海派浪子、一好漢取自角色庫；未亡人與四色牌（黃牛仔、洪標、青面仔、白猴）為本片在 PixelLab 新做。
+    // 配樂 hp1、hp2 依原片的氣氛重新生成（E 小調、約 92 BPM 的慵懶痞氣節奏），不取用原片音樂。
+    // 原片沒有標出說話的人：只有台詞本身說明了是誰（自稱、被點名），或畫面明白的地方，字幕才掛名字。
+    {
+      title: '海派浪子・十三墳墓夜會', era: '天宇系列 海派浪子登場', card: '重現篇', bg: 'grave',
+      music: 'story', battle: 'hp2', tracks: ['hp1', 'hp2'], timed: 287,
+      cast: ['hplz', 'yhh', 'wwr', 'hnz', 'hb', 'qmz', 'bh'],
+      cueColors: { '董爺': '#ff8a70', '未亡人': '#d8c8ff', '一好漢': '#ffe070', '洪標': '#ff9a9a', '青面仔': '#90e0c0', '白猴': '#f0f0f0' },
+      cues: [
+        [26.75, 28.0, '朋友'],
+        [28.0, 29.75, '你很無聊', '未亡人'],
+        [30.25, 33.0, '原來人死就是這樣'],
+        [33.0, 35.0, '你死也是這樣', '未亡人'],
+        [35.75, 37.5, '對董爺這樣講話', '洪標'],
+        [37.5, 39.5, '洪標', '董爺'],
+        [39.5, 42.25, '小心嚇到這位姑娘', '董爺'],
+        [42.25, 44.25, '是，董爺', '洪標'],
+        [44.75, 46.5, '淑女佳人', '董爺'],
+        [46.5, 49.75, '我的小弟冒犯之處', '董爺'],
+        [49.75, 52.5, '多多海涵', '董爺'],
+        [52.5, 54.25, '女流泯過鹹水', '未亡人'],
+        [54.25, 57.25, '這種場面看多了', '未亡人'],
+        [57.25, 60.25, '嗯！辣', '董爺'],
+        [60.25, 63.0, '聽你的歌聲與你的人', '董爺'],
+        [63.0, 65.0, '完全是二種不同的味道', '董爺'],
+        [65.0, 66.5, '人不犯吾', '未亡人'],
+        [66.5, 69.25, '吾不犯人', '未亡人'],
+        [69.25, 71.25, '你出門四名保鑣', '未亡人'],
+        [71.25, 73.0, '行情不差', '未亡人'],
+        [73.0, 75.5, '也許我容易迷失', '董爺'],
+        [75.5, 78.25, '需要人照顧', '董爺'],
+        [78.25, 79.75, '墓塚荒地', '未亡人'],
+        [79.75, 81.5, '來此動機何在', '未亡人'],
+        [81.5, 85.25, '盼望一見號稱八大名人', '董爺'],
+        [85.25, 89.0, '梅蘭菊竹劍扇筆掌', '董爺'],
+        [89.0, 91.25, '其中的未亡人', '董爺'],
+        [91.25, 93.5, '那你就慢慢等吧', '未亡人'],
+        [95.5, 96.75, '董爺，這個女人'],
+        [96.75, 98.5, '真是與眾不同'],
+        [98.5, 100.75, '不管男女', '董爺'],
+        [100.75, 103.75, '越不是個性的個性', '董爺'],
+        [103.75, 107.25, '是我征服的對象', '董爺'],
+        [109.5, 111.0, '七月時', '一好漢'],
+        [111.0, 114.0, '好兄弟都出門了', '一好漢'],
+        [115.0, 117.0, '嘿，站在那裡講話', '一好漢'],
+        [117.0, 118.5, '我們就聽見了', '一好漢'],
+        [118.5, 119.75, '兄弟', '一好漢'],
+        [119.75, 121.5, '你有口臭', '一好漢'],
+        [121.5, 123.75, '話不要講太多', '青面仔'],
+        [123.75, 126.5, '話若講少手腳就要用多', '青面仔'],
+        [139.0, 140.75, '青面', '董爺'],
+        [140.75, 144.5, '換一個認識朋友的方式', '董爺'],
+        [147.0, 148.75, '你的「虎仔」功夫不錯', '一好漢'],
+        [148.75, 152.0, '請問大名怎樣稱呼', '一好漢'],
+        [152.5, 155.0, '禮貌上應該先報上', '董爺'],
+        [155.0, 156.75, '你的名字', '董爺'],
+        [156.75, 159.75, '一生不流淚一好漢', '一好漢'],
+        [159.75, 161.75, '十三墳墓的主角', '一好漢'],
+        [161.75, 163.5, '刺耳嗎', '董爺'],
+        [163.5, 168.75, '海派浪子董爺', '董爺'],
+        [168.75, 171.75, '習慣大聲話', '董爺'],
+        [171.75, 173.75, '海派浪子', '一好漢'],
+        [173.75, 176.5, '有人叫我董爺', '董爺'],
+        [176.5, 179.25, '有人叫我浪子', '董爺'],
+        [179.25, 183.0, '你認為怎樣稱呼適當', '董爺'],
+        [183.0, 185.25, '董爺可能比較難叫', '一好漢'],
+        [185.25, 188.25, '浪子嗎，我馬馬虎虎', '一好漢'],
+        [188.25, 190.0, '可以接受', '一好漢'],
+        [190.0, 191.75, '浪子是你叫的嗎'],
+        [191.75, 193.0, '「鬥陣的」', '一好漢'],
+        [193.0, 195.5, '你的「虎仔」很刺喔', '一好漢'],
+        [195.5, 198.5, '個人的姿勢不一樣', '董爺'],
+        [198.5, 200.5, '不用計較', '董爺'],
+        [200.5, 203.75, '來，我跟你介紹', '董爺'],
+        [203.75, 207.25, '這四人是我貼心的小弟', '董爺'],
+        [207.25, 208.75, '黃牛仔', '董爺'],
+        [208.75, 211.25, '洪標', '董爺'],
+        [211.25, 213.0, '青面仔', '董爺'],
+        [213.0, 214.75, '白猴', '董爺'],
+        [214.75, 218.75, '人稱黃洪青白四色牌', '董爺'],
+        [218.75, 221.5, '「鰻味」很重', '一好漢'],
+        [221.5, 223.75, '有七逃的本錢', '一好漢'],
+        [223.75, 225.5, '一好漢', '董爺'],
+        [225.5, 227.5, '方才那位姑娘', '董爺'],
+        [227.5, 230.5, '你好像非常關心', '董爺'],
+        [230.5, 232.75, '連你也看得出來', '一好漢'],
+        [232.75, 236.25, '這是我認識|很久的「一六仔」', '一好漢'],
+        [236.25, 241.0, '可惜缺少快樂的風采', '一好漢'],
+        [241.0, 244.75, '這種地方氣氛不同', '董爺'],
+        [244.75, 246.5, '怎樣', '一好漢'],
+        [246.5, 249.75, '你是不是很久|沒看過女人了', '一好漢'],
+        [249.75, 253.25, '女人有很多欣賞的角度', '董爺'],
+        [253.25, 257.25, '「稜稜角角」角角會傷人', '董爺'],
+        [257.25, 261.5, '我海派浪子出現江湖', '董爺'],
+        [261.5, 265.75, '所尋求是刺激二字', '董爺'],
+        [265.75, 267.75, '一好漢', '董爺'],
+        [267.75, 272.0, '你的十三墳墓|行情提高了', '董爺'],
+        [272.0, 274.75, '不滿意免錢', '一好漢'],
+        [275.0, 277.75, '這就是我的興趣', '董爺'],
+        [277.75, 279.25, '哈……笑盡天下', '董爺'],
+        [279.25, 282.5, '哈……笑盡天下', '董爺'],
+      ],
+      async run(F) {
+        const fy = F.fy;
+        const at = (s) => F.at(s);
+        const go = (p) => { p.catch(() => {}); };          // fire and forget, on the clock
+        const hp = F.actor('hplz', -120, { face: 1, color: '#ff8a70', name: '董爺' });
+        const hn = F.actor('hnz', -200, { face: 1, name: '黃牛仔' });
+        const hb = F.actor('hb', -280, { face: 1, name: '洪標' });
+        const qm = F.actor('qmz', -360, { face: 1, name: '青面仔' });
+        const bh = F.actor('bh', -440, { face: 1, name: '白猴' });
+        const ww = F.actor('wwr', 1010, { face: -1, name: '未亡人' });
+        const yh = F.actor('yhh', 1150, { face: -1, color: '#ffe070', hidden: true });
+        const guards = [hn, hb, qm, bh];
+        const who = { '董爺': hp, '未亡人': ww, '一好漢': yh, '洪標': hb, '青面仔': qm, '白猴': bh };
+        const cam = (a, z = 0.7, ms = 450) => go(F.focus(a.x, 575, z, ms));
+        // the camera follows whoever speaks, unless a scene below takes it over
+        let follow = true;
+        go((async () => {
+          for (const [from, , , name] of F.def.cues) {
+            await at(from);
+            if (follow && who[name] && who[name].s.visible) cam(who[name]);
+          }
+        })());
+
+        /* 0:00 – 0:26　十三墳墓 ===================================== */
+        F.music('hp1', 0.45, 1500);
+        await F.focus(160, 330, 0.5, 0);
+        go(F.focus(720, 330, 0.5, 5600));
+        await at(1);
+        F.caption('十三墳墓　夜', 3600);
+        await at(6);
+        go(F.focus(560, 440, 0.1, 2500));
+        go(hp.walk(560, 6500));
+        go(hn.walk(200, 6000)); go(hb.walk(290, 6200)); go(qm.walk(380, 6400)); go(bh.walk(460, 6600));
+        await at(13.5);
+        go(F.focus(330, 560, 0.45, 1500));
+        await at(17);
+        hb.anim('m1'); qm.anim('m1');
+        await at(19);
+        F.burst(ww.x, fy - 120, 0xc0d0ff, 0.6);                // a soft song from the graves
+        cam(ww, 0.75, 900);
+        await at(22);
+        cam(hp, 0.85, 700);
+        await at(23.2);
+        hp.anim('m2');
+        await at(24.5);
+        go(F.focus(690, 470, 0.15, 900));
+        go(hb.walk(830, 2300));
+
+        /* 0:27 – 1:34　未亡人 ======================================= */
+        await at(30.25);
+        cam(hb);
+        await at(35.9);
+        hb.face(1).strike('attack', 0.4);
+        await at(37.5);
+        hb.idle();
+        await at(39.6);
+        go(hp.walk(660, 1800));
+        await at(42.3);
+        cam(hb); go(hb.walk(290, 2000).then(() => hb.face(1)));
+        await at(44.75);
+        go(F.two(hp, ww, 0.35, 500));
+        await at(47);
+        follow = false;                                  // he bows on and on; keep both in the frame
+        await at(52.5);
+        follow = true;
+        await at(53.5);
+        ww.anim('m1');
+        await at(57.6);
+        hp.anim('m2');
+        await at(61);
+        hp.anim('m3');
+        await at(65.4);
+        ww.anim('m1');
+        await at(69.4);
+        follow = false;
+        go(F.focus(420, 540, 0.25, 600));
+        guards.forEach((g, i) => F.time.delayedCall(i * 250, () => g.anim('m1')));
+        await at(73);
+        follow = true;
+        cam(hp);
+        await at(85.3);
+        // 梅蘭菊竹劍扇筆掌: eight lights over the graves
+        F.dim(0.35, 500);
+        const marks = [];
+        for (let i = 0; i < 8; i++) {
+          const g = F.world(F.add.image(560 + i * 70, fy - 330 - (i % 2) * 40, 'glow').setScale(0.1).setTint([0xffa0c0, 0xa0c0ff, 0xffe080, 0x80ffb0][i % 4]).setBlendMode('ADD').setDepth(8).setAlpha(0));
+          F.time.delayedCall(i * 300, () => F.tweens.add({ targets: g, alpha: 0.9, scale: 0.5, duration: 500 }));
+          marks.push(g);
+        }
+        go(F.focus(800, 360, 0.15, 900));
+        await at(89);
+        marks.forEach((g, i) => F.tweens.add({ targets: g, alpha: i === 7 ? 1 : 0, duration: 600 }));
+        go(F.dim(0, 800));
+        await at(90.8);
+        marks.forEach((g) => F.tweens.add({ targets: g, alpha: 0, duration: 500, onComplete: () => g.destroy() }));
+        await at(91.4);
+        ww.anim('m1');
+        await at(93.2);
+        follow = false;
+        go(F.focus(1150, 520, 0.4, 2600));
+        go(ww.walk(1480, 3200).then(() => ww.hide()));
+        await at(95.5);
+        follow = true;
+        go(F.two(hp, bh, 0.3, 500));
+        await at(98.5);
+        cam(hp, 0.8);
+        await at(104);
+        hp.anim('m3');
+
+        /* 1:47 – 2:26　一好漢 ======================================= */
+        await at(107.6);
+        go(F.focus(1080, 560, 0.4, 900));
+        F.burst(1150, fy - 60, 0x5f8a3c, 0.8);              // the bushes rustle
+        await at(109.2);
+        go(yh.appear(1200));
+        await at(114.2);
+        follow = false;
+        go(F.focus(760, 470, 0.08, 800));
+        go(yh.walk(1000, 1800));
+        guards.forEach((g) => g.face(1));
+        await at(118.5);
+        follow = true;
+        await at(121.3);
+        go(qm.walk(760, 1800));
+        await at(123.4);
+        F.music('hp2', 0.5, 1200);
+        qm.anim('m1');
+
+        /* 2:06 – 2:19　青面仔對一好漢 =============================== */
+        await at(126.4);
+        follow = false;
+        go(F.two(qm, yh, 0.35, 400));
+        await hitWith(F, qm, yh, { color: 0x90e0c0, guard: true });
+        await at(129);
+        await hitWith(F, qm, yh, { color: 0x90e0c0, guard: true, dash: false, gap: 0 });
+        await at(130.8);
+        go(F.two(qm, yh, 0.45, 300));
+        await hitWith(F, yh, qm, { color: 0xffa040, knock: 30 });
+        await at(132.6);
+        await hitWith(F, yh, qm, { color: 0xffa040, knock: 30, back: false });
+        await at(134.4);
+        // the flying kick
+        F.slowmo(0.35, 900);
+        yh.faceTo(qm);
+        go(yh.dash(qm.x + 70, 300, 0xffa040));
+        await yh.strike('attack', 0.5);
+        F.burst(qm.chest.x, qm.chest.y, 0xffa040, 1.4);
+        F.shake(400, 0.012); F.sfx('hit', 0.8);
+        await qm.die(140);
+        await at(136.4);
+        go(F.focus(640, 470, 0.1, 900));
+        guards.forEach((g) => g !== qm && g.anim('attack'));
+        await at(139.4);
+        cam(hp);
+        await at(142.5);
+        qm.revive().face(-1);
+        go(qm.walk(380, 2200).then(() => qm.face(1)));
+        await at(144.6);
+        go(yh.walk(980, 1200).then(() => yh.face(-1)));
+        follow = true;
+
+        /* 2:27 – 3:43　互報名號 ===================================== */
+        await at(157);
+        const ay = F.aura(yh, 0xffa040, 0.9);
+        await at(161.6);
+        ay();
+        await at(163.6);
+        const ah = F.aura(hp, 0xff6040, 1);
+        go(F.move('海派浪子', '#ff8a70'));
+        await at(168.5);
+        ah();
+        await at(177);
+        hp.anim('m3');
+        await at(190);
+        follow = false;
+        go(F.two(hp, yh, 0.2, 400));
+        guards.forEach((g) => g.anim('m1'));
+        await at(191.75);
+        follow = true;
+        await at(196);
+        hp.anim('m2');
+        await at(203.75);
+        follow = false;
+        go(F.focus(330, 560, 0.4, 700));
+        // the four, one by one
+        const intro = [[207.25, hn], [208.75, hb], [211.25, qm], [213.0, bh]];
+        for (const [t, g] of intro) {
+          await at(t);
+          cam(g, 0.8, 300);
+          g.anim('m1');
+          go(F.tween({ targets: [g.s], y: fy - 10, duration: 150, yoyo: true }));
+        }
+        await at(214.75);
+        go(F.focus(380, 540, 0.3, 700));
+        const cols = [0xffe060, 0xff5050, 0x60e0b0, 0xffffff];
+        const auras = guards.map((g, i) => F.aura(g, cols[i], 0.7));
+        await at(218.6);
+        auras.forEach((s) => s());
+        follow = true;
+        await at(225.6);
+        // the widow, remembered
+        F.dim(0.3, 600);
+        ww.place(1250).face(-1).show(); ww.s.setAlpha(0.35); ww.shadow.setAlpha(0);
+        await at(229.5);
+        go(F.tween({ targets: [ww.s], alpha: 0, duration: 900 }));
+        go(F.dim(0, 900));
+        await at(230.6);
+        ww.hide();
+
+        /* 3:44 – 4:47　笑盡天下 ===================================== */
+        await at(241);
+        go(F.two(hp, yh, 0.15, 600));
+        follow = false;
+        await at(244.75);
+        follow = true;
+        await at(250.2);
+        hp.anim('m2');
+        await at(257.5);
+        hp.anim('m3');
+        await at(272.2);
+        yh.anim('m1');
+        await at(275.2);
+        go(hp.walk(720, 1600));
+        await at(277.75);
+        follow = false;
+        go(F.focus(680, 520, 0.35, 500));
+        go(F.sig(hp, { x: 900, y: fy - 330 }, '笑盡天下', { quiet: true }));
+        await at(279.4);
+        go(F.focus(640, 420, 0.02, 1800));
+        guards.forEach((g) => g.anim('m1'));
+        await at(282.6);
+        F.music('hp2', 0, 3400);
+        const black = F.ui(F.add.rectangle(0, 0, 1376, 768, 0x000000, 0).setOrigin(0).setDepth(99));
+        go(F.tween({ targets: black, fillAlpha: 1, duration: 3600 }));
+      },
+    },
   ];
 
   function W_() { return 1376; }

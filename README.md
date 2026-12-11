@@ -27,6 +27,7 @@ these films, and no 詩號 are quoted. All text is in Traditional Chinese.
 | 特別篇 | 天宇時空大決戰 | 天宇論皇 第30集 結尾 |
 | 重現篇 | 論皇終章・字幕重現 | 天宇論皇 第30集 結尾 |
 | 番外 | 天皇對魔空・幻影論戰 | 天宇論皇 第30集 結尾之後 |
+| 重現篇 | 海派浪子・十三墳墓夜會 | 天宇系列 海派浪子登場 |
 
 The special (about 12 minutes) is the climax of 《天宇論皇》: the four emperors before 真佛, 兩卷書 gone berserk
 after his son's death, 真佛 unmasked as 魔空, and 中嶽天皇 coming out at last. Its score is four tracks, one per act
@@ -43,6 +44,12 @@ The 番外 (`?ep=16`) imagines what follows 「一同現身再論」: 天皇 and
 the lake, then appear together and fight for about a minute and a half (blow-for-blow flurries, crossing dashes,
 qi volleys, a beam struggle, 白骨鳥 / 萬幻魔體 / 鳳凰浴火 against 穿山指), with a camera that frames both fighters.
 Its dialogue is written for the film and it leaves the duel undecided. Score: `assets/audio/tm.mp3`.
+
+The 海派篇 (`?ep=17`, 4:47) is a second timed film, after a clip of 海派浪子 董爺 at the Thirteen Tombs: his
+four bodyguards (黃洪青白四色牌) and a widow of the 八大名人 at the graves, 青面仔 knocked down by 一好漢, and the two
+trading names, line by line at the clip's own seconds, subtitles only. The widow and the four bodyguards were made
+for it in PixelLab (cast keys `wwr`, `hnz`, `hb`, `qmz`, `bh`), with a new graveyard backdrop (`grave`). Its two
+tracks (`assets/audio/hp1`, `hp2`) were generated in the clip's mood (E minor, about 92 BPM); its music is not copied.
 
 ## Controls
 

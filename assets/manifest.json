@@ -1768,6 +1768,138 @@
    "height": 48,
    "name": "魔空（鬼娃娃）"
   },
+  "wwr": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8
+    },
+    "m1": {
+     "row": 3,
+     "frames": 8
+    }
+   },
+   "foot": 54,
+   "height": 43,
+   "name": "未亡人"
+  },
+  "hnz": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8
+    },
+    "hurt": {
+     "row": 3,
+     "frames": 8
+    }
+   },
+   "foot": 54,
+   "height": 44,
+   "name": "黃牛仔"
+  },
+  "hb": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8
+    },
+    "hurt": {
+     "row": 3,
+     "frames": 8
+    }
+   },
+   "foot": 57,
+   "height": 46,
+   "name": "洪標"
+  },
+  "qmz": {
+   "cell": 64,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8
+    },
+    "guard": {
+     "row": 3,
+     "frames": 8
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 8
+    },
+    "death": {
+     "row": 5,
+     "frames": 8
+    },
+    "m1": {
+     "row": 6,
+     "frames": 8
+    }
+   },
+   "foot": 54,
+   "height": 43,
+   "name": "青面仔"
+  },
+  "bh": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8
+    },
+    "hurt": {
+     "row": 3,
+     "frames": 8
+    }
+   },
+   "foot": 57,
+   "height": 45,
+   "name": "白猴"
+  },
   "ljs": {
    "cell": 68,
    "anims": {
@@ -1853,6 +1985,7 @@
   "arena",
   "bamboo",
   "fire",
+  "grave",
   "hall",
   "island",
   "linchi",

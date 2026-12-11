@@ -61,6 +61,7 @@
     xiyue:    { fy: 672, amb: 0x8a8890, key: [900, 0, 1600, 0xffe0a0, 1.25], mist: 0xd8d0d8, fx: 'dust' },
     waste:    { fy: 668, amb: 0x7a5a78, key: [700, 60, 1600, 0xff80c0, 1.2], mist: 0xc090c0, fx: 'embers', fxTint: [0xff80ff, 0x80ffff, 0xffff80] },
     temple:   { fy: 672, amb: 0x8a7a60, key: [690, 40, 1500, 0xffd890, 1.35], mist: 0xe8d8b0, fx: 'dust' },
+    grave:    { fy: 668, amb: 0x5a6680, key: [320, 60, 1500, 0xa8c8ff, 1.25], mist: 0xa8b8d8, fx: 'ghost' },
     hall:     { fy: 668, amb: 0x7a6a70, key: [800, 60, 1600, 0xe0e8ff, 1.35], mist: 0xd8c8c0, fx: 'incense' },
   };
   const RATES = { idle: 8, walk: 10, attack: 13, guard: 13, hurt: 12, death: 9, victory: 8, m1: 11, m2: 11, m3: 11, kneel: 9 };

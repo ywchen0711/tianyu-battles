@@ -20,3 +20,5 @@ ex2 93f556c9-bb2d-4fc7-8f89-cfc3f4dbaed5 重現篇 1:12-2:17 紅雲與真佛 (ta
 ex3 d3efe487-b4d5-402d-bd35-64fd42b93b39 重現篇 2:17-3:12 龍族遇伏・天皇現身 (take 2)
 ex4 68a67d83-d5bb-4a1a-8ccf-13be2b11e483 重現篇 3:12-4:35 下集預告《天宇魔空》 (take 1)
 tm 2f772daa-f7e9-4b4d-88df-966fe2e0b8ee 番外 天皇對魔空 (take 1)
+hp1 abf7dc62-1524-4a2c-b18d-aaf1e33b0ed9 海派篇 0:00-2:04 墓地夜會 (take 2)
+hp2 9154d836-84a9-4374-b8a4-bace9ea529eb 海派篇 2:04-4:47 笑盡天下 (take 2)
