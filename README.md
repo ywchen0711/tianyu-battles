@@ -55,6 +55,16 @@ the clip: two bodyguards conjure two banners and plant them, the cloth unrolls f
 董爺 turns, laughs 「笑盡天下」, turns again and walks off between them. `FRAMEFIX` in `tools/build_assets.py` replaces
 glitched frames (一好漢's leaf jumping into her hand, her white-out in m1).
 
+The 扶靈戰 (`?ep=8`) was reworked: 藏神秘 (the sunglasses 情報販子, cast key `zsm2`) joins the pallbearers by
+紅雲驕子's coffin, backs off when the duels are set, talks 上官殘心 into taking his opponent too (so the third duel is
+one against two), vanishes in smoke (藏頭露尾) and peeks over the coffin, then turns up afterwards for a share.
+Everyone stands where the backdrop has ground: the steps below the coffin, the landing in front of it, and the stone
+ledge before the right balustrade, never on the railing or the water. For that a film can set its own foot line
+(`fy`), an actor can have its own (`gy`, `walk(x, ms, { y })`), and a piece of a backdrop can be laid back over it
+(`props`; `PROPS` in `tools/build_assets.py` cuts the coffin out of `linchi`) so someone can stand behind it.
+`tools/record.mjs` also writes where every actor stands on every frame, and `python tools/check_overlap.py <ep>`
+lists any two visible actors whose figures overlap. The first version's video is kept as `…_08_天宇麟池扶靈戰_第一版.mp4`.
+
 ## Controls
 
 Pick a battle on the title screen, or 「全部連播」 to watch them all in order. During a film any key or tap

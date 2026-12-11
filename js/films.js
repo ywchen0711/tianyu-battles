@@ -452,78 +452,129 @@
     /* 8 ------------------------------------------------------------------ */
     {
       title: '天宇麟池扶靈戰', era: '天宇論皇 第一集', bg: 'linchi', music: 'story', battle: 'ep08',
-      cast: ['yhh', 'hplz', 'sgcx', 'sm', 'yyb', 'dztl', 'zwr'],
-      after: '三場單挑，正道全勝。七大先天折損過半。',
+      fy: 664, props: ['linchi_coffin'],
+      cast: ['yhh', 'hplz', 'sgcx', 'zsm2', 'sm', 'yyb', 'dztl', 'zwr'],
+      after: '三場單挑，正道全勝。藏神秘臨陣畏戰，上官殘心以一敵二。七大先天折損過半。',
       async run(F) {
+        // 走位, on the 麟池 backdrop: the steps below the coffin (feet y 664, x 240-570) are the 扶靈 side's
+        // ground and the stone ledge in front of the right balustrade (x 645-890) the 陰界's; the railing between
+        // them and the water past x 900 are never stood on. The winners go back up to the landing in front of the
+        // coffin (feet y 605). 藏神秘 hides behind the coffin: drawn under a cut-out of it (prop, depth 1.8).
+        // Nobody walks past anybody: each fighter is the one nearest the fight, and knock-backs are kept short.
+        const LAND = 605, HID = 562, PEEK = 506;
+        F.prop('linchi_coffin', 286, 458, 1.8);
+        const peek = (a, up) => {
+          a.gy = up ? PEEK : HID;
+          return F.tween({ targets: a.s, y: a.gy, duration: up ? 260 : 200, ease: up ? 'Back.Out' : 'Quad.In' });
+        };
         F.caption('天宇麟池　扶靈之日');
-        await F.focus(C, 360, 0.15, 0);
-        await F.wait(900);
-        await F.narrate('紅雲驕子的靈柩，停在麟池。陰界的人，連死人也不放過。');
-        await F.focus(C, 520, 0.05, 1600);
-        const yh = F.actor('yhh', 380, { face: 1, color: '#ffe070' });
-        const hp = F.actor('hplz', 520, { face: 1, color: '#ff8a70' });
         const sg = F.actor('sgcx', 250, { face: 1, color: '#a8d0ff' });
-        const sm = F.actor('sm', 1380, { face: -1, color: '#e8c080' });
-        const yy = F.actor('yyb', 1460, { face: -1, color: '#f0f0f0' });
-        const dz = F.actor('dztl', 1540, { face: -1, color: '#90ff90' });
-        const zw = F.actor('zwr', 1620, { face: -1, color: '#d8d0ff' });
-        sm.walk(880, 1800); yy.walk(980, 1900); dz.walk(1080, 2000); await zw.walk(1180, 2100);
+        const hp = F.actor('hplz', 330, { face: 1, color: '#ff8a70' });
+        const yh = F.actor('yhh', 410, { face: 1, color: '#ffe070' });
+        const zs = F.actor('zsm2', 500, { face: 1, color: '#d8b070', name: '藏神秘' });
+        const sm = F.actor('sm', 665, { face: -1, color: '#e8c080', hidden: true });
+        const yy = F.actor('yyb', 750, { face: -1, color: '#f0f0f0', hidden: true });
+        const dz = F.actor('dztl', 815, { face: -1, color: '#90ff90', hidden: true });
+        const zw = F.actor('zwr', 880, { face: -1, color: '#d8d0ff', hidden: true });
+        await F.focus(410, 540, 0.2, 0);
+        await F.wait(900);
+        await F.narrate('紅雲驕子的靈柩，停在麟池。四人扶靈，守在靈前。');
+        await F.focus(C, 520, 0.05, 1600);
+        await F.narrate('陰界的人，連死人也不放過。');
+        for (const [a, c] of [[sm, 0xe0b060], [yy, 0xf0f0f0], [dz, 0x60ff60], [zw, 0xd8d0ff]]) {
+          F.burst(a.x, a.chest.y, c, 0.7); F.sfx('qi', 0.35);
+          a.appear(600);
+          await F.wait(380);
+        }
+        await F.wait(500);
         await F.say(sm, '把靈柩交出來，饒你們不死。');
-        await F.focus(L, 520, 0.25, 500);
+        await F.focus(L, 530, 0.25, 500);
         await F.say(yh, '要靈柩？先過我一好漢。');
         await F.say(hp, '還有我海派浪子。阿弟仔，旗子拿穩。');
-        await F.say(sg, '……一人一個，剩下的歸我。');
+        await F.focus(C, 520, 0.1, 500);
+        await F.say(dz, '好，四個對四個，一人挑一個。');
+
+        // 藏神秘 backs up the steps to the coffin and talks his way out
+        await F.focus(430, 540, 0.25, 500);
+        await zs.walk(530, 800, { y: LAND, back: true });
+        await F.say(zs, '慢、慢著！我是來扶棺的，打架不在價碼裡面。');
+        zs.face(-1);
+        await F.say(zs, '上官兄，你一隻手也是手，順便替我打一個。下回要什麼消息，算你半價！');
+        await F.say(sg, '……免了。兩個，我來。');
+        await F.say(zs, '爽快！那我替各位……顧棺材。');
+        await F.sig(zs, zs, '藏頭露尾', { to: { x: 330, y: HID, depth: 1.5, shadow: false, face: 1 } });
+        await F.wait(300);
+        await peek(zs, true);
+        await F.focus(C, 520, 0.1, 400);
+        await F.say(zw, '哈！正道裡也有縮頭的。');
+        await peek(zs, false);
         await F.wide(400);
         await F.narrate('三場單挑，就此展開。');
 
-        // duel 1: 一好漢 vs 沙魔
+        // duel 1: 一好漢 vs 沙魔, across the railing
         F.music('battle', 0.42);
-        hp.walk(300, 600); sg.walk(170, 600);
-        await yh.walk(L + 40, 500); await sm.walk(R - 40, 500);
+        await yh.walk(525, 600);
         await F.two(yh, sm, 0.2);
         await F.move('第一戰', '#ffe070');
         await F.sig(sm, yh, '穿沙破魂', { guard: true });
         await F.sig(sm, yh, '沙暴', { knock: 30 });
         await F.say(yh, '沙子進眼睛了……換我。');
-        await F.sig(yh, sm, '流星墜星', { kill: true, knock: 60 });
+        await F.sig(yh, sm, '流星墜星', { kill: true, knock: 10 });
         await F.say(yh, '收工。');
-        sm.fade(800);
-        yh.walk(380, 700);
+        await peek(zs, true);
+        await F.wait(450);
+        await peek(zs, false);
+        await sm.fade(800);
+        yh.walk(515, 700, { y: LAND });
 
         // duel 2: 海派浪子 vs 陰陽邊
-        await yy.walk(R, 600);
-        await hp.walk(L + 40, 700);
+        await yy.walk(665, 600);
+        await hp.walk(430, 600);
         await F.two(hp, yy, 0.2);
         await F.move('第二戰', '#ff8a70');
         await F.say(yy, '陰陽二氣，看你擋哪一邊。');
         await F.say(hp, '囉嗦。笑盡天下，就是笑你這款的。');
         await F.sig(yy, hp, '陰陽轉', { guard: true });
-        await F.sig(hp, yy, '夜龍一炬');
-        await F.sig(hp, yy, '笑盡天下', { kill: true, knock: 70 });
+        await F.sig(hp, yy, '夜龍一炬', { knock: 30 });
+        await F.sig(hp, yy, '笑盡天下', { kill: true, knock: 20 });
         F.slowmo(0.2, 600);
         await F.say(hp, '胸口一個洞，看你還陰不陰、陽不陽。');
-        yy.fade(800);
-        hp.walk(520, 700);
+        await yy.fade(800);
+        hp.walk(425, 600, { y: LAND });
 
-        // duel 3: 上官殘心 against two
-        dz.walk(R - 80, 700); await zw.walk(R + 80, 700);
-        await sg.walk(L + 40, 900);
-        await F.focus(C + 60, 520, 0.15, 500);
+        // duel 3: 上官殘心 against two (藏神秘's one and his own)
+        dz.walk(665, 700); await zw.walk(820, 700);
+        await sg.walk(345, 800);
+        await F.focus(590, 530, 0.12, 500);
         await F.move('第三戰', '#a8d0ff');
         await F.say(dz, '獨臂的，一隻手打兩個？');
         await F.say(sg, '一隻手，夠了。');
+        await peek(zs, true);
+        await F.say(zs, '說得好！上官兄撐住，我在後面替你看頭看尾！');
+        await peek(zs, false);
         await F.gust(1, 0xa8d0ff);
         await F.sig(dz, sg, '頭顱飛擊', { guard: true });
         await F.sig(zw, sg, '八卦羅帳', { guard: true });
-        await F.sig(sg, dz, '怒雨飛龍', { knock: 40 });
-        await F.sig(sg, dz, '殘心一劍', { kill: true, knock: 60 });
-        await F.impact(zw, 0xa8d0ff, { knock: 120 });
+        await F.sig(sg, dz, '怒雨飛龍', { knock: 20 });
+        await F.sig(sg, dz, '殘心一劍', { kill: true, knock: 30 });
+        await F.impact(zw, 0xa8d0ff, { knock: 40 });
         await F.say(zw, '你……你等著！');
-        await zw.walk(1500, 900);
-        await F.focus(sg.x, 520, 0.3, 500);
+        F.burst(zw.x, zw.chest.y, 0xd8d0ff, 0.8); F.sfx('qi', 0.4);
+        dz.fade(900);
+        await zw.fade(500);
+
+        // 藏神秘 pops out to claim his share
+        await F.sig(zs, zs, '藏頭露尾', { quiet: true, to: { x: 270, y: LAND, depth: 10, face: 1 } });
+        await F.focus(340, 540, 0.25, 500);
+        await F.say(zs, '打完了？靈柩毫髮無傷，全靠我在後面盯著。');
+        await F.say(zs, '上官兄，那兩個本來有一個是我的……賞金，我抽三成就好。');
+        sg.faceTo(zs);
+        await F.say(sg, '……一成都沒有。');
+        sg.face(1);
         await F.say(sg, '三場，三勝。');
         await F.wide(900);
-        await F.narrate('一好漢擊斃沙魔，海派浪子擊穿陰陽邊，上官殘心一對二，毒咒頭顱身首異處，織網人重傷而逃。');
+        await F.narrate('一好漢擊斃沙魔，海派浪子擊穿陰陽邊。');
+        await F.narrate('藏神秘臨陣畏戰，上官殘心一對二：毒咒頭顱身首異處，織網人重傷而逃。');
       },
     },
 
@@ -1898,13 +1949,13 @@
     /* 海派篇 ------------------------------------------------------------- */
     // 依 video/海派.mp4（海派浪子董爺夜訪十三墳墓，287 秒）逐句重現：同樣的台詞與出現時間，無配音，只有字幕。
     // 結尾加長到 300 秒：小弟變出兩副旗子插在地上，旗面由上而下顯出「笑盡」「天下」，董爺轉身說笑盡天下，再轉身離去。
-    // 角色：一好漢取自角色庫；海派浪子（黑貂大衣、白圍巾、墨鏡：hplz4）、未亡人與四色牌（黃牛仔、洪標、青面仔、白猴）為本片在 PixelLab 新做。
+    // 角色：一好漢取自角色庫；海派浪子（修長的黑貂大衣、白圍巾、墨鏡：hplz5）、未亡人與便服的四色牌（黃牛仔、洪標、青面仔、白猴：hnz2 hb2 qmz2 bh2）為本片在 PixelLab 新做。
     // 配樂 hp1、hp2、hp3 依原片的氣氛重新生成（E 小調、約 92 BPM 的慵懶痞氣節奏），不取用原片音樂。
     // 原片沒有標出說話的人：只有台詞本身說明了是誰（自稱、被點名），或畫面明白的地方，字幕才掛名字。
     {
       title: '海派浪子・十三墳墓夜會', era: '天宇系列 海派浪子登場', card: '重現篇', bg: 'grave',
       music: 'story', battle: 'hp2', tracks: ['hp1', 'hp2', 'hp3'], timed: 300,
-      cast: ['hplz4', 'yhh', 'wwr', 'hnz', 'hb', 'qmz', 'bh'],
+      cast: ['hplz5', 'yhh', 'wwr', 'hnz2', 'hb2', 'qmz2', 'bh2'],
       cueColors: { '董爺': '#ff8a70', '未亡人': '#d8c8ff', '一好漢': '#ffe070', '洪標': '#ff9a9a', '青面仔': '#90e0c0', '白猴': '#f0f0f0' },
       cues: [
         [26.75, 28.0, '朋友'],
@@ -2003,11 +2054,11 @@
         const fy = F.fy;
         const at = (s) => F.at(s);
         const go = (p) => { p.catch(() => {}); };          // fire and forget, on the clock
-        const hp = F.actor('hplz4', -120, { face: 1, color: '#ff8a70', name: '董爺' });
-        const hn = F.actor('hnz', -200, { face: 1, name: '黃牛仔' });
-        const hb = F.actor('hb', -280, { face: 1, name: '洪標' });
-        const qm = F.actor('qmz', -360, { face: 1, name: '青面仔' });
-        const bh = F.actor('bh', -440, { face: 1, name: '白猴' });
+        const hp = F.actor('hplz5', -120, { face: 1, color: '#ff8a70', name: '董爺' });
+        const hn = F.actor('hnz2', -200, { face: 1, name: '黃牛仔' });
+        const hb = F.actor('hb2', -280, { face: 1, name: '洪標' });
+        const qm = F.actor('qmz2', -360, { face: 1, name: '青面仔' });
+        const bh = F.actor('bh2', -440, { face: 1, name: '白猴' });
         const ww = F.actor('wwr', 1010, { face: -1, name: '未亡人' });
         const yh = F.actor('yhh', 1150, { face: -1, color: '#ffe070', hidden: true });
         const guards = [hn, hb, qm, bh];
@@ -2230,22 +2281,22 @@
 
         /* 4:38 – 5:00　笑盡天下 ===================================== */
         // two banners: conjured by the bodyguards, thrown up, planted in the ground, unrolled from the top
-        const BX = [430, 770], TOP = fy - 470, CLOTH = 300;
+        const BX = [430, 770], TOP = fy - 320, CLOTH = 200, CW = 75;   // two thirds of the first cut
         const flags = BX.map((x, i) => {
           const key = `hp_flag_${i}`;
           if (!F.textures.exists(key)) {
-            const tex = F.textures.createCanvas(key, 112, CLOTH), c = tex.getContext();
-            c.fillStyle = '#f4efe2'; c.fillRect(0, 0, 112, CLOTH);
-            c.fillStyle = '#b01818'; c.fillRect(0, 0, 112, 14); c.fillRect(0, CLOTH - 18, 112, 18);
-            c.fillRect(0, 0, 8, CLOTH); c.fillRect(104, 0, 8, CLOTH);
-            c.fillStyle = '#111'; c.font = '86px "LXGW WenKai TC", "Noto Serif TC", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-            [...(i ? '天下' : '笑盡')].forEach((ch, k) => c.fillText(ch, 56, 92 + k * 112));
+            const tex = F.textures.createCanvas(key, CW, CLOTH), c = tex.getContext();
+            c.fillStyle = '#f4efe2'; c.fillRect(0, 0, CW, CLOTH);
+            c.fillStyle = '#b01818'; c.fillRect(0, 0, CW, 10); c.fillRect(0, CLOTH - 12, CW, 12);
+            c.fillRect(0, 0, 6, CLOTH); c.fillRect(CW - 6, 0, 6, CLOTH);
+            c.fillStyle = '#111'; c.font = '58px "LXGW WenKai TC", "Noto Serif TC", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            [...(i ? '天下' : '笑盡')].forEach((ch, k) => c.fillText(ch, CW / 2, 62 + k * 75));
             tex.refresh();
           }
-          const pole = F.world(F.add.rectangle(x, fy, 9, 520, 0x3a2414).setOrigin(0.5, 1).setDepth(8).setVisible(false));
-          const tip = F.world(F.add.image(x, fy - 520, 'glow').setScale(0.25).setTint(0xffd060).setBlendMode('ADD').setDepth(8).setVisible(false));
+          const pole = F.world(F.add.rectangle(x, fy, 7, 350, 0x3a2414).setOrigin(0.5, 1).setDepth(8).setVisible(false));
+          const tip = F.world(F.add.image(x, fy - 350, 'glow').setScale(0.18).setTint(0xffd060).setBlendMode('ADD').setDepth(8).setVisible(false));
           const cloth = F.world(F.add.image(x + 5, TOP, key).setOrigin(0, 0).setDepth(8).setPipeline('Light2D').setVisible(false));
-          cloth.setCrop(0, 0, 112, 0);
+          cloth.setCrop(0, 0, CW, 0);
           return { pole, tip, cloth, x };
         });
         await at(278);
@@ -2257,12 +2308,12 @@
         await at(279.4);
         // thrown high...
         flags.forEach((f) => {
-          f.pole.setVisible(true).setY(fy - 900); f.tip.setVisible(true).setY(fy - 1420);
+          f.pole.setVisible(true).setY(fy - 700); f.tip.setVisible(true).setY(fy - 1050);
         });
         await at(280.2);
         // ...and driven into the ground
         await Promise.all(flags.map((f, i) => new Promise((r) => F.time.delayedCall(i * 160, () => {
-          F.tweens.add({ targets: f.tip, y: fy - 520, duration: 260, ease: 'Cubic.In' });
+          F.tweens.add({ targets: f.tip, y: fy - 350, duration: 260, ease: 'Cubic.In' });
           F.tweens.add({ targets: f.pole, y: fy, duration: 260, ease: 'Cubic.In', onComplete: () => {
             F.burst(f.x, fy, 0xd8c8a0, 1.3); F.shake(260, 0.012); F.sfx('guard', 0.8); r();
           } });
@@ -2274,12 +2325,14 @@
         flags.forEach((f, i) => {
           f.cloth.setVisible(true);
           const st = { h: 0 };
-          F.tweens.add({ targets: st, h: CLOTH, duration: 3400, delay: i * 500, ease: 'Sine.InOut', onUpdate: () => f.cloth.setCrop(0, 0, 112, st.h) });
-          F.tweens.add({ targets: f.cloth, x: f.x + 9, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });   // the wind
+          F.tweens.add({ targets: st, h: CLOTH, duration: 3400, delay: i * 500, ease: 'Sine.InOut', onUpdate: () => f.cloth.setCrop(0, 0, CW, st.h) });
+          F.tweens.add({ targets: f.cloth, x: f.x + 7, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });   // the wind
         });
         go(F.focus(600, 440, 0.12, 3600));
         await at(285.6);
         F.flash(0xfff0d0, 0.25, 500);
+        // the four fall in behind him (to his right), ready to follow
+        guards.forEach((g, i) => go(g.dash(680 + i * 55, 500, 0xffffff).then(() => g.face(-1))));
         // he turns round, cool as ever
         go(F.focus(hp.x, 560, 0.55, 700));
         hp.face(1);
@@ -2289,12 +2342,12 @@
         await at(289.2);
         go(hp.anim('m2'));
         await at(290.6);
-        // ...and turns again, and leaves between his banners
-        go(F.focus(560, 470, 0.1, 1800));
+        // ...and turns again and walks back the way he came: he goes first, the four behind him
+        go(F.focus(520, 470, 0.1, 1800));
         hp.face(-1);
         await at(291.3);
         go(hp.walk(-160, 5600));
-        guards.forEach((g, i) => F.time.delayedCall(500 + i * 350, () => go(g.walk(-160 - i * 40, 5400))));
+        guards.forEach((g, i) => F.time.delayedCall(700 + i * 300, () => go(g.walk(-260 - i * 70, (g.x + 260 + i * 70) / 0.136))));   // his pace
         await at(293);
         yh.face(-1);
         await at(295.6);

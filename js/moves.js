@@ -15,6 +15,7 @@
  *   clones  phantom copies of the caster strike from every side
  *   steps   three steps, each leaving a frozen footprint; on the third the target shatters
  *   strike  dash in and strike, the art flaring on the target (n times)
+ *   hide    the caster vanishes in a puff of smoke and (with o.to) pops up somewhere else
  * Film scripts call: await F.sig(caster, target, '貫日龍刃', { kill, knock, hit: false, pass: true, guard: true, quiet })
  */
 (() => {
@@ -80,6 +81,8 @@
     // 海派浪子
     '夜龍一炬': { k: 'fly', img: 'fire_dragon', c: 0xff7020, s: 2.8, ms: 850, wobble: 30, anim: 'm2' },
     '笑盡天下': { k: 'halo', img: 'banner', c: 0xff6040, s: 2.6, hold: 600, behind: 1, anim: 'm3', then: { k: 'wave', img: 'bow_wave', c: 0xff6040, s: 2.4, ms: 600 } },
+    // 藏神秘２
+    '藏頭露尾': { k: 'hide', c: 0xc0a060, anim: 'm1', hold: 450 },
     // 上官殘心
     '怒雨飛龍': { k: 'drop', img: 'rain_dragon', c: 0x90d0ff, s: 2.6, ms: 520, slant: 0.6, anim: 'm1', rain: true },
     '殘心一劍': { k: 'thrust', img: 'one_blade', c: 0xc0e8ff, s: 3.4, ms: 220, anim: 'm2' },
@@ -556,6 +559,33 @@
       marks.forEach((q) => (q.kill ? q.kill(600) : this.tweens.add({ targets: q, alpha: 0, duration: 600, onComplete: () => q.destroy() })));
       this.dim(0, 400);
       await this.fxLand(b, m.c, o, 1.5);
+    };
+
+    // gone in a puff of smoke; o.to = { x, y (ground line), depth, face, shadow } says where he pops up again
+    P.mv_hide = async function (m, a, b, o) {
+      const puff = (x, y) => {
+        this.sfx('qi', 0.4);
+        for (let i = 0; i < 16; i++) {
+          const g = this.world(this.add.image(x + rand(-28, 28), y + rand(-45, 35), 'glow').setTint(i % 3 ? 0xb8b0a0 : m.c)
+            .setScale(rand(0.5, 0.9)).setAlpha(0.85).setDepth(26));
+          this.tweens.add({ targets: g, scale: g.scale * 2.8, alpha: 0, x: g.x + rand(-40, 40), y: g.y - rand(10, 60),
+            duration: rand(500, 900), onComplete: () => g.destroy() });
+        }
+      };
+      puff(a.x, a.chest.y);
+      await this.tween({ targets: [a.s, a.shadow], alpha: 0, duration: 160 });
+      a.hide();
+      await this.wait(m.hold || 500);
+      const to = o.to;
+      if (!to) return;
+      a.place(to.x ?? a.x, to.y ?? a.gy);
+      if (to.depth !== undefined) a.setDepth(to.depth);
+      if (to.face) a.face(to.face);
+      puff(a.x, a.chest.y);
+      a.show();
+      if (to.shadow === false) a.shadow.setVisible(false);
+      a.s.setAlpha(0);
+      await this.tween({ targets: a.s, alpha: 1, duration: 200 });
     };
 
     // dash in and strike; the art flares on the target
