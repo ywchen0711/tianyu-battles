@@ -453,7 +453,7 @@
     {
       title: '天宇麟池扶靈戰', era: '天宇論皇 第一集', bg: 'linchi', music: 'story', battle: 'ep08',
       fy: 664, props: ['linchi_coffin'],
-      cast: ['yhh', 'hplz', 'sgcx', 'zsm2', 'sm', 'yyb', 'dztl', 'zwr'],
+      cast: ['yhh', 'hplz5', 'sgcx', 'zsm2', 'sm', 'yyb', 'dztl', 'zwr'],
       after: '三場單挑，正道全勝。藏神秘臨陣畏戰，上官殘心以一敵二。七大先天折損過半。',
       async run(F) {
         // 走位, on the 麟池 backdrop: the steps below the coffin (feet y 664, x 240-570) are the 扶靈 side's
@@ -469,7 +469,7 @@
         };
         F.caption('天宇麟池　扶靈之日');
         const sg = F.actor('sgcx', 250, { face: 1, color: '#a8d0ff' });
-        const hp = F.actor('hplz', 330, { face: 1, color: '#ff8a70' });
+        const hp = F.actor('hplz5', 330, { face: 1, color: '#ff8a70' });
         const yh = F.actor('yhh', 410, { face: 1, color: '#ffe070' });
         const zs = F.actor('zsm2', 500, { face: 1, color: '#d8b070', name: '藏神秘' });
         const sm = F.actor('sm', 665, { face: -1, color: '#e8c080', hidden: true });
