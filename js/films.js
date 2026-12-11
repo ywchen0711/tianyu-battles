@@ -1949,13 +1949,13 @@
     /* 海派篇 ------------------------------------------------------------- */
     // 依 video/海派.mp4（海派浪子董爺夜訪十三墳墓，287 秒）逐句重現：同樣的台詞與出現時間，無配音，只有字幕。
     // 結尾加長到 300 秒：小弟變出兩副旗子插在地上，旗面由上而下顯出「笑盡」「天下」，董爺轉身說笑盡天下，再轉身離去。
-    // 角色：一好漢取自角色庫；海派浪子（黑貂大衣、白圍巾、墨鏡：hplz4）、未亡人與四色牌（黃牛仔、洪標、青面仔、白猴）為本片在 PixelLab 新做。
+    // 角色：一好漢取自角色庫；海派浪子（修長的黑貂大衣、白圍巾、墨鏡：hplz5）、未亡人與便服的四色牌（黃牛仔、洪標、青面仔、白猴：hnz2 hb2 qmz2 bh2）為本片在 PixelLab 新做。
     // 配樂 hp1、hp2、hp3 依原片的氣氛重新生成（E 小調、約 92 BPM 的慵懶痞氣節奏），不取用原片音樂。
     // 原片沒有標出說話的人：只有台詞本身說明了是誰（自稱、被點名），或畫面明白的地方，字幕才掛名字。
     {
       title: '海派浪子・十三墳墓夜會', era: '天宇系列 海派浪子登場', card: '重現篇', bg: 'grave',
       music: 'story', battle: 'hp2', tracks: ['hp1', 'hp2', 'hp3'], timed: 300,
-      cast: ['hplz4', 'yhh', 'wwr', 'hnz', 'hb', 'qmz', 'bh'],
+      cast: ['hplz5', 'yhh', 'wwr', 'hnz2', 'hb2', 'qmz2', 'bh2'],
       cueColors: { '董爺': '#ff8a70', '未亡人': '#d8c8ff', '一好漢': '#ffe070', '洪標': '#ff9a9a', '青面仔': '#90e0c0', '白猴': '#f0f0f0' },
       cues: [
         [26.75, 28.0, '朋友'],
@@ -2054,11 +2054,11 @@
         const fy = F.fy;
         const at = (s) => F.at(s);
         const go = (p) => { p.catch(() => {}); };          // fire and forget, on the clock
-        const hp = F.actor('hplz4', -120, { face: 1, color: '#ff8a70', name: '董爺' });
-        const hn = F.actor('hnz', -200, { face: 1, name: '黃牛仔' });
-        const hb = F.actor('hb', -280, { face: 1, name: '洪標' });
-        const qm = F.actor('qmz', -360, { face: 1, name: '青面仔' });
-        const bh = F.actor('bh', -440, { face: 1, name: '白猴' });
+        const hp = F.actor('hplz5', -120, { face: 1, color: '#ff8a70', name: '董爺' });
+        const hn = F.actor('hnz2', -200, { face: 1, name: '黃牛仔' });
+        const hb = F.actor('hb2', -280, { face: 1, name: '洪標' });
+        const qm = F.actor('qmz2', -360, { face: 1, name: '青面仔' });
+        const bh = F.actor('bh2', -440, { face: 1, name: '白猴' });
         const ww = F.actor('wwr', 1010, { face: -1, name: '未亡人' });
         const yh = F.actor('yhh', 1150, { face: -1, color: '#ffe070', hidden: true });
         const guards = [hn, hb, qm, bh];
@@ -2281,22 +2281,22 @@
 
         /* 4:38 – 5:00　笑盡天下 ===================================== */
         // two banners: conjured by the bodyguards, thrown up, planted in the ground, unrolled from the top
-        const BX = [430, 770], TOP = fy - 470, CLOTH = 300;
+        const BX = [430, 770], TOP = fy - 320, CLOTH = 200, CW = 75;   // two thirds of the first cut
         const flags = BX.map((x, i) => {
           const key = `hp_flag_${i}`;
           if (!F.textures.exists(key)) {
-            const tex = F.textures.createCanvas(key, 112, CLOTH), c = tex.getContext();
-            c.fillStyle = '#f4efe2'; c.fillRect(0, 0, 112, CLOTH);
-            c.fillStyle = '#b01818'; c.fillRect(0, 0, 112, 14); c.fillRect(0, CLOTH - 18, 112, 18);
-            c.fillRect(0, 0, 8, CLOTH); c.fillRect(104, 0, 8, CLOTH);
-            c.fillStyle = '#111'; c.font = '86px "LXGW WenKai TC", "Noto Serif TC", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
-            [...(i ? '天下' : '笑盡')].forEach((ch, k) => c.fillText(ch, 56, 92 + k * 112));
+            const tex = F.textures.createCanvas(key, CW, CLOTH), c = tex.getContext();
+            c.fillStyle = '#f4efe2'; c.fillRect(0, 0, CW, CLOTH);
+            c.fillStyle = '#b01818'; c.fillRect(0, 0, CW, 10); c.fillRect(0, CLOTH - 12, CW, 12);
+            c.fillRect(0, 0, 6, CLOTH); c.fillRect(CW - 6, 0, 6, CLOTH);
+            c.fillStyle = '#111'; c.font = '58px "LXGW WenKai TC", "Noto Serif TC", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+            [...(i ? '天下' : '笑盡')].forEach((ch, k) => c.fillText(ch, CW / 2, 62 + k * 75));
             tex.refresh();
           }
-          const pole = F.world(F.add.rectangle(x, fy, 9, 520, 0x3a2414).setOrigin(0.5, 1).setDepth(8).setVisible(false));
-          const tip = F.world(F.add.image(x, fy - 520, 'glow').setScale(0.25).setTint(0xffd060).setBlendMode('ADD').setDepth(8).setVisible(false));
+          const pole = F.world(F.add.rectangle(x, fy, 7, 350, 0x3a2414).setOrigin(0.5, 1).setDepth(8).setVisible(false));
+          const tip = F.world(F.add.image(x, fy - 350, 'glow').setScale(0.18).setTint(0xffd060).setBlendMode('ADD').setDepth(8).setVisible(false));
           const cloth = F.world(F.add.image(x + 5, TOP, key).setOrigin(0, 0).setDepth(8).setPipeline('Light2D').setVisible(false));
-          cloth.setCrop(0, 0, 112, 0);
+          cloth.setCrop(0, 0, CW, 0);
           return { pole, tip, cloth, x };
         });
         await at(278);
@@ -2308,12 +2308,12 @@
         await at(279.4);
         // thrown high...
         flags.forEach((f) => {
-          f.pole.setVisible(true).setY(fy - 900); f.tip.setVisible(true).setY(fy - 1420);
+          f.pole.setVisible(true).setY(fy - 700); f.tip.setVisible(true).setY(fy - 1050);
         });
         await at(280.2);
         // ...and driven into the ground
         await Promise.all(flags.map((f, i) => new Promise((r) => F.time.delayedCall(i * 160, () => {
-          F.tweens.add({ targets: f.tip, y: fy - 520, duration: 260, ease: 'Cubic.In' });
+          F.tweens.add({ targets: f.tip, y: fy - 350, duration: 260, ease: 'Cubic.In' });
           F.tweens.add({ targets: f.pole, y: fy, duration: 260, ease: 'Cubic.In', onComplete: () => {
             F.burst(f.x, fy, 0xd8c8a0, 1.3); F.shake(260, 0.012); F.sfx('guard', 0.8); r();
           } });
@@ -2325,12 +2325,14 @@
         flags.forEach((f, i) => {
           f.cloth.setVisible(true);
           const st = { h: 0 };
-          F.tweens.add({ targets: st, h: CLOTH, duration: 3400, delay: i * 500, ease: 'Sine.InOut', onUpdate: () => f.cloth.setCrop(0, 0, 112, st.h) });
-          F.tweens.add({ targets: f.cloth, x: f.x + 9, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });   // the wind
+          F.tweens.add({ targets: st, h: CLOTH, duration: 3400, delay: i * 500, ease: 'Sine.InOut', onUpdate: () => f.cloth.setCrop(0, 0, CW, st.h) });
+          F.tweens.add({ targets: f.cloth, x: f.x + 7, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.InOut' });   // the wind
         });
         go(F.focus(600, 440, 0.12, 3600));
         await at(285.6);
         F.flash(0xfff0d0, 0.25, 500);
+        // the four fall in behind him (to his right), ready to follow
+        guards.forEach((g, i) => go(g.dash(680 + i * 55, 500, 0xffffff).then(() => g.face(-1))));
         // he turns round, cool as ever
         go(F.focus(hp.x, 560, 0.55, 700));
         hp.face(1);
@@ -2340,12 +2342,12 @@
         await at(289.2);
         go(hp.anim('m2'));
         await at(290.6);
-        // ...and turns again, and leaves between his banners
-        go(F.focus(560, 470, 0.1, 1800));
+        // ...and turns again and walks back the way he came: he goes first, the four behind him
+        go(F.focus(520, 470, 0.1, 1800));
         hp.face(-1);
         await at(291.3);
         go(hp.walk(-160, 5600));
-        guards.forEach((g, i) => F.time.delayedCall(500 + i * 350, () => go(g.walk(-160 - i * 40, 5400))));
+        guards.forEach((g, i) => F.time.delayedCall(700 + i * 300, () => go(g.walk(-260 - i * 70, (g.x + 260 + i * 70) / 0.136))));   // his pace
         await at(293);
         yh.face(-1);
         await at(295.6);
