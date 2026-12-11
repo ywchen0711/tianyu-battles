@@ -2136,6 +2136,82 @@
    "height": 46,
    "name": "白猴"
   },
+  "dfgx4": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8
+    },
+    "guard": {
+     "row": 3,
+     "frames": 8
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 8
+    },
+    "m1": {
+     "row": 5,
+     "frames": 8
+    },
+    "m2": {
+     "row": 6,
+     "frames": 8
+    },
+    "m3": {
+     "row": 7,
+     "frames": 8
+    }
+   },
+   "foot": 57,
+   "height": 45,
+   "name": "東方孤行4（暗紅劍客）"
+  },
+  "dfk": {
+   "cell": 68,
+   "anims": {
+    "idle": {
+     "row": 0,
+     "frames": 8
+    },
+    "walk": {
+     "row": 1,
+     "frames": 8
+    },
+    "attack": {
+     "row": 2,
+     "frames": 8
+    },
+    "guard": {
+     "row": 3,
+     "frames": 8
+    },
+    "hurt": {
+     "row": 4,
+     "frames": 8
+    },
+    "death": {
+     "row": 5,
+     "frames": 8
+    },
+    "m1": {
+     "row": 6,
+     "frames": 8
+    }
+   },
+   "foot": 57,
+   "height": 46,
+   "name": "來客"
+  },
   "ljs": {
    "cell": 68,
    "anims": {
@@ -2220,6 +2296,7 @@
  "bgs": [
   "arena",
   "bamboo",
+  "dawn",
   "fire",
   "grave",
   "hall",

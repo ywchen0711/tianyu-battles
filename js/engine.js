@@ -62,6 +62,7 @@
     waste:    { fy: 668, amb: 0x7a5a78, key: [700, 60, 1600, 0xff80c0, 1.2], mist: 0xc090c0, fx: 'embers', fxTint: [0xff80ff, 0x80ffff, 0xffff80] },
     temple:   { fy: 672, amb: 0x8a7a60, key: [690, 40, 1500, 0xffd890, 1.35], mist: 0xe8d8b0, fx: 'dust' },
     grave:    { fy: 668, amb: 0x5a6680, key: [320, 60, 1500, 0xa8c8ff, 1.25], mist: 0xa8b8d8, fx: 'ghost' },
+    dawn:     { fy: 668, amb: 0x4a5878, key: [360, 90, 1500, 0x9ab8ff, 1.2], mist: 0xa8b8d8, fx: 'frost' },
     hall:     { fy: 668, amb: 0x7a6a70, key: [800, 60, 1600, 0xe0e8ff, 1.35], mist: 0xd8c8c0, fx: 'incense' },
   };
   const RATES = { idle: 8, walk: 10, attack: 13, guard: 13, hurt: 12, death: 9, victory: 8, m1: 11, m2: 11, m3: 11, kneel: 9 };
@@ -468,6 +469,7 @@
         dust: { tex: 'glow', y: { min: 200, max: H }, speedY: { min: -8, max: 8 }, speedX: { min: 8, max: 25 }, scale: { start: 0.06, end: 0 }, tint: [0xfff0d0], blend: 'ADD', freq: 220 },
         stars: { tex: 'spark', y: { min: 0, max: 300 }, speedY: 0, speedX: 0, scale: { start: 0.6, end: 0 }, tint: [0xd0e0ff, 0xffffff], blend: 'ADD', freq: 160 },
         ghost: { tex: 'glow', y: { min: 300, max: H }, speedY: { min: -25, max: -5 }, speedX: { min: -15, max: 15 }, scale: { start: 0.25, end: 0 }, tint: [0x80ffb0, 0x60c0ff], blend: 'ADD', freq: 420 },
+        frost: { tex: 'glow', y: { min: 120, max: H }, speedY: { min: -4, max: 8 }, speedX: { min: -22, max: -6 }, scale: { start: 0.07, end: 0 }, tint: [0xd8e8ff], blend: 'ADD', freq: 180 },
         incense: { tex: 'glow', y: H, speedY: { min: -30, max: -10 }, speedX: { min: -6, max: 6 }, scale: { start: 0.08, end: 0.3 }, tint: [0xe0d8e8], alpha: 0.25, freq: 260 },
       }[st.fx];
       if (fx) {

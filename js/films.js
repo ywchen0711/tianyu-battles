@@ -2362,6 +2362,215 @@
         go(F.tween({ targets: black, fillAlpha: 1, duration: 3900 }));
       },
     },
+    // 依 video/東方.mp4（東方孤行登場，約 90 秒）逐句重現：同樣的台詞與出現時間，無配音，只有字幕。
+    // 黎明前的荒坡，冥紙火光旁一條枯瘦的人影；來客問恩怨、要他報名，東方孤行一劍取命，冥紙飄落。
+    // 角色：東方孤行（暗紅長袍、劍尖朝下插地、雙手按劍柄的待機姿勢：dfgx4）與黑髮白毛邊的來客（dfk）為本片在 PixelLab 新做。
+    // 配樂 df1、df2 依原片的氣氛重新生成（E 弗里吉亞調式、緩慢陰冷），不取用原片音樂。
+    {
+      title: '東方孤行・日出不敗', era: '天宇系列 東方孤行登場', card: '重現篇', bg: 'dawn',
+      music: 'story', battle: 'df2', tracks: ['df1', 'df2'], timed: 90,
+      cast: ['dfgx4', 'dfk'],
+      cueColors: { '東方孤行': '#ff7a66', '來客': '#c8d4e8' },
+      cues: [
+        [15.0, 16.4, '月黑風高', null],
+        [16.4, 18.4, '一聲淒慘哀嚎', null],
+        [18.4, 20.4, '劃破夜空', null],
+        [20.4, 22.4, '破曉時分', null],
+        [22.4, 24.4, '淡淡霜露之中', null],
+        [24.4, 26.9, '一條枯瘦的人影', null],
+        [26.9, 29.4, '隨著冥紙火光', null],
+        [29.4, 31.9, '搖映在冷濕小徑', null],
+        [31.9, 34.4, '朝陽露出曙光', null],
+        [34.4, 36.9, '射在修長利劍', null],
+        [36.9, 39.4, '劍光閃爍在冷酷臉上', null],
+        [39.4, 42.4, '不見絲毫笑容', null],
+        [52.9, 55.9, '長劍一動氣數盡', '東方孤行'],
+        [55.9, 58.9, '日出東方吾孤行', '東方孤行'],
+        [58.9, 61.4, '你我有何恩怨', '來客'],
+        [61.4, 63.4, '恩怨難以解', '東方孤行'],
+        [63.4, 65.9, '取命百步內', '東方孤行'],
+        [65.9, 67.6, '報名來', '來客'],
+        [67.9, 69.9, '日出不敗', '東方孤行'],
+        [69.9, 73.4, '東方孤行', '東方孤行'],
+      ],
+      async run(F) {
+        const fy = F.fy;
+        const at = (s) => F.at(s);
+        const go = (p) => { p.catch(() => {}); };
+        const df = F.actor('dfgx4', 600, { face: -1, color: '#ff7a66', name: '東方孤行' });
+        const kk = F.actor('dfk', 1500, { face: -1, color: '#c8d4e8', name: '來客', hidden: true });
+        const FX = 430;                                       // the paper-money fire
+        // a scrap of paper money
+        if (!F.textures.exists('mingzhi')) {
+          const t = F.textures.createCanvas('mingzhi', 8, 6), c = t.getContext();
+          c.fillStyle = '#e8e0c8'; c.fillRect(0, 0, 8, 6); c.fillStyle = '#b8a878'; c.fillRect(3, 2, 2, 2); t.refresh();
+        }
+        const paper = (x, y, { up = 200, spread = 260, ms = 6000, burn = false } = {}) => {
+          const p = F.world(F.add.image(x, y, 'mingzhi').setScale(Phaser.Math.Between(2, 3)).setDepth(26).setAngle(Phaser.Math.Between(0, 360)));
+          if (burn) p.setTint(0xffb070);
+          const tx = x + Phaser.Math.Between(-spread, spread), top = y - up * Phaser.Math.FloatBetween(0.6, 1.2);
+          F.tweens.add({ targets: p, y: top, x: (x + tx) / 2, duration: ms * 0.18, ease: 'Cubic.Out', onComplete: () => {
+            if (burn) { F.tweens.add({ targets: p, alpha: 0, y: top - 60, duration: 1200, onComplete: () => p.destroy() }); return; }
+            F.tweens.add({ targets: p, y: fy - Phaser.Math.Between(0, 14), x: tx, duration: ms * 0.82, ease: 'Sine.In' });
+            F.tweens.add({ targets: p, angle: '+=' + Phaser.Math.Between(300, 700), scaleX: { from: p.scaleX, to: -p.scaleX }, duration: 900, yoyo: true, repeat: Math.ceil(ms / 1800) });
+          } });
+          return p;
+        };
+        // the fire: flames, embers and a flickering light
+        const flame = F.world(F.add.particles(FX, fy - 6, 'glow', {
+          x: { min: -26, max: 26 }, lifespan: { min: 500, max: 950 }, speedY: { min: -130, max: -60 }, speedX: { min: -14, max: 14 },
+          scale: { start: 0.42, end: 0 }, alpha: { start: 0.9, end: 0 }, tint: [0xffe080, 0xff9030, 0xff4a18], blendMode: 'ADD', frequency: 22, emitting: false,
+        }).setDepth(11));
+        const embers = F.world(F.add.particles(FX, fy - 30, 'spark', {
+          x: { min: -20, max: 20 }, lifespan: 2200, speedY: { min: -90, max: -40 }, speedX: { min: -30, max: 30 },
+          scale: { start: 0.45, end: 0 }, tint: [0xffc060, 0xff7030], blendMode: 'ADD', frequency: 140, emitting: false,
+        }).setDepth(26));
+        const fireLight = F.light(FX, fy - 60, 520, 0xff8a40, 0);
+        const flicker = F.time.addEvent({ delay: 90, loop: true, callback: () => { if (fireLight.intensity > 0.2) fireLight.intensity = Phaser.Math.FloatBetween(1.6, 2.3); } });
+        const sun = F.light(1250, 300, 1500, 0xffa868, 0);
+        // a silhouette in the dark, until the sun comes up
+        const shade = (v) => df.s.setTint(Phaser.Display.Color.GetColor(v, v, Math.min(255, v + 14)));
+        shade(40);
+        const black = F.ui(F.add.rectangle(0, 0, 1376, 768, 0x000000, 1).setOrigin(0).setDepth(89));
+
+        /* 0:00 – 0:15　月黑風高 ===================================== */
+        F.music('df1', 0.5, 600);
+        await F.focus(860, 640, 0.7, 0);
+        go(F.tween({ targets: black, fillAlpha: 0, duration: 3800 }));
+        go(F.focus(760, 600, 0.6, 4500));
+        await at(4.6);
+        go(F.focus(380, 200, 0.45, 3600));                  // up to the moon and the bare branches
+        await at(8.4);
+        // the pyre flares up
+        flame.start(); embers.start(); fireLight.intensity = 2;
+        F.flash(0xffa040, 0.45, 600);
+        F.burst(FX, fy - 30, 0xff9040, 1.4);
+        F.sfx('qi', 0.55);
+        for (let i = 0; i < 10; i++) paper(FX, fy - 20, { up: 180, burn: true });
+        go(F.focus(FX + 40, 600, 0.6, 1200));
+        await at(12);
+        go(F.focus(520, 560, 0.35, 2600));                  // a thin figure beside the fire
+        const burnLoop = F.time.addEvent({ delay: 700, loop: true, callback: () => paper(FX + Phaser.Math.Between(-15, 15), fy - 18, { up: 150, burn: true }) });
+
+        /* 0:15 – 0:42　旁白 ========================================= */
+        await at(15);
+        go(F.focus(700, 470, 0.15, 5000));
+        await at(20.4);
+        go(F.focus(560, 520, 0.3, 3500));
+        await at(24.4);
+        go(F.focus(df.x, 540, 0.7, 1800));                  // 一條枯瘦的人影
+        await at(26.9);
+        go(F.focus(FX + 60, 590, 0.6, 1600));               // 冥紙火光
+        for (let i = 0; i < 6; i++) F.time.delayedCall(i * 200, () => paper(FX, fy - 20, { up: 220, burn: true }));
+        await at(29.4);
+        go(F.focus(720, 600, 0.25, 2400));                  // 冷濕小徑
+        await at(31.9);
+        // 朝陽露出曙光: the sun comes up on the right, the figure takes colour
+        const dawn = { v: 0 };
+        go(F.tween({ targets: dawn, v: 1, duration: 3000, onUpdate: () => {
+          sun.intensity = dawn.v * 1.3;
+          F.keyLight.intensity = 1.2 - dawn.v * 0.45;
+          shade(40 + dawn.v * 215);
+          const a = Phaser.Display.Color.Interpolate.ColorWithColor(Phaser.Display.Color.ValueToColor(0x4a5878), Phaser.Display.Color.ValueToColor(0x8a7a7a), 1, dawn.v);
+          F.lights.setAmbientColor(Phaser.Display.Color.GetColor(a.r, a.g, a.b));
+        } }));
+        go(F.focus(820, 430, 0.1, 2600));
+        await at(34.4);
+        // 射在修長利劍: a glint runs down the blade
+        df.s.clearTint();
+        go(F.focus(df.x - 22, fy - 70, 1.0, 900));
+        const glint = (x, y, s = 1) => {
+          const g = F.world(F.add.image(x, y, 'spark').setScale(0.2).setTint(0xfff4d8).setBlendMode('ADD').setDepth(27));
+          F.tweens.add({ targets: g, scale: 2.2 * s, angle: 90, alpha: { from: 1, to: 0 }, duration: 700, ease: 'Cubic.Out', onComplete: () => g.destroy() });
+          const l = F.light(x, y, 160, 0xfff0d0, 2.2);
+          F.tweens.add({ targets: l, intensity: 0, duration: 600 });
+        };
+        await at(35.2);
+        glint(df.x - 22, fy - 90); F.sfx('slash', 0.25);
+        await at(36.9);
+        go(F.focus(df.x, df.head.y + 10, 1.05, 900));       // 劍光閃爍在冷酷臉上
+        await at(37.8);
+        glint(df.x - 6, df.head.y + 6, 0.7);
+        await at(39.4);
+        go(F.focus(df.x, df.head.y + 30, 0.9, 2600));
+
+        /* 0:42 – 0:53　來客 ========================================= */
+        await at(42.6);
+        go(F.focus(820, 560, 0.15, 2200));
+        kk.show();
+        go(kk.walk(1020, 6400));
+        await at(45.2);
+        df.face(1);                                          // he turns from the fire to the stranger
+        await at(48.6);
+        go(F.focus(kk.x, 560, 0.6, 1400));
+        await at(50.4);
+        F.music('df2', 0.55, 2200);
+        go(F.two(df, kk, 0.2, 1600));
+
+        /* 0:53 – 1:14　對話 ========================================= */
+        await at(53.1);
+        go(F.focus(df.x, 560, 0.65, 700));
+        go(df.anim('m3'));                                   // the sword comes up, and goes back into the ground
+        await at(54.4);
+        glint(df.x + 20, fy - 150, 1.2);
+        await at(55.9);
+        go(F.focus(df.x + 40, 520, 0.85, 900));
+        await at(58.9);
+        go(F.focus(kk.x, 560, 0.7, 600));
+        go(kk.anim('m1'));
+        await at(61.4);
+        go(F.focus(df.x, 560, 0.7, 600));
+        await at(63.4);
+        go(F.two(df, kk, 0.25, 800));
+        await at(65.9);
+        go(F.focus(kk.x, 560, 0.8, 400));
+        go(kk.anim('m1'));
+        F.shake(200, 0.006);
+        await at(67.9);
+        go(F.focus(df.x, 545, 0.9, 700));
+        await at(69.9);
+        glint(df.x + 20, fy - 120, 1.4);
+        F.flash(0xffe0b0, 0.2, 500);
+        go(F.focus(df.x + 30, 520, 1.05, 2600));
+
+        /* 1:14 – 1:30　一劍 ========================================= */
+        await at(73.6);
+        go(F.two(df, kk, 0.15, 700));
+        go(df.anim('m2'));                                   // a handful of paper money thrown into the air
+        await at(74.3);
+        for (let i = 0; i < 34; i++) paper(df.x + 30, fy - 110, { up: 260, spread: 420, ms: Phaser.Math.Between(6500, 9500) });
+        await at(75.6);
+        kk.anim('attack');
+        go(kk.dash(820, 360, 0xc8d4e8));
+        await at(76.1);
+        // one stroke: he is through and past before the stranger lands
+        F.flash(0xffffff, 0.7, 300);
+        go(df.anim('m1'));
+        await df.dash(1180, 200, 0xff5040);
+        F.slash(kk, -1, 0xffd0c0, 1.8);
+        F.shake(260, 0.012); F.sfx('hit', 0.8);
+        F.burst(kk.chest.x, kk.chest.y, 0xff3020, 1.1);
+        kk.s.anims.pause();
+        await at(77.4);
+        go(F.focus(1000, 560, 0.35, 900));
+        await at(78.6);
+        go(kk.anim('hurt'));
+        await at(79.6);
+        F.burst(kk.chest.x, kk.chest.y, 0xb01010, 0.7);
+        go(kk.die(20));
+        await at(81.6);
+        go(F.focus(kk.x - 40, 620, 0.7, 1800));             // the paper settles on him
+        await at(84.2);
+        // he does not look back
+        go(F.focus(900, 520, 0.05, 2400));
+        go(df.walk(1560, 6400));
+        await at(86.4);
+        F.music('df2', 0, 3000);
+        go(F.tween({ targets: black, fillAlpha: 1, duration: 3200 }));
+        await at(89.8);
+        burnLoop.remove(); flicker.remove();
+      },
+    },
   ];
 
   function W_() { return 1376; }

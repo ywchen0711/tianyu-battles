@@ -50,6 +50,12 @@ four bodyguards (黃洪青白四色牌) and a widow of the 八大名人 at the g
 trading names, line by line at the clip's own seconds, subtitles only. The widow and the four bodyguards were made
 for it in PixelLab (cast keys `wwr`, `hnz`, `hb`, `qmz`, `bh`), with a new graveyard backdrop (`grave`). Its two
 tracks (`assets/audio/hp1`–`hp3`) were generated in the clip's mood (E minor, about 92 BPM); its music is not copied.
+
+The 東方篇 (`?ep=18`, 1:30) is a third timed film, after a clip of 東方孤行's entrance: narration over a paper-money
+fire before dawn, then a stranger asks what feud lies between them and demands his name, and dies by one stroke.
+東方孤行 was redrawn for it in PixelLab in dark crimson (cast key `dfgx4`, a "Sword Planted" state whose idle has the
+sword point-down in the ground, both hands on the pommel), with the stranger (`dfk`) and a dawn backdrop (`dawn`).
+Its tracks `assets/audio/df1`–`df2` were generated in the clip's mood (slow, cold, E Phrygian); its music is not copied.
 Its 海派浪子 is a new black-mink-coat look (`hplz4`, white scarf, sunglasses, no banner on his back), and it ends past
 the clip: two bodyguards conjure two banners and plant them, the cloth unrolls from the top to read 笑盡 and 天下, and
 董爺 turns, laughs 「笑盡天下」, turns again and walks off between them. `FRAMEFIX` in `tools/build_assets.py` replaces
