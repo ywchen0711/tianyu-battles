@@ -27,6 +27,8 @@ STD = ["idle", "walk", "attack", "guard", "hurt", "death", "victory", "m1", "m2"
 ANIMMAP = {
     "lzz": {"attack": "attackx", "m1": "m1x"}, "hamz": {"m3": "m3x"}, "zwr": {"m2": "m2x"}, "yhh": {"attack": "attack2"}, "qmz2": {"death": "hurt", "idle": "idle_steady"},
     # 海派篇: steadier standing and walking (the first idles swayed too much)
+    # 東方篇: he walks with the sword across his shoulder; his strike flicks the planted sword up behind his back (guard: shouldering it)
+    "dfgx4": {"walk": "walk_shoulder", "attack": "back_strike", "guard": "walk_shoulder"},
     "hplz5": {"idle": "idle_steady", "walk": "walk_steady"}, "hnz2": {"idle": "idle_steady"}, "hb2": {"idle": "idle_steady"},
     "bh2": {"idle": "idle_steady"},
     "wfj": {"attack": "attackx"}, "jhl": {"attack": "attackx"}, "mp": {"m1": "m1x"}, "yjr": {"m1": "m1x"},
@@ -39,7 +41,8 @@ FRAMEFIX = {"yhh": {"idle": [0, 1, 2, 3, 3, 2, 1, 0], "m1": [0, 1, 2, 2, 2, 2, 2
             "qmz2": {"hurt": [0, 1, 2, 2, 1, 0, 0, 0], "m1": [0, 1, 2, 3, 4, 4, 3, 0], "idle": [0, 1, 2, 3, 3, 2, 1, 0]},
             "hplz5": {"idle": [4, 5, 6, 7, 7, 6, 5, 4]},   # the settled half of his steady idle: he stands still
             "hb2": {"attack": [0, 1, 2, 3, 4, 5, 4, 0], "hurt": [0, 3, 4, 5, 6, 5, 4, 0]},
-            "hnz2": {"hurt": [0, 1, 1, 0, 7, 7, 0, 0]}}   # 海派浪子 (black coat): a white speck by his hand in idle 1-4
+            "hnz2": {"hurt": [0, 1, 1, 0, 7, 7, 0, 0]},
+            "dfgx4": {"walk": [3, 4, 5, 6, 7], "attack": [0, 1, 2, 3, 4, 5, 5, 1, 0], "guard": [0, 1, 2, 3]}}   # 海派浪子 (black coat): a white speck by his hand in idle 1-4
 # 紅雲驕子's coffin on its table in the 麟池 backdrop (ep 8: 藏神秘 hides behind it)
 PROPS = {"linchi_coffin": ("linchi", (143, 229, 277, 295))}
 # characters whose PixelLab names differ: (source folder, direction, {our name: their name})

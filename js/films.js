@@ -2363,7 +2363,7 @@
       },
     },
     // 依 video/東方.mp4（東方孤行登場，約 90 秒）逐句重現：同樣的台詞與出現時間，無配音，只有字幕。
-    // 黎明前的荒坡，冥紙火光旁一條枯瘦的人影；來客問恩怨、要他報名，東方孤行一劍取命，冥紙飄落。
+    // 黎明前的荒坡，冥紙火光旁一條枯瘦的人影；來客問恩怨、要他報名，東方孤行背對著他挑起插地的劍尖，一道劍氣取下首級；劍扛上肩頭離去。
     // 角色：東方孤行（暗紅長袍、劍尖朝下插地、雙手按劍柄的待機姿勢：dfgx4）與黑髮白毛邊的來客（dfk）為本片在 PixelLab 新做。
     // 配樂 df1、df2 依原片的氣氛重新生成（E 弗里吉亞調式、緩慢陰冷），不取用原片音樂。
     {
@@ -2536,34 +2536,57 @@
         /* 1:14 – 1:30　一劍 ========================================= */
         await at(73.6);
         go(F.two(df, kk, 0.15, 700));
+        df.face(-1);                                         // he turns his back on the stranger, to the fire
         go(df.anim('m2'));                                   // a handful of paper money thrown into the air
         await at(74.3);
-        for (let i = 0; i < 34; i++) paper(df.x + 30, fy - 110, { up: 260, spread: 420, ms: Phaser.Math.Between(6500, 9500) });
-        await at(75.6);
+        for (let i = 0; i < 34; i++) paper(df.x - 30, fy - 110, { up: 260, spread: 420, ms: Phaser.Math.Between(6500, 9500) });
+        await at(75.5);
         kk.anim('attack');
-        go(kk.dash(820, 360, 0xc8d4e8));
-        await at(76.1);
-        // one stroke: he is through and past before the stranger lands
-        F.flash(0xffffff, 0.7, 300);
-        go(df.anim('m1'));
-        await df.dash(1180, 200, 0xff5040);
-        F.slash(kk, -1, 0xffd0c0, 1.8);
-        F.shake(260, 0.012); F.sfx('hit', 0.8);
-        F.burst(kk.chest.x, kk.chest.y, 0xff3020, 1.1);
+        go(kk.dash(830, 480, 0xc8d4e8));
+        go(F.focus(720, 545, 0.4, 400));
+        await at(75.85);
+        // without turning round: the planted sword flicks up behind his back and a blade of qi leaves its point
+        await df.strike('attack', 0.45);
+        const hx = kk.x, hy = kk.head.y + 8;
+        const qi = F.world(F.add.image(df.x + 60, fy - 70, 'crescent').setTint(0xff5a48).setBlendMode('ADD').setDepth(27).setScale(0.7).setAngle(-20));
+        const ql = F.light(df.x + 60, fy - 70, 260, 0xff6050, 2.4);
+        F.sfx('slash', 0.8);
+        await F.tween({ targets: [qi, ql], x: hx, y: hy, duration: 170, ease: 'Cubic.In' });
+        F.tweens.add({ targets: qi, scale: 1.8, alpha: 0, duration: 260, onComplete: () => qi.destroy() });
+        F.tweens.add({ targets: ql, intensity: 0, duration: 400 });
+        // 取敵人首級
+        F.flash(0xffffff, 0.6, 300);
+        F.shake(280, 0.012); F.sfx('hit', 0.8);
         kk.s.anims.pause();
-        await at(77.4);
-        go(F.focus(1000, 560, 0.35, 900));
-        await at(78.6);
-        go(kk.anim('hurt'));
-        await at(79.6);
-        F.burst(kk.chest.x, kk.chest.y, 0xb01010, 0.7);
-        go(kk.die(20));
-        await at(81.6);
-        go(F.focus(kk.x - 40, 620, 0.7, 1800));             // the paper settles on him
-        await at(84.2);
-        // he does not look back
-        go(F.focus(900, 520, 0.05, 2400));
-        go(df.walk(1560, 6400));
+        const m = kk.meta, sc = Math.abs(kk.s.scaleY), top = m.foot - m.height, neck = Math.round(top + m.height * 0.27);
+        const midY = (top + neck) / 2;
+        const head = F.world(F.add.image(kk.x, kk.s.y - (m.foot - midY) * sc, 'dfk', kk.s.frame.name).setScale(kk.s.scaleX, kk.s.scaleY)
+          .setOrigin(0.5, midY / m.cell).setFlipX(kk.s.flipX).setPipeline('Light2D').setDepth(kk.s.depth + 0.1));
+        head.setCrop(0, 0, m.cell, neck);
+        kk.s.setCrop(0, neck, m.cell, m.cell - neck);
+        for (let i = 0; i < 14; i++) {                       // a red spray, no white sparks
+          const d = F.world(F.add.image(hx, kk.s.y - (m.foot - neck) * sc, 'glow').setScale(0.09).setTint(0xa01010).setDepth(27));
+          F.tweens.add({ targets: d, x: d.x + Phaser.Math.Between(-30, 70), y: d.y + Phaser.Math.Between(-70, 10), alpha: 0, duration: Phaser.Math.Between(400, 800), ease: 'Cubic.Out', onComplete: () => d.destroy() });
+        }
+        const groundY = fy - (neck - top) / 2 * sc * 0.8;
+        F.tweens.add({ targets: head, y: head.y - 90, x: head.x + 50, angle: 200, duration: 380, ease: 'Cubic.Out', onComplete: () => {
+          F.tweens.add({ targets: head, y: groundY, x: head.x + 60, angle: 290, duration: 420, ease: 'Bounce.Out' });
+        } });
+        await at(77.6);
+        go(F.focus(940, 580, 0.45, 1000));
+        await at(78.8);
+        // the body stands a moment longer, then topples
+        kk.dead = true;
+        F.tween({ targets: kk.s, angle: 88, duration: 700, ease: 'Cubic.In' });
+        await at(79.5);
+        F.shake(160, 0.006);
+        await at(81.4);
+        go(F.focus(kk.x + 20, 620, 0.7, 1800));             // the paper settles on him
+        await at(84.0);
+        // he shoulders the sword and walks off, never looking back
+        go(F.focus(560, 540, 0.15, 2000));
+        await df.anim('guard', true);
+        go(df.walk(-220, 6800));
         await at(86.4);
         F.music('df2', 0, 3000);
         go(F.tween({ targets: black, fillAlpha: 1, duration: 3200 }));

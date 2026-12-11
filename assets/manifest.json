@@ -2145,15 +2145,15 @@
     },
     "walk": {
      "row": 1,
-     "frames": 8
+     "frames": 5
     },
     "attack": {
      "row": 2,
-     "frames": 8
+     "frames": 9
     },
     "guard": {
      "row": 3,
-     "frames": 8
+     "frames": 4
     },
     "hurt": {
      "row": 4,
